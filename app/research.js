@@ -103,6 +103,54 @@ function synthesize(items) {
   return { answer, citations: used };
 }
 
+function normalize(text) {
+  return String(text)
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function scoreItem(item, queryNorm, queryTerms) {
+  const titleNorm = normalize(item.title);
+  const titleTerms = titleNorm.split(" ").filter(Boolean);
+  const bodyNorm = normalize(item.body);
+  let score = 0;
+  if (titleNorm === queryNorm) score += 100;
+  for (const term of queryTerms) {
+    if (titleTerms.includes(term)) score += 20;
+    else if (titleNorm.includes(term)) score += 8;
+    if (bodyNorm.includes(term)) score += 2;
+  }
+  // A shorter title that carries the same terms is the better answer:
+  // "Mars" beats "2001 Mars Odyssey" and "Life on Mars".
+  return score - titleTerms.length * 2;
+}
+
+// SkyDive keeps the best page per source: the answer leads with the top
+// source and each later citation adds one more source, never more noise.
+function rank(items, query) {
+  const queryNorm = normalize(query);
+  const queryTerms = queryNorm.split(" ").filter(Boolean);
+  const bySource = new Map();
+  for (const item of items) {
+    if (!bySource.has(item.source)) bySource.set(item.source, []);
+    bySource.get(item.source).push(item);
+  }
+  const ranked = [];
+  for (const source of ["Wikipedia", "Wikidata"]) {
+    const group = bySource.get(source) || [];
+    group.sort(
+      (a, b) =>
+        scoreItem(b, queryNorm, queryTerms) -
+        scoreItem(a, queryNorm, queryTerms),
+    );
+    if (group[0]) ranked.push(group[0]);
+  }
+  return ranked;
+}
+
 async function research(query, signal, request = fetch, onProgress = () => {}) {
   const bounded = AbortSignal.any([signal, AbortSignal.timeout(14000)]);
   const responses = await Promise.allSettled(
@@ -113,8 +161,9 @@ async function research(query, signal, request = fetch, onProgress = () => {}) {
     ),
   );
   signal.throwIfAborted();
-  const items = responses.flatMap((r) =>
-    r.status === "fulfilled" ? r.value : [],
+  const items = rank(
+    responses.flatMap((r) => (r.status === "fulfilled" ? r.value : [])),
+    query,
   );
   const count = new Set(items.map((item) => item.source)).size;
   const status = ["unavailable", "partial", "ready"][count];
