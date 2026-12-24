@@ -94,7 +94,7 @@ function question(
       "Save the primary screen as a PNG in " +
       (step.text === "choose"
         ? "a folder you choose"
-        : step.text || "Pictures / Jiwa") +
+        : step.text || "Pictures / ULTRON") +
       ".";
   } else if (kind === "pay") {
     title = tr("Pay for this?");

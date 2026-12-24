@@ -1,4 +1,4 @@
-# Testing Jiwa
+# Testing ULTRON
 
 Run `npm ci` and then `npm test`. The same tests run with `npm run check`.
 To run individual files with Node, run `npm run test:fixtures` once after installing dependencies.
@@ -7,7 +7,7 @@ To run individual files with Node, run `npm run test:fixtures` once after instal
 
 The published timing, scoring, cost, demo, design and language examples use
 [the original MIT-licensed snapshot](https://github.com/saadkamal/opensky/tree/8ffbe2c883efc585fba64ecfbaec617b4bfb1991).
-Jiwa checks its own command parser, provider defaults, design tokens, stylesheet
+ULTRON checks its own command parser, provider defaults, design tokens, stylesheet
 counts, README links and animated demo separately from the archived documents.
 
 The test setup uses Git and tar. It reads the pinned commit from a local Git
@@ -60,7 +60,7 @@ after `check-gemini-mic.js`.
 
 ## Optional live voice tests
 
-`node scripts/start.js scripts/check-live-voice.js --use-jiwa-connection`
+`node scripts/start.js scripts/check-live-voice.js --use-ultron-connection`
 uses the configured Gemini connection and consumes API quota. Add `--hinglish`
 for the second set of phrases. These checks use synthetic speech and a
 test image. They record the requested actions without executing them.

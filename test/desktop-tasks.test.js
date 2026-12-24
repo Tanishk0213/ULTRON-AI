@@ -212,7 +212,7 @@ test("save remembers the exact PNG, rejects stale files and clears failed saves"
   const name = await files.save(png, undefined, signal);
   const original = files.current;
   const file = await files.verified(original);
-  assert.equal(file, path.join(dir, "pictures", "Jiwa", name));
+  assert.equal(file, path.join(dir, "pictures", "ULTRON", name));
   await fs.appendFile(file, "edited");
   await assert.rejects(files.verified(original), /changed/);
   const chosen = await files.save(png, "choose", signal, dir);

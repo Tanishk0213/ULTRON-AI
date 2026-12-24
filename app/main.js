@@ -2626,7 +2626,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         const file = await taskFiles.save(image, s.text, signal, directory);
         result =
           "Screenshot saved in " +
-          (directory ? "chosen folder" : s.text || "Pictures/Jiwa") +
+          (directory ? "chosen folder" : s.text || "Pictures/ULTRON") +
           ": " +
           file;
         stepNote(result);
