@@ -6,7 +6,7 @@ const { parseNavigation } = require("../app/live-navigation");
 const { LiveSpeech } = require("../app/live-speech");
 const { Gemini } = require("../app/gemini");
 const { defaults } = require("../app/providers");
-const phrase = "Chrome kholo, Gmail kholo aur usmein draft karo";
+const phrase = "Chrome open pannu, Gmail open pannu apparam adhula draft pannu";
 const call = (id, step) => ({ id, name: "desktop", args: { steps: [step] } });
 function session(t, overrides = {}) {
   const launched = [],
@@ -51,12 +51,11 @@ test("leading known instructions only, keeping the original remainder", () => {
     p.steps.map((s) => s.name),
     ["chrome", "gmail"],
   );
-  assert.equal(p.rest, "aur usmein draft karo");
+  assert.equal(p.rest, "apparam adhula draft pannu");
   for (const s of [
-    "JiWa, Chrome khol do Gmail kholo aur draft karo",
+    "ULTRON, Chrome thora Gmail open pannu apparam draft pannu",
     "Open Chrome then open Gmail and draft an email",
-    "Chrome kholo aur usme Gmail kholo phir draft karo",
-    "\u0915\u094d\u0930\u094b\u092e \u0916\u094b\u0932\u094b \u091c\u0940\u092e\u0947\u0932 \u0916\u094b\u0932\u094b \u0914\u0930 draft karo",
+    "Chrome open pannu apparam Gmail thora aduthu draft pannu",
   ]) {
     assert.deepEqual(
       parseNavigation(s).steps.map((x) => x.name),
@@ -65,15 +64,15 @@ test("leading known instructions only, keeping the original remainder", () => {
   }
   for (const s of [
     "write open Chrome and send it",
-    "tell him Chrome kholo",
+    "tell him Chrome open pannu",
     "Chrome",
     "Gmail",
     "open gmail.com and send",
     "open chrome://settings",
     "'open chrome'",
     "open terminal and run",
-    "Riya ko send karo",
-    "mat kholo",
+    "Riya ku send pannu",
+    "open pannadha",
     "click send",
     "pay now",
     "draft an email",
@@ -85,23 +84,23 @@ test("Chrome and Gmail both start while speaking, stale model proposal is replac
   const { bot, say, launched, actions, packets } = session(t);
   await bot.receive({ started: true });
   await say("Chrome");
-  await say("kholo");
+  await say("open pannu");
   assert.deepEqual(launched, []);
   await say(", Gmail");
   assert.deepEqual(launched, ["chrome"]);
   await bot.receive({
     calls: [call("stale", { action: "open", text: "chrome" })],
   });
-  await say(" kholo aur");
+  await say(" open pannu apparam");
   assert.deepEqual(launched, ["chrome", "gmail"]);
-  await say(" usmein draft karo");
+  await say(" adhula draft pannu");
   await say(phrase);
   assert.deepEqual(actions, []);
   await bot.receive({ ended: true, spoken: true });
   assert.deepEqual(launched, ["chrome", "gmail"]);
   assert.deepEqual(actions, []);
   const answer = packets.at(-1).toolResponse.functionResponses[0];
-  assert.match(answer.response.output, /aur usmein draft karo/);
+  assert.match(answer.response.output, /apparam adhula draft pannu/);
   assert.equal(answer.parts[0].inlineData.data, "BBBB");
   await bot.receive({
     calls: [
@@ -128,11 +127,11 @@ test("local recognizer gets a head start even with no provider text or activity 
 });
 test("one full transcript with done continues from the exact unconsumed request", async (t) => {
   const { bot, launched, packets } = session(t);
-  bot.localPrefix(parseNavigation("Chrome kholo Gmail"));
+  bot.localPrefix(parseNavigation("Chrome open pannu Gmail"));
   await flush();
   await bot.receive({ spoken: true, transcript: phrase, done: true });
   assert.deepEqual(launched, ["chrome", "gmail"]);
-  assert.match(JSON.stringify(packets.at(-1)), /usmein draft karo/);
+  assert.match(JSON.stringify(packets.at(-1)), /adhula draft pannu/);
 });
 test("a correction while Chrome starts drops queued Gmail, a barge-in drops the entire queue", async (t) => {
   for (const interrupt of [false, true]) {
@@ -148,7 +147,7 @@ test("a correction while Chrome starts drops queued Gmail, a barge-in drops the 
     await say(phrase);
     assert.deepEqual(calls, ["chrome"]);
     if (interrupt) await bot.receive({ interrupted: true });
-    else await say(" nahi ruko");
+    else await say(" illa nillu");
     gate.resolve();
     await flush();
     if (!interrupt) await bot.receive({ spoken: true, ended: true });
@@ -170,13 +169,13 @@ test("early navigation cannot run model actions or infer a Send approval", async
 });
 test("an explicit replacement opens only after the correction is complete", async (t) => {
   const { bot, say, launched } = session(t);
-  await say("Chrome kholo, Gmail kholo aur");
-  await say(" nahi, Edge kholo");
+  await say("Chrome open pannu, Gmail open pannu apparam");
+  await say(" illa, Edge open pannu");
   assert.ok(!launched.includes("edge"));
   await bot.receive({ spoken: true, ended: true });
   assert.ok(!launched.includes("edge"), "ambiguous correction must stop");
   const newer = session(t);
-  await newer.say("Chrome kholo");
+  await newer.say("Chrome open pannu");
   newer.bot.ready = true;
   newer.bot.ws = { bufferedAmount: 0, readyState: 0, close() {} };
   for (let n = 0; n < 25; n++) newer.bot.audio(Buffer.alloc(640));
@@ -185,7 +184,7 @@ test("an explicit replacement opens only after the correction is complete", asyn
   for (let n = 0; n < 12; n++) newer.bot.audio(Buffer.alloc(640, 20));
   await flush();
   assert.deepEqual(newer.launched, ["chrome"]);
-  await newer.say(", nahi, Edge kholo");
+  await newer.say(", illa, Edge open pannu");
   assert.deepEqual(newer.launched, ["chrome"]);
   await newer.bot.receive({ spoken: true, ended: true });
   assert.deepEqual(newer.launched, ["chrome", "edge"]);
@@ -202,15 +201,15 @@ test("a tab change during dictation stops the handoff", async (t) => {
   });
   assert.match(done[0], /tab or window changed/);
   assert.deepEqual(actions, []);
-  assert.doesNotMatch(JSON.stringify(packets), /draft karo/);
+  assert.doesNotMatch(JSON.stringify(packets), /draft pannu/);
 });
 test("a cumulative update adding a comma does not replay the opening clause", async (t) => {
   const { bot, say, launched, packets } = session(t);
-  await say("Chrome kholo");
+  await say("Chrome open pannu");
   await say(phrase);
   await bot.receive({ done: true });
   assert.deepEqual(launched, ["chrome", "gmail"]);
-  assert.match(JSON.stringify(packets.at(-1)), /usmein draft karo/);
+  assert.match(JSON.stringify(packets.at(-1)), /adhula draft pannu/);
 });
 test("an interrupted or failed launch never retries", async (t) => {
   const { bot, say, done, actions } = session(t, {
@@ -237,7 +236,7 @@ test("the local stream needs consistent revisions, ignores stale generations and
   const heard = [];
   const local = new LiveSpeech(worker, (p) => heard.push(p));
   function ready(generation = local.generation) {
-    worker.emit("message", { generation, texts: ["chrome kholo gmail", ""] });
+    worker.emit("message", { generation, texts: ["chrome open pannu gmail", ""] });
   }
   ready();
   assert.equal(heard.length, 0);

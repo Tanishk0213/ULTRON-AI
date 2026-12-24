@@ -35,9 +35,9 @@ const labels = new Map([
   ["git hub", "github"],
   ["krom", "chrome"],
 ]);
-const joiner = /^(?:and|then|aur|phir|fir|next)$/;
+const joiner = /^(?:and|then|apparam|apram|aduthu|next)$/;
 const correction =
-  /(?:^| )(?:no|never|not|dont|don t|nahi|nahin|mat|ruko|ruk|stop|cancel|wait|actually|instead|sorry|or|ya|unless|except|agar|if|without|but|lekin)(?: |$)/;
+  /(?:^| )(?:no|never|not|dont|don t|illa|vendam|venam|pannadha|nillu|niruthu|stop|cancel|wait|actually|instead|sorry|or|illana|unless|except|if|without|but|aana)(?: |$)/;
 function destination(name) {
   if (apps.has(name)) return "app";
   if (sites.has(name)) return "site";
@@ -45,16 +45,16 @@ function destination(name) {
 function parseNavigation(text) {
   if (!text || text.length > 4096 || /^\s*["“'‘]/.test(text)) return;
   const tokens = Array.from(text.matchAll(/[\p{L}\p{N}\p{M}]+/gu));
-  const words = tokens.map((m) => romanize(m[0]).toLowerCase());
+  const words = tokens.map((m) => m[0].toLowerCase());
   let i = 0;
   const consume = (re) => (re.test(words[i] || "") ? (++i, true) : false);
-  while (consume(/^(?:jiwa|bhai|please|zara|um|uh)$/)) {}
+  while (consume(/^(?:ultron|please|konjam|ippo|um|uh)$/)) {}
   const steps = [];
   while (i < words.length && steps.length < 4) {
     if (steps.length) {
       while (consume(joiner)) {}
-      if (words[i] === "uske" && words[i + 1] === "baad") i += 2;
-      consume(/^(?:usme|usmein|isme|ismein|wahan|there)$/);
+      if (words[i] === "adhuku" && (words[i + 1] === "apparam" || words[i + 1] === "apram")) i += 2;
+      consume(/^(?:adhula|ithula|anga|there)$/);
       consume(/^please$/);
     }
     const english = consume(/^(?:open|launch|start)$/);
@@ -72,10 +72,10 @@ function parseNavigation(text) {
       break;
     i += pair ? 2 : 1;
     if (!english) {
-      consume(/^ko$/);
-      if (consume(/^(?:khol|open)$/)) {
-        if (!consume(/^(?:do|lo|de|karo)$/)) break;
-      } else if (!consume(/^kholo$/)) break;
+      consume(/^(?:ah|va)$/);
+      if (consume(/^open$/)) {
+        if (!consume(/^(?:pannu|panu|panni)$/)) break;
+      } else if (!consume(/^(?:thora|thiranthu)$/)) break;
     }
     const end = tokens[i - 1].index + tokens[i - 1][0].length;
     const gap = text.slice(end, tokens[i]?.index);
@@ -86,14 +86,14 @@ function parseNavigation(text) {
   }
   if (!steps.length) return;
   const last = steps.at(-1);
-  const rest = text.slice(last.end).replace(/^[\s.,;!\u0964]+/u, "");
+  const rest = text.slice(last.end).replace(/^[\s.,;!]+/u, "");
   const following = words[last.after];
   // Only cross a clause boundary indicated by actual words. A timer or
   // confidence score alone never turns an incomplete phrase into an action.
   const continued =
     !!following &&
     (joiner.test(following) ||
-      /^(?:open|launch|usme|usmein|isme|ismein|uske|wahan|there|draft|compose|write|type|search|scroll|click|send|create|make|please)$/.test(
+      /^(?:open|launch|adhula|ithula|adhuku|anga|there|draft|compose|write|type|search|scroll|click|send|create|make|please)$/.test(
         following,
       ) ||
       !!destination(labels.get(following) || following) ||
@@ -103,7 +103,7 @@ function parseNavigation(text) {
   const instructions = words
     .join(" ")
     .split(
-      /\b(?:type|dictate|likho|saying|that says|draft karo ki|draft this|write this)\b/,
+      /\b(?:type|dictate|ezhuthu|type pannu|saying|that says|draft this|write this)\b/,
     )[0];
   const refused = correction.test(instructions);
   return { steps, rest, continued, refused };
@@ -111,18 +111,18 @@ function parseNavigation(text) {
 // A correction can replace queued work only after the entire utterance.
 // Accept only a fresh, complete opening command, never arbitrary text.
 function correctedDestination(text) {
-  const words = romanize(text || "")
+  const words = String(text || "")
     .toLowerCase()
     .replace(/[,.!]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
   if (
-    /\b(?:write|draft|type|likho|dictate|send|message|cancel|stop|ruko)\b/.test(
+    /\b(?:write|draft|type|ezhuthu|dictate|send|message|cancel|stop|nillu|niruthu)\b/.test(
       words,
     )
   )
     return;
-  const match = /^(.+?) (?:actually|instead|no|nahi|nahin) (.+)$/.exec(words);
+  const match = /^(.+?) (?:actually|instead|no|illa) (.+)$/.exec(words);
   if (!match) return;
   const before = parseNavigation(match[1]);
   const after = parseNavigation(match[2].replace(/ instead$/, ""));

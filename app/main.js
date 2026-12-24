@@ -132,7 +132,7 @@ const ownNames = () =>
   [
     process.execPath && path.basename(process.execPath),
     app.getName?.(),
-    "app.jiwa.desktop",
+    "app.ultron.desktop",
   ].filter(Boolean);
 let openWindows;
 const desktop = () =>
@@ -216,8 +216,8 @@ const {
 const { language, translate } = require("./i18n");
 let locale = "en";
 const tr = (text, values) =>
-  translate(locale, text, values).replaceAll("Opensky", "Jiwa");
-const jiwa = require("./jiwa");
+  translate(locale, text, values).replaceAll("Opensky", "ULTRON");
+const jiwa = require("./ultron");
 let hub;
 let visibility;
 const provider = () =>
@@ -374,7 +374,7 @@ const ui = (name, data) => {
               "Action unconfirmed · Check the floating bar",
           reply: "Response received",
           notice: island?.available
-            ? "Check Jiwa at the top of the screen"
+            ? "Check ULTRON at the top of the screen"
             : "Check the floating bar",
           missed: "Try again",
           paused: "Paused for review",
@@ -746,8 +746,8 @@ updates.downloaded = () => metrics.send("update_downloaded");
 updates.announce = (version) => {
   if (!Notification.isSupported()) return;
   const notice = new Notification({
-    title: "Jiwa " + version + " is available",
-    body: "Open Jiwa to review the update.",
+    title: "ULTRON " + version + " is available",
+    body: "Open ULTRON to review the update.",
   });
   notice.on("click", () => hub?.show());
   notice.show();
@@ -1352,7 +1352,7 @@ function stop(message = "") {
     haptic();
   }
   visibility?.restore();
-  presence?.setToolTip("Jiwa");
+  presence?.setToolTip("ULTRON");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (message) problem(message);
@@ -1387,7 +1387,7 @@ function finish(message, kind = "done") {
   memoryInput = "";
   guard.reset(numbers.active || !!choice.task);
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Jiwa");
+  presence?.setToolTip(voice ? listeningTip() : "ULTRON");
   disarm();
   busy = false;
   end(kind, message);
@@ -2186,7 +2186,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         operations.includes(a) &&
         lastLaunch &&
         performance.now() < lastLaunch.until &&
-        /(?:^|\s)(?:it|isko|isse|ise|usko|isey|इसे|इसको|उसको|उसे)(?:\s|$)/iu.test(
+        /(?:^|\s)(?:it|idha|itha|idhu|adhu)(?:\s|$)/iu.test(
           memoryInput || request,
         )
       ) {
@@ -2546,7 +2546,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
               if (
                 first?.tabs?.length === 1 &&
                 first.tabs[0].selected &&
-                /^(?:new tab|नया टैब|start page|about:blank)$/iu.test(
+                /^(?:new tab|start page|about:blank)$/iu.test(
                   first.tabs[0].name,
                 )
               )
@@ -2591,7 +2591,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         let directory;
         if (s.text === "choose") {
           const picked = await dialog.showOpenDialog({
-            title: "Where should Jiwa save the screenshot?",
+            title: "Where should ULTRON save the screenshot?",
             properties: ["openDirectory", "createDirectory"],
           });
           if (picked.canceled || !picked.filePaths[0])
@@ -2617,7 +2617,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           s.text,
           async () => {
             const picked = await dialog.showOpenDialog({
-              title: "Choose a file for Jiwa",
+              title: "Choose a file for ULTRON",
               properties: ["openFile"],
             });
             return picked.canceled ? null : picked.filePaths[0];
@@ -2655,7 +2655,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         {
           const { response } = await dialog.showMessageBox({
             type: "question",
-            title: "Jiwa",
+            title: "ULTRON",
             message: "Attach this file to the current browser page?",
             detail:
               file +
@@ -2739,7 +2739,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           if (!localOnly)
             result = [
               result,
-              `${s.text} was already open, so Jiwa switched to it instead of opening another.`,
+              `${s.text} was already open, so ULTRON switched to it instead of opening another.`,
             ]
               .filter(Boolean)
               .join(" ");
@@ -3349,9 +3349,8 @@ async function recoverChange(
 }
 const handsFree =
   "Hands-free mode. Carry out the user's requested steps without routine approval questions or narration. If a step fails, inspect the new screenshot and try a different visible control when safe. Never guess another app, site, file or window. If the goal is ambiguous, a required detail is missing or you remain blocked, ask one short question that will let you continue. Stop at once when the user says stop, presses Esc or takes over the mouse or keyboard.";
-// Hinglish is shown in Latin letters, even when speech comes back in Devanagari.
-const latin = (text) =>
-  languageCode(config.language) === "hi-Latn" ? romanize(text) : text;
+// Keep text as Latin script for English and Tanglish.
+const latin = (text) => text;
 // The model ChatGPT picked when nobody chose one.
 let chosen = "";
 function configured() {
@@ -4411,7 +4410,7 @@ else
       notify: (body) => {
         const { Notification } = require("electron");
         if (Notification.isSupported())
-          new Notification({ title: "Jiwa", body }).show();
+          new Notification({ title: "ULTRON", body }).show();
       },
     });
     memory.init(
@@ -4704,7 +4703,7 @@ else
             if (op === "chooseFile") {
               taskFiles.current = null;
               const selection = await dialog.showOpenDialog(win, {
-                title: "Choose a file for Jiwa",
+                title: "Choose a file for ULTRON",
                 properties: ["openFile"],
               });
               if (!selection.canceled && !busy && !voice)

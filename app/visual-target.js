@@ -232,9 +232,7 @@ async function identify(guard, task, step, check, smart, note, expected) {
   throw Error("Could not uniquely identify that control.");
 }
 function videoTitle(value) {
-  if (
-    /\b(?:sponsored|advertisement|ads?|shorts?|promoted)\b|विज्ञापन/i.test(value)
-  )
+  if (/\b(?:sponsored|advertisement|ads?|shorts?|promoted)\b/i.test(value))
     return;
   const name = value.toLowerCase();
   const title = name

@@ -1,27 +1,29 @@
 :root {
-  --color-surface-top: #222327;
-  --color-surface-bottom: #222327;
-  --color-surface-solid: #222327;
-  --color-accent: #1962c6;
-  --color-sky: #78afff;
-  --color-ice: #90bfff;
-  --color-well: #141519;
-  --color-text-2: #dfdfe3;
-  --color-text-3: #bdbfc6;
-  --color-line: #ffffff22;
+  --color-surface-top: #131113f5;
+  --color-surface-bottom: #0c0a0cf7;
+  --color-surface-solid: #111013;
+  --color-accent: #ff4937;
+  --color-sky: #ff7a61;
+  --color-ice: #ff9c88;
+  --color-well: #09090b;
+  --color-text-2: #e3dfe0;
+  --color-text-3: #b7b3b8;
+  --color-line: #4d2e2a88;
   --surface: var(--color-surface-solid);
 }
 #bar {
-  box-shadow: inset 0 0 0 1px var(--color-line);
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    0 12px 36px #00000088;
 }
 #command img,
 header img {
-  border-radius: 0;
-  filter: grayscale(1) brightness(1.6);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px #ff493766);
 }
 #go.mic {
-  background: var(--color-text);
-  color: var(--color-on-light);
+  background: linear-gradient(150deg, #ff7254, #f13123);
+  color: #ffffff;
 }
 #win {
   background: var(--surface);
@@ -54,7 +56,7 @@ header img {
   }
   #command img,
   header img {
-    filter: brightness(0.15) grayscale(1);
+    filter: drop-shadow(0 0 4px #ff493755);
   }
   .btn.pri,
   .btn.pri:hover {

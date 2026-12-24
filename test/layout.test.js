@@ -14,16 +14,15 @@ test("complete bilingual layout commands preserve order and screen choice", () =
     monitor: 2,
   });
   for (const text of [
-    "पेंट को लेफ्ट और वीएस कोड को राइट लगा दो",
-    "bhai, Paint ko left aur VS Code ko right laga do",
+    "Paint ah left la apparam VS Code ah right la vai",
     "put VS Code on the right and Paint on the left",
   ])
     assert.deepEqual(parse(text).apps, ["paint", "vscode"]);
   assert.deepEqual(
-    parse("Chrome, Notepad, Paint aur Calculator ko grid mein laga do").apps,
+    parse("Chrome, Notepad, Paint apparam Calculator ah grid la vai").apps,
     ["chrome", "notepad", "paint", "calculator"],
   );
-  assert.deepEqual(parse("क्रोम और नोटपैड को साइड बाय साइड लगा दो").apps, [
+  assert.deepEqual(parse("Chrome apparam Notepad side by side vai").apps, [
     "chrome",
     "notepad",
   ]);
@@ -31,8 +30,8 @@ test("complete bilingual layout commands preserve order and screen choice", () =
     desktopRequest("Safari and TextEdit side by side", "darwin").apps,
     ["browser", "notepad"],
   );
-  assert.equal(parse("dono ko side by side laga do").kind, "pair");
-  assert.equal(parse("Notepad aur Notes side by side").kind, "clarify");
+  assert.equal(parse("rendum side by side vai").kind, "pair");
+  assert.equal(parse("Notepad and Notes side by side").kind, "clarify");
 });
 
 test("dictation, unrelated app launches, negations and incomplete layouts stay out", () => {
@@ -43,7 +42,7 @@ test("dictation, unrelated app launches, negations and incomplete layouts stay o
     "open chrome side by side",
     "put Chrome left and Edge left",
     "don't arrange chrome and paint",
-    "chrome aur paint side by side mat lagao",
+    "chrome and paint side by side arrange pannadha",
     "click on Connect then type yes",
     "click the second tab",
     "click on the left",
@@ -57,7 +56,7 @@ test("dictation, unrelated app launches, negations and incomplete layouts stay o
     assert.equal(parse(text), undefined, text);
   assert.equal(declinedAction("Don't arrange Chrome and Paint"), true);
   assert.equal(
-    declinedAction("Chrome aur Paint ko side by side mat lagao"),
+    declinedAction("Chrome and Paint side by side arrange pannadha"),
     true,
   );
   assert.equal(
@@ -67,25 +66,25 @@ test("dictation, unrelated app launches, negations and incomplete layouts stay o
 });
 
 test("voice resolves named clicks and short scroll follow-ups expire", () => {
-  assert.deepEqual(parse("Connect par double click karo"), {
+  assert.deepEqual(parse("Connect la double click pannu"), {
     kind: "target",
     label: "connect",
     gesture: "double_click",
   });
   assert.equal(parse("right-click on Save").gesture, "right_click");
-  assert.equal(parse("कनेक्ट पर क्लिक करो").gesture, "click");
-  assert.equal(parse("thoda neeche scroll karo").dy, 200);
+  assert.equal(parse("Connect mela click pannu").gesture, "click");
+  assert.equal(parse("konjam keela scroll pannu").dy, 200);
   assert.equal(parse("scroll up a lot").dy, -1200);
   let clock = 0;
   const commands = new LocalCommands(() => clock);
-  assert.equal(commands.peek("thoda aur"), undefined);
+  assert.equal(commands.peek("konjam innum"), undefined);
   commands.completed({ action: "scroll", dy: -1200 });
-  assert.equal(commands.peek("thoda aur").dy, -200);
-  assert.equal(commands.match("थोड़ा और").dy, -200);
-  assert.equal(commands.match("thoda aur"), undefined);
+  assert.equal(commands.peek("konjam innum").dy, -200);
+  assert.equal(commands.match("innum konjam").dy, -200);
+  assert.equal(commands.match("konjam innum"), undefined);
   commands.completed({ action: "scroll", dy: 200 });
   clock = 16000;
-  assert.equal(commands.match("thoda aur"), undefined);
+  assert.equal(commands.match("konjam innum"), undefined);
 });
 
 test("non-primary monitors use their own work area, scaling and negative origin", () => {
@@ -160,7 +159,7 @@ test("open only missing apps, adjust a clamped width, swap and restore original 
   const a = add("paint"),
     original = a.where;
   a.min = 822;
-  await run("Paint aur Chrome side by side");
+  await run("Paint apparam Chrome side by side");
   const b = apps.chrome;
   assert.deepEqual(
     log.filter((t) => t.startsWith("open")),
@@ -183,7 +182,7 @@ test("undo restores each original position once, and never matches replacement a
     b = add("paint");
   const original = [a.where, b.where];
   await run("Chrome and Paint side by side");
-  await run("pichla layout wapas lao");
+  await run("pazhaya layout kondu va");
   assert.deepEqual([a.where, b.where], original);
   await run("Chrome and Paint side by side");
   b.gone = true;
@@ -231,7 +230,7 @@ test("use the last two distinct successful app opens briefly and never reopen on
   add("chrome");
   add("paint");
   layouts.opened("chrome");
-  assert.match(await run("dono ko side by side laga do"), /Which two/);
+  assert.match(await run("rendum side by side vai"), /Which two/);
   layouts.opened("paint");
   layouts.opened("paint");
   assert.match(await run("put them side by side"), /2 windows/);
@@ -266,7 +265,7 @@ test("arrange windows of one app without guessing which pair or opening more win
     return list;
   };
   assert.match(
-    await run("Chrome ki dono windows ko side by side laga do"),
+    await run("Chrome oda rendu windows side by side vai"),
     /Which two/,
   );
   assert.deepEqual(log, []);

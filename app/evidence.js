@@ -233,7 +233,7 @@ function proves(goal, items) {
       same.some(
         (c) =>
           !goal.old.includes(c.target.control.id) &&
-          /^(?:message sent|email sent|view sent message|संदेश भेजा गया)[.!]?$/iu.test(
+          /^(?:message sent|email sent|view sent message)[.!]?$/iu.test(
             c.name,
           ),
       )

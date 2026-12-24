@@ -98,7 +98,7 @@ test("how a request ended is told, longer when it needs reading", () => {
   assert.equal(notice.detail, "Allow the microphone");
   assert.ok(notice.wait > 3500);
   assert.equal(noteFor({ kind: "paused" }).tone, "warn");
-  assert.equal(noteFor({ kind: "notice", notice: { title: 5 } }).label, "Jiwa");
+  assert.equal(noteFor({ kind: "notice", notice: { title: 5 } }).label, "ULTRON");
 });
 
 test("the island shows only while Jiwa is doing something", () => {

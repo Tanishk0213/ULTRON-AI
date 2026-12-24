@@ -181,7 +181,7 @@ function nextMode(mode, name, data) {
     case "answering":
       return text === null
         ? mode
-        : { tone: "reply", label: "Jiwa", detail: text };
+        : { tone: "reply", label: "ULTRON", detail: text };
     case "status":
       return text === null
         ? mode
@@ -207,7 +207,7 @@ function noteFor(end) {
     const { title, text } = end.notice || {};
     return {
       tone: "warn",
-      label: typeof title === "string" && title ? title : "Jiwa",
+      label: typeof title === "string" && title ? title : "ULTRON",
       detail: typeof text === "string" ? text : "",
       wait: 8000,
     };
@@ -215,10 +215,10 @@ function noteFor(end) {
   const detail = typeof end?.text === "string" ? end.text : "";
   const [tone, label, wait] = {
     done: ["done", "Done", 3500],
-    reply: ["reply", "Jiwa", 6000],
+    reply: ["reply", "ULTRON", 6000],
     paused: ["warn", "Paused", 8000],
     missed: ["warn", "Try again", 4000],
-  }[end?.kind] || ["reply", "Jiwa", 5000];
+  }[end?.kind] || ["reply", "ULTRON", 5000];
   return { tone, label, detail, wait };
 }
 // What the island shows, or null to fold it away. The island and the

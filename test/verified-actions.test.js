@@ -7,14 +7,12 @@ const { findLabel } = require("../app/controls/map");
 const { filterIdleKeyState, windowsTyping } = require("../app/input-guard");
 const parse = (text) => desktopRequest(text, "win32");
 
-test("common complete new-tab and minimize-all requests in Hindi, English and Hinglish", () => {
+test("common complete new-tab and minimize-all requests in English and Tanglish", () => {
   for (const text of [
-    "naya tab khol do",
-    "नया टैब खोल दो",
+    "pudhu tab open pannu",
     "open a new tab",
-    "Chrome mein ek naya tab kholo",
-    "क्रोम में एक नया टैब खोलो",
-    "bhai, new tab open karo",
+    "Chrome la oru pudhu tab thora",
+    "new tab open pannu",
     "click on the new tab button",
   ])
     assert.equal(parse(text)?.kind, "new_tab", text);
@@ -22,12 +20,9 @@ test("common complete new-tab and minimize-all requests in Hindi, English and Hi
   for (const text of [
     "minimize all windows",
     "show desktop",
-    "sab minimize karo",
-    "window mein jitni bhi saari screen khuli hui hai, usko minimize kar de",
-    "jitni bhi windows khuli hain sabko minimize kar do",
-    "सारी विंडो मिनिमाइज कर दो",
-    "विंडोज में जितनी भी सारी स्क्रीन खुली हुई है उसको मिनिमाइज कर दे",
-    "saari windows ko minimize kar do",
+    "ella windows um minimize pannu",
+    "ellam open windows minimize pannu",
+    "desktop kaatu",
   ])
     assert.equal(parse(text)?.kind, "minimize_all", text);
 });
@@ -36,16 +31,16 @@ test("one window, dictation, negation and chained requests do not expand into gl
   for (const text of [
     "minimize Chrome",
     "minimize",
-    "window minimize karo",
+    "window minimize pannu",
     "Quickly minimize all except Slack",
     "don't minimize all windows",
-    "naya tab mat kholna",
+    "pudhu tab open pannadha",
     "write open a new tab",
     "type minimize all windows",
-    "naya tab khol do aur search karo",
+    "pudhu tab open pannu apparam search pannu",
     "open a new tab and close the other ones",
     "minimize all Chrome windows",
-    "sab windows minimize mat karo",
+    "ella windows minimize pannadha",
     "close the tab",
   ])
     assert.equal(parse(text), undefined, text);

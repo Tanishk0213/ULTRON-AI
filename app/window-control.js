@@ -24,7 +24,7 @@ const operations = [
 const { knownWindow, matchesApp } = require("./open-check");
 const { storeId } = require("./windows-apps");
 const currentWindow =
-  /^(?:active|current|foreground|(?:this|current|active|foreground|focused|selected)[ _-](?:app|window)|is window|yeh? window|is app|इस विंडो|यह विंडो|ये विंडो|इस ऐप)$/u;
+  /^(?:active|current|foreground|(?:this|current|active|foreground|focused|selected)[ _-](?:app|window)|intha window|intha app)$/u;
 function windowTarget(
   value,
   platform = process.platform,
@@ -37,7 +37,7 @@ function windowTarget(
     .replace(/\s+/g, " ")
     .replace(/^the /, "");
   if (platform === "win32" && currentWindow.test(s)) return "active";
-  const name = normalize(s.replace(/(?: ki| की)? (?:window|विंडो)$/u, ""));
+  const name = normalize(s.replace(/(?: oda)? window$/u, ""));
   if (Object.hasOwn(apps, name)) return name;
   if (
     platform === "win32" &&
@@ -55,52 +55,43 @@ function windowCommand(
 ) {
   const s = input
     .toLowerCase()
-    .replace(/[.!?।]+$/u, "")
+    .replace(/[.!?]+$/u, "")
     .trim()
-    .replace(/^(?:(?:ab|phir|bhai|zara|भाई|अब|फिर|ज़रा)[, ]+)+/u, "")
-    .replace(/^(?:google chrome|(?:गूगल )?क्रोम)(?= |$)/u, "chrome")
-    .replace(/^कैलकुलेटर/u, "calculator")
+    .replace(/^(?:(?:ippo|konjam)[, ]+)+/u, "")
+    .replace(/^google chrome(?= |$)/u, "chrome")
     .replace(/^(?:vs code|visual studio code)/, "vscode")
-    .replace(/(?:लेफ्ट|बाईं|बाएं|बायें|बायीं|बाएँ)(?= |$)/gu, "left")
-    .replace(/(?:राइट|दाईं|दाएं|दायें|दायीं|दाएँ)(?= |$)/gu, "right")
-    .replace(/\b(?:baayi|baye|baaye|baayen)\b/g, "left")
-    .replace(/\b(?:daayi|daye|daaye|daayen)\b/g, "right")
-    .replace(/(?:साइड|तरफ़?|taraf)/gu, "side")
-    .replace(/(?:drag kar ?ke|ड्रैग कर ?के) (?=laga|लगा)/gu, "");
+    .replace(/\bidathu\b/g, "left")
+    .replace(/\bvaladhu\b/g, "right")
+    .replace(/pakkam/gu, "side");
   const en = /^(close|minimi[sz]e|maximi[sz]e|restore) (.+)$/.exec(s);
-  const hi =
-    /^(.+?) (?:ko |को )?(band|close|minimi[sz]e|maximi[sz]e|restore|बंद)(?: kar do| kar de| karo| कर दो| कर दे| करो)?$/.exec(
+  const ta =
+    /^(.+?) (?:ah |va )?(moodu|mudu|close|minimi[sz]e|maximi[sz]e|restore)(?: pannu| panni vidu)?$/.exec(
       s,
     );
-  if (en || hi) {
-    const name = windowTarget(en?.[2] || hi[1], platform, normalize);
+  if (en || ta) {
+    const name = windowTarget(en?.[2] || ta[1], platform, normalize);
     if (!name) return;
     const action =
-      (en?.[1] || hi[2]).replace(/^(band|बंद)$/, "close").replace("ise", "ize") +
+      (en?.[1] || ta[2]).replace(/^(moodu|mudu)$/, "close").replace("ise", "ize") +
       "_window";
     return { action, text: name };
   }
   if (!/(?:^| )(left|right)(?: |$)/.test(s)) return;
   const side =
-    /^(?:(.*?) )?(left|right)(?: side| half)?(?: of (?:the )?screen| mein| me| par| pe| में| पर)?(?: laga ?(?:do|de)| lagao| kar ?(?:do|de)| rakho| rakh do| shift karo| drag (?:karo|kar do)| snap (?:karo|kar do)| लगा ?(?:दो|दे)| लगाओ| रख दो| ड्रैग करो| कर दो)?(?: screen ke)?$/u.exec(
+    /^(?:(.*?) )?(left|right)(?: side| half)?(?: of (?:the )?screen| la)?(?: (?:drag panni )?(?:vai|podu|pannu|shift pannu|drag pannu|snap pannu))?$/u.exec(
       s,
     );
   if (!side) return;
   let subject = (side[1] || "")
     .replace(/^(?:snap|move|put|drag|dock|shift)(?: |$)/, "")
     .replace(/(?:^| )(?:to |on |onto )?(?:the|to|on|onto)$/, "")
-    .replace(/(?:^| )(?:screen ke|screen ki|स्क्रीन के|स्क्रीन की)$/u, "")
-    .replace(
-      /(?:^| )(?:(?:minimi[sz]e|छोटा|drag|utha|उठा|ड्रैग) ?(?:karke|kar ke|ke|करके|कर|के))$/u,
-      "",
-    )
-    .replace(/ (?:ko|को)$/u, "")
+    .replace(/(?:^| )screen oda$/u, "")
+    .replace(/(?:^| )(?:minimi[sz]e|drag|eduthu) panni$/u, "")
+    .replace(/ (?:ah|va)$/u, "")
     .trim();
   if (
-    /^(?:this|this one|it|isko|isse|ise|usko|use|isey|इसे|इसको|उसको|उसे)$/u.test(
-      subject,
-    ) ||
-    (!subject && /(?:laga|lagao|लगा|rakho|snap |रख दो)/u.test(s))
+    /^(?:this|this one|it|idha|itha|adha|idhu|adhu)$/u.test(subject) ||
+    (!subject && /(?:vai|podu|snap )/u.test(s))
   )
     subject = "active";
   const target = windowTarget(subject, platform, normalize);

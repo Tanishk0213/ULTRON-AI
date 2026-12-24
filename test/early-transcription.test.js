@@ -267,7 +267,7 @@ test("a remote audio provider gets no speculative request", async () => {
 
 test("a 400 ms hesitation keeps an incomplete click open for a correction", async () => {
   const { input, actions, signals, errors } = setup(LocalVision, (n) =>
-    n === 1 ? "Click." : "Neeche karo.",
+    n === 1 ? "Click." : "Keela po.",
   );
   input(20);
   await tick();
@@ -283,9 +283,9 @@ test("checking a short command never consumes a scroll follow-up or commits a pa
   const { LocalCommands } = require("../app/commands");
   const shortcuts = new LocalCommands();
   shortcuts.completed({ action: "scroll", dy: -600 });
-  assert.equal(shortcuts.complete("click karo"), false);
+  assert.equal(shortcuts.complete("click pannu"), false);
   assert.equal(shortcuts.complete("Type hello"), false);
-  assert.equal(shortcuts.complete("Chrome kholo"), true);
+  assert.equal(shortcuts.complete("Chrome open pannu"), true);
   assert.equal(shortcuts.complete("a little more"), true);
   assert.deepEqual(shortcuts.match("a little more"), {
     action: "scroll",
@@ -306,13 +306,13 @@ test("the local recognizer never executes a late guess after Stop in the extende
 test("self correction resolves exact app launches, leaving dictation and ambiguous text intact", () => {
   const { correctedLaunch, declinedAction } = require("../app/commands");
   assert.equal(
-    correctedLaunch("Chrome kholo… nahi, Paint kholo", "auto", "win32"),
-    "Paint kholo",
+    correctedLaunch("Chrome open pannu… illa, Paint open pannu", "auto", "win32"),
+    "Paint open pannu",
   );
   for (const literal of [
-    "Likho Chrome mat kholo",
+    "Ezhuthu Chrome open pannadha",
     "Type do not click",
-    "Chrome kholo nahi pata",
+    "Chrome open pannu illa theriyala",
     "Open chrome, no, write code",
   ]) {
     assert.equal(correctedLaunch(literal, "auto", "win32"), literal);
@@ -324,7 +324,7 @@ test("negated local speech does not start a fallback model turn", async () => {
   for (const Client of [LocalVision, Vercel, CustomGateway]) {
     const { client, input, actions, errors } = setup(
       Client,
-      () => "Chrome mat kholo",
+      () => "Chrome open pannadha",
     );
     const replies = [];
     client.done = (text) => replies.push(text);

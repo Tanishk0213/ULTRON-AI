@@ -278,7 +278,7 @@ public sealed class ActiveWindow {
       foreach (AutomationElement button in tab.CachedChildren) {
         if (button.Cached.ControlType != ControlType.Button || !Allowed(button)) continue;
         var name = button.Cached.Name.Trim().ToLowerInvariant();
-        if (name != "close" && name != "close tab" && name != "बंद करें" && name != "टैब बंद करें") continue;
+        if (name != "close" && name != "close tab") continue;
         var p = Center(button);
         if (p == null || !tab.Cached.BoundingRectangle.Contains(new Point(p[0],p[1]))) continue;
         if (probe != null) {
@@ -323,8 +323,7 @@ public sealed class ActiveWindow {
        || field.Current.IsPassword || !field.Current.IsEnabled || field.Current.IsOffscreen) return null;
     string label=(field.Current.Name??"").ToLowerInvariant();
     string kind=(field.Current.ClassName??"").ToLowerInvariant();
-    bool known=kind.Contains("omnibox") || label.Contains("address") ||
-       label.Contains("पता") || label.Contains("खोज बार") || label.Contains("पता बार");
+    bool known=kind.Contains("omnibox") || label.Contains("address");
     if(!known)return null;
     var parent=field;
     for(int i=0;i<24;i++){
@@ -351,8 +350,7 @@ public sealed class ActiveWindow {
         var name = (el.Current.Name ?? "").Trim().ToLowerInvariant();
         if (reload) {
           if (name != "reload" && name != "reload this page" && name != "reload current page" &&
-              name != "refresh" && name != "refresh (ctrl+r)" && name != "reload (ctrl+r)" &&
-              name != "फिर से लोड करें" && name != "इस पेज को फिर से लोड करें") continue;
+              name != "refresh" && name != "refresh (ctrl+r)" && name != "reload (ctrl+r)") continue;
           var ancestor=parent;
           bool toolbar=false;
           for (int i=0; i<8 && ancestor!=null && !Automation.Compare(ancestor,root); i++) {
@@ -361,7 +359,7 @@ public sealed class ActiveWindow {
           }
           if (!toolbar || el.Current.ProcessId!=owner) continue;
         } else if (name != "new tab" && name != "open a new tab" && name != "open new tab" &&
-            name != "new tab (ctrl+t)" && name != "नया टैब" && name != "नया टैब खोलें") continue;
+            name != "new tab (ctrl+t)") continue;
         var p = Center(el);
         if (p == null) continue;
         var top = Hit(p[0],p[1]);

@@ -18,9 +18,8 @@ test("fresh, another and ambiguous spoken tab commands remain distinct", () => {
       "go to a new tab",
       "open another tab",
       "could you please open one more tab",
-      "एक और टैब खोल दो",
       "nueva pestaña",
-      "ek aur tab khol de",
+      "innoru tab open pannu",
     ])
       assert.equal(direct(phrase, platform)?.kind, "new_tab", phrase);
     assert.equal(
@@ -28,8 +27,8 @@ test("fresh, another and ambiguous spoken tab commands remain distinct", () => {
       "edge",
     );
     for (const phrase of [
-      "doosra tab kholo",
-      "दूसरा टैब खोल दो",
+      "rendavadhu tab open pannu",
+      "rendavadhu tab thora",
       "open the second tab",
     ]) {
       const task = direct(phrase, platform);
@@ -47,17 +46,16 @@ test("fresh, another and ambiguous spoken tab commands remain distinct", () => {
 test("direction and strength survive alternate word order and bilingual page units", () => {
   for (const phrase of [
     "scroll this page down a little",
-    "thoda sa page neeche kar do",
-    "इस पेज को थोड़ा नीचे कर दो",
+    "konjam page ah keela scroll pannu",
     "scroll down slightly",
     "scroll the page a bit",
   ])
     assert.equal(parse(phrase)?.dy, 200, phrase);
   for (const [pages, phrase] of [
     [0.5, "scroll down half a page"],
-    [-0.5, "आधा पेज ऊपर स्क्रॉल कर दो"],
+    [-0.5, "ara pakkam mela scroll pannu"],
     [-2, "scroll up two pages"],
-    [2, "do page neeche scroll kar do"],
+    [2, "rendu page keela scroll pannu"],
     [-3, "scroll 3 pages up"],
     [1, "go down a full page"],
   ]) {
@@ -91,8 +89,8 @@ test("follow-ups reuse a recent scroll amount without replaying other inputs", (
   history.completed({ action: "scroll", dy: -900 });
   assert.equal(history.peek("again"), undefined);
   assert.equal(history.peek("scroll again").dy, -900);
-  assert.equal(history.peek("fir se scroll karo").dy, -900);
-  assert.equal(history.peek("thoda aur").dy, -200);
+  assert.equal(history.peek("innoru thadava scroll pannu").dy, -900);
+  assert.equal(history.peek("konjam innum").dy, -200);
   now = 15000;
   assert.equal(history.peek("scroll again"), undefined);
 });
@@ -103,17 +101,15 @@ test("browser media and reload requests need an explicit, complete intent", () =
       [
         "reload",
         "refresh this page",
-        "is page ko refresh kar do",
-        "पेज रिफ्रेश करो",
+        "intha page ah refresh pannu",
       ],
     ],
     [
       "pause",
       [
         "pause the video",
-        "video rok do",
-        "वीडियो रोक दो",
-        "is video ko pause kar do",
+        "video niruthu",
+        "intha video va pause pannu",
       ],
     ],
     [
@@ -121,14 +117,13 @@ test("browser media and reload requests need an explicit, complete intent", () =
       [
         "play the video",
         "resume this video",
-        "ye video chala do",
-        "वीडियो चलाओ",
+        "intha video podu",
       ],
     ],
-    ["mute", ["mute the video", "video mute karo", "वीडियो म्यूट कर दो"]],
+    ["mute", ["mute the video", "video mute pannu"]],
     [
       "unmute",
-      ["unmute this video", "video ko unmute kar do", "वीडियो अनम्यूट करो"],
+      ["unmute this video", "video va unmute pannu"],
     ],
   ])
     for (const phrase of phrases)
@@ -138,8 +133,8 @@ test("browser media and reload requests need an explicit, complete intent", () =
     "resume",
     "mute",
     "stop",
-    "mute Jiwa",
-    "video band karo",
+    "mute ULTRON",
+    "video moodu",
     "don't play the video",
     "open a video",
     "pause it",
@@ -161,7 +156,7 @@ test("browser media and reload requests need an explicit, complete intent", () =
   );
   if (["win32", "darwin"].includes(process.platform)) {
     const localCommands = new LocalCommands();
-    assert.equal(localCommands.complete("naye tab khol lo"), true);
+    assert.equal(localCommands.complete("pudhu tab open pannu"), true);
     assert.equal(localCommands.complete("pause the video"), true);
     assert.equal(localCommands.complete("pause"), false);
   }
@@ -169,15 +164,14 @@ test("browser media and reload requests need an explicit, complete intent", () =
 test("named hover preserves the visible control, gesture and optional position", () => {
   for (const [phrase, label, position] of [
     ["hover over the Save button", "save"],
-    ["Save button par mouse le jao", "save"],
-    ["Search button par mouse le jao", "search"],
-    ["mouse ko Save button pe le jao", "save"],
-    ["माउस को सेव बटन पर ले जाओ", "सेव"],
+    ["Save button mela mouse vai", "save"],
+    ["Search button la mouse kondu po", "search"],
+    ["mouse ah Save button mela kondu po", "save"],
     ["hover over the Save button on the right", "save", "right"],
-    ["बाएं वाले सेव बटन पर माउस ले जाओ", "सेव", "left"],
-    ["bottom Connect button pe cursor rakho", "connect", "bottom"],
+    ["valadhu Save button la mouse vai", "save", "right"],
+    ["bottom Connect button la cursor vai", "connect", "bottom"],
     ["Move the pointer to the left Save button", "save", "left"],
-    ["कनेक्ट वाले बटन पर माउस ले जाओ", "कनेक्ट"],
+    ["idathu Save button mela mouse kondu po", "save", "left"],
   ]) {
     const task = direct(phrase);
     assert.equal(task?.kind, "target", phrase);
@@ -186,7 +180,7 @@ test("named hover preserves the visible control, gesture and optional position",
     assert.equal(task.position, position, phrase);
     assert.equal(task.goal, undefined);
   }
-  const upper = direct("top Connect button pe click kar do");
+  const upper = direct("top Connect button la click pannu");
   assert.deepEqual(upper, {
     kind: "target",
     gesture: "click",
@@ -196,24 +190,24 @@ test("named hover preserves the visible control, gesture and optional position",
     goal: true,
   });
   assert.equal(
-    direct("Test Connect wale button pe click kar do").label,
+    direct("Test Connect ulla button la click pannu").label,
     "test connect",
   );
-  assert.equal(direct("konekt pe click karo").label, "konekt");
-  assert.equal(direct("Search button par click kar do").gesture, "click");
+  assert.equal(direct("konekt la click pannu").label, "konekt");
+  assert.equal(direct("Search button mela click pannu").gesture, "click");
   assert.equal(direct("Click the button labeled Submit").label, "submit");
-  assert.equal(direct("Connect pe right click karo").gesture, "right_click");
+  assert.equal(direct("Connect la right click pannu").gesture, "right_click");
   assert.equal(direct("double click on Save").gesture, "double_click");
   for (const phrase of [
     "click on the left",
     "click on the top button",
     "click Save or Send",
     "hover over the button",
-    "save button par mouse le jao mat karo",
+    "save button mela mouse vai vendam",
     "hover over it",
     "click top left Connect button",
     "click Save instead of Send",
-    "search for button par click karo",
+    "search for button la click pannu",
     "hover over Save\nclick Send",
   ])
     assert.equal(direct(phrase), undefined, phrase);
@@ -222,8 +216,8 @@ test("a Maps lookup has exactly one escaped query and no extra actions", () => {
   for (const text of [
     "search coffee & chai on Maps",
     "find coffee & chai in google maps",
-    "maps pe coffee & chai search karo",
-    "new tab mein maps par coffee & chai search kar do",
+    "maps la coffee & chai search pannu",
+    "pudhu tab la maps la coffee & chai search pannu",
   ]) {
     const task = direct(text);
     assert.equal(task.kind, "new_tab", text);
@@ -232,7 +226,7 @@ test("a Maps lookup has exactly one escaped query and no extra actions", () => {
       "https://www.google.com/maps/search/?api=1&query=coffee%20%26%20chai",
     );
   }
-  assert.equal(direct("गूगल मैप्स पर चाय सर्च करो").destination.query, "चाय");
+  assert.equal(direct("google maps la tea thedu").destination.query, "tea");
   for (const t of [
     "search for on maps",
     "search coffee on maps and click send",
@@ -247,9 +241,8 @@ test("only explicit, bounded arithmetic can produce a calculator action", () => 
   for (const [text, expression, result, show] of [
     ["open calculator and multiply 23 by 7", "23*7", "161", true],
     ["open the calculator and search 30 plus 44", "30+44", "74", true],
-    ["calculator khol ke 23 ko 7 se multiply karo", "23*7", "161", true],
-    ["कैलकुलेटर में २३ को ७ से गुणा करो", "23*7", "161", true],
-    ["calculator mein paanch aur nau jodo", "5+9", "14", true],
+    ["calculator open panni 23 ooda 7 multiply pannu", "23*7", "161", true],
+    ["calculator la anju kooda onbadhu koottu", "5+9", "14", true],
     ["divide one hundred by four", "100/4", "25", false],
     ["subtract eighteen from fifty six", "56-18", "38", false],
     ["add two hundred and fifty and seventy five", "250+75", "325", false],
@@ -289,9 +282,9 @@ test("negated speech never triggers the recognized request or an early action", 
     "don't reload",
     "please don't mute the video",
     "never pause the video",
-    "scroll mat karo",
-    "video ko मत चलाओ",
-    "naya tab mat kholna",
+    "scroll pannadha",
+    "video play pannadha",
+    "pudhu tab open pannadha",
     "don't scroll down and open a tab",
   ]) {
     assert.equal(declinedAction(t), true, t);

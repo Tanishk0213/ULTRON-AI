@@ -43,11 +43,9 @@ function rig(items) {
 }
 test("a unique spoken control is selected by verified identity in physical display coordinates", async () => {
   for (const phrase of [
-    "Connect wale button",
-    "कनेक्ट बटन",
+    "Connect ulla button",
     "conect",
     "Konekt",
-    "कनेक्त",
     "con nect",
     "conenct",
   ]) {
@@ -71,12 +69,12 @@ test("a unique spoken control is selected by verified identity in physical displ
     );
   }
 });
-test("an exact match outranks an ASR correction, Hindi vowel signs remain distinct", () => {
-  const controls = map(button("कनेक्ट"), button("Connect", 260, 180, "b"));
-  assert.equal(spokenControl(controls, { label: "कनेक्ट" }, true), controls[0]);
+test("an exact match outranks an ASR correction", () => {
+  const controls = map(button("Connect", 260, 180, "b"));
+  assert.equal(spokenControl(controls, { label: "Connect" }, true), controls[0]);
   assert.equal(spokenControl(controls, { label: "Konekt" }, false), undefined);
-  assert.equal(nameScore("बिल", "बाल"), 0);
-  assert.equal(nameScore("बिल", "बिल"), 3);
+  assert.equal(nameScore("Bill", "Ball"), 0);
+  assert.equal(nameScore("Bill", "Bill"), 3);
 });
 test("no substring, arbitrary near-spelling, role change or high-cost inference", async () => {
   for (const [spoken, visible, role] of [
@@ -215,8 +213,6 @@ test("a player action is idempotent and requires the same player control to chan
     ["play", "Play video", "Pause video"],
     ["mute", "Mute (m)", "Unmute (m)"],
     ["unmute", "Unmute video", "Mute video"],
-    ["pause", "रोकें (k)", "चलाएं (k)"],
-    ["mute", "म्यूट करें (m)", "अनम्यूट करें (m)"],
   ]) {
     const base = button(before);
     const items = map(base);
@@ -272,7 +268,7 @@ test("ambiguous players and microphone controls fail closed", async () => {
     undefined,
   );
 });
-test("Hinglish click and hover phrases retain role, gesture and position through selection", async () => {
+test("Tanglish click and hover phrases retain role, gesture and position through selection", async () => {
   const { planRequest } = require("../app/task-plan");
   const { desktopRequest } = require("../app/desktop-voice");
   const targets = map(
@@ -280,8 +276,8 @@ test("Hinglish click and hover phrases retain role, gesture and position through
     button("Desk Connect", 620, 180, "b"),
   );
   for (const [phrase, gesture, id] of [
-    ["right wale Desk Connect button pe click kar do", "click", "b"],
-    ["left Desk Konekt button pe click kar do", "click", "a"],
+    ["right Desk Connect button la click pannu", "click", "b"],
+    ["left Desk Konekt button mela click pannu", "click", "a"],
     ["move the mouse to the right Desk Connect button", "move", "b"],
   ]) {
     const task =

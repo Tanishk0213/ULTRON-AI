@@ -13,26 +13,25 @@ test("cards, Aadhaar and PAN are secrets whatever the request says", () => {
 });
 
 test("a password or code the person dictated is theirs to type", () => {
-  assert.equal(secretText("hunter22", "mera password hunter22 daal do"), "dictated");
-  assert.equal(secretText("482913", "OTP 482913 bhar do"), "dictated");
-  assert.equal(secretText("482913", "ओटीपी 482913 भर दो"), "dictated");
+  assert.equal(secretText("hunter22", "en password hunter22 type pannu"), "dictated");
+  assert.equal(secretText("482913", "OTP 482913 podu"), "dictated");
   // Words from a request that only mentions passwords are still fine to type.
-  assert.equal(secretText("See you Friday", "password reset mail ka reply likho"), null);
-  assert.equal(secretText("Riya", "Riya ko mail bhej do"), null);
+  assert.equal(secretText("See you Friday", "password reset mail ku reply ezhuthu"), null);
+  assert.equal(secretText("Riya", "Riya ku mail anuppu"), null);
 });
 
 test("the handover never carries the secret", () => {
   const error = handoff("dictated");
   assert.equal(error.blocked, "secret");
-  assert.match(error.recover, /Aap bhar do/);
+  assert.match(error.recover, /Neenga type pannunga/);
   assert.doesNotMatch(error.message + error.recover, /hunter|\d{4}/);
 });
 
 test("a dictated email body is typed, even if it mentions a PIN or password", () => {
   const request =
-    "Riya ko email likho: mera pin code 110001 hai aur password reset ho gaya, kal milte hain";
-  assert.equal(secretText("mera pin code 110001 hai aur password reset ho gaya, kal milte hain", request), null);
+    "Riya ku email ezhuthu: en pin code 110001 and password reset aayiduchu, tomorrow meet pannalam";
+  assert.equal(secretText("en pin code 110001 and password reset aayiduchu, tomorrow meet pannalam", request), null);
   assert.equal(secretText("Peter Pan is on Friday", "write: Peter Pan is on Friday"), null);
   // A dictated password is still the person's to type.
-  assert.equal(secretText("hunter22", "ATM pin nahi, password hunter22 daal do"), "dictated");
+  assert.equal(secretText("hunter22", "ATM pin illa, password hunter22 podu"), "dictated");
 });

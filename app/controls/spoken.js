@@ -7,28 +7,9 @@ const { named } = require("./cost");
 // Limit corrections to common navigation controls. A generic edit distance
 // would also convert unrelated words such as "concert" or "contact" to Connect.
 const variants = new Map([
-  [
-    "connect",
-    [
-      "konnect",
-      "konekt",
-      "koneckt",
-      "conekt",
-      "con nect",
-      "कनेक्ट",
-      "कनेक्त",
-      "कनैक्ट",
-      "कनेकट",
-    ],
-  ],
-  ["disconnect", ["dis connect", "डिसकनेक्ट"]],
-  ["settings", ["setting", "सेटिंग", "सेटिंग्स"]],
-  ["search", ["सर्च", "खोजें"]],
-  ["next", ["नेक्स्ट", "अगला"]],
-  ["previous", ["पिछला"]],
-  ["home", ["होम"]],
-  ["back", ["बैक", "वापस"]],
-  ["help", ["हेल्प", "सहायता"]],
+  ["connect", ["konnect", "konekt", "koneckt", "conekt", "con nect"]],
+  ["disconnect", ["dis connect"]],
+  ["settings", ["setting"]],
 ]);
 const aliases = new Map();
 for (const [word, names] of variants) {
@@ -45,19 +26,13 @@ for (const [word, names] of variants) {
       );
   }
 }
-const roleNames = new Map([
-  ["बटन", "button"],
-  ["टैब", "tab"],
-  ["लिंक", "link"],
-]);
 function details(label, role) {
   const full = labelText(label);
   const suffix =
-    /^(.+?) (?:wal[aei] |वाल[ेाी] )?(button|tab|link|field|switch|checkbox|radio|menuitem|बटन|लिंक|टैब)$/u.exec(
+    /^(.+?) (?:ulla |oda )?(button|tab|link|field|switch|checkbox|radio|menuitem)$/u.exec(
       full,
     );
-  const type = suffix && (roleNames.get(suffix[2]) || suffix[2]);
-  return { name: suffix?.[1] || full, full, role: role || type };
+  return { name: suffix?.[1] || full, full, role: role || suffix?.[2] };
 }
 // A short follow-up ("the left one") refers to the entire set we offered.
 // If one button disappears, its neighbour must never inherit that choice.
@@ -157,10 +132,6 @@ const opposites = {
 };
 function mediaName(text) {
   const name = labelText(text).replace(/ button$/, "");
-  if (/^(?:चलाएं|चलाएँ|प्ले करें) \(k\)$/u.test(name)) return "play";
-  if (/^(?:रोकें|विराम दें|पॉज़ करें) \(k\)$/u.test(name)) return "pause";
-  if (/^म्यूट करें \(m\)$/u.test(name)) return "mute";
-  if (/^(?:अनम्यूट करें|आवाज़ चालू करें) \(m\)$/u.test(name)) return "unmute";
   return (
     /^(play|pause)(?: (?:video|player))?(?: \(k\))?$/.exec(name)?.[1] ||
     /^(mute|unmute)(?: (?:video|player))?(?: \(m\))?$/.exec(name)?.[1]

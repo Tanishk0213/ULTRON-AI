@@ -63,7 +63,7 @@ require("../app/main");
 (async () => {
   let dashboard;
   for (let i = 0; i < 100; i++) {
-    dashboard = windows().find((win) => page(win) === "jiwa.html");
+    dashboard = windows().find((win) => page(win) === "ultron.html");
     if (
       dashboard &&
       !dashboard.webContents.isLoading() &&
@@ -77,10 +77,10 @@ require("../app/main");
   const checkWindows = () => {
     const names = windows().map((w) => page(w) || "(empty)");
     console.log("Jiwa windows", names);
-    assert.equal(names.filter((n) => n === "jiwa.html").length, 1);
+    assert.equal(names.filter((n) => n === "ultron.html").length, 1);
     assert.ok(
       names.every((n) =>
-        ["jiwa.html", "pulse.html", "bar.html", "overlay.html"].includes(n),
+        ["ultron.html", "pulse.html", "bar.html", "overlay.html"].includes(n),
       ),
       "An extra taskbar window was created",
     );

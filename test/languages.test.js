@@ -144,7 +144,7 @@ test("Whisper receives the correct token and keeps original scripts", async () =
       if (body.has("prompt")) {
         assert.equal(local(body.get("prompt")), undefined);
         assert.ok(body.get("prompt").length < 100);
-      } else assert.ok(!["ar", "hi", "ja", "ko"].includes(code));
+      } else assert.ok(!["ar", "ja", "ko"].includes(code));
       return { ok: true, json: async () => ({ text: "電卓を開いて。" }) };
     };
     assert.equal(

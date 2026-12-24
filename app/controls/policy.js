@@ -56,7 +56,7 @@ function consequence(step, kind, { command } = {}) {
 
 // Deletes that skip the Trash or Bin, or clear everything at once.
 const forever =
-  /forever|permanent|empty (?:the )?(?:trash|bin|recycle bin)|(?:delete|clear|remove) (?:all|everything)|wipe|destroy|हमेशा के लिए|स्थायी|永久|영구/i;
+  /forever|permanent|empty (?:the )?(?:trash|bin|recycle bin)|(?:delete|clear|remove) (?:all|everything)|wipe|destroy|永久|영구/i;
 function permanent(step, item) {
   if (step.action === "press") return /(?:^|\+)shift\+delete$|^shift\+delete$/i.test(step.text || "");
   return forever.test(item?.name || "") || forever.test(step.target || "");
@@ -99,7 +99,7 @@ function blocked(lasting, why) {
     ),
     {
       blocked: lasting,
-      recover: `Jiwa blocked this step and nothing was done: it would ${verb}, and the user ${refused ? "said not to" : "did not ask to"} in this request. Do not try to ${verb} another way for this request, and skip any remaining step that would. Tell the user in one short line, in their language, that you did not ${verb} yet, and that they can say so if they want it. This block is only for this request: as soon as the user asks you to ${verb}, do it right away, without asking again.`,
+      recover: `ULTRON blocked this step and nothing was done: it would ${verb}, and the user ${refused ? "said not to" : "did not ask to"} in this request. Do not try to ${verb} another way for this request, and skip any remaining step that would. Tell the user in one short line, in their language, that you did not ${verb} yet, and that they can say so if they want it. This block is only for this request: as soon as the user asks you to ${verb}, do it right away, without asking again.`,
     },
   );
 }

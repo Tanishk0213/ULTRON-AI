@@ -84,10 +84,10 @@ function question(
   };
   if (action === "close_tab") {
     title = "Close browser tabs (" + step.text + ")?";
-    details = "Check for unsaved work. Jiwa will click the tab close button.";
+    details = "Check for unsaved work. ULTRON will click the tab close button.";
   } else if (action === "close_window") {
     title = "Close the " + step.text + " window?";
-    details = "Check for unsaved work. Jiwa will not force quit.";
+    details = "Check for unsaved work. ULTRON will not force quit.";
   } else if (action === "save_screenshot") {
     title = "Save a screenshot?";
     details =
@@ -156,7 +156,7 @@ function question(
         "Subject  " + (visible(email.subject) || "(no subject)"),
       ].join("\n"),
       no, yes: "Send", spoken, click,
-      how: "Say “send the email” or “haan, bhej do” within 15 seconds. Say “ruko” to cancel.",
+      how: "Say “send the email” or “aama, send pannu” within 15 seconds. Say “niruthu” or “stop” to cancel.",
     };
   }
   const how = hand

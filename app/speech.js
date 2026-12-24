@@ -42,17 +42,17 @@ const previewBlocks = 15;
 // followed by a direction, destination, "mat karo" or another instruction.
 function mayContinue(text, voiced) {
   if (voiced >= previewBlocks) return true;
-  return /^(?:open|launch|start|create)\s|(?:^|\s)(?:kholo|khol\s*(?:do|lo|de)|खोलो|खोल\s*(?:दो|लो|दे))[\s.!?।]*$|^(?:scroll|स्क्रॉल|स्क्रोल)(?:\s+(?:ka?ro|ka?r\s*(?:do|lo|de)|करो|कर\s*(?:दो|लो|दे)))?[\s.!?।]*$/iu.test(
+  return /^(?:open|launch|start|create)\s|(?:^|\s)(?:open\s+pannu|thora)[\s.!?]*$|^scroll(?:\s+pannu)?[\s.!?]*$/iu.test(
     text.trim(),
   );
 }
 function suspicious(text, audio) {
-  if (!text || /^(?:type|write|dictate|likho|लिखो)\s/iu.test(text.trim()))
+  if (!text || /^(?:type|write|dictate|ezhuthu|type pannu)\s/iu.test(text.trim()))
     return false;
   const words = text
     .trim()
     .toLowerCase()
-    .replace(/[.,!?।]/gu, "")
+    .replace(/[.,!?]/gu, "")
     .split(/\s+/);
   if (words.length >= 4 && /^(.{2,48}?)(?: \1){3,}$/.test(words.join(" ")))
     return true;
@@ -157,7 +157,7 @@ class Speech {
     if (text) {
       if (pending.finishAfter === undefined) {
         const unfinished =
-          /(?:^|\s)(?:then|and|aur|phir|fir|lekin|but|nahi|mat|और|फिर|मत)[,.!। ]*$/iu.test(
+          /(?:^|\s)(?:then|and|apparam|apram|aduthu|aana|but|illa|vendam)[,.! ]*$/iu.test(
             text,
           );
         pending.finishAfter =

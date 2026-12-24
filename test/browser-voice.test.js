@@ -17,60 +17,50 @@ test("a whole spoken scroll defaults down and honors explicit direction and amou
     [
       600,
       [
-        "scroll kar do",
-        "scroll karo",
-        "scroll kr do",
-        "scroll kro",
+        "keela scroll pannu",
+        "keezha scroll pannu",
+        "scroll down pannu",
         "scroll",
-        "स्क्रॉल कर दो",
-        "page ko neeche scroll kar do",
+        "page ah keela scroll pannu",
         "please scroll down",
       ],
     ],
     [
       -600,
       [
-        "upar scroll kardo",
-        "स्क्रोल ऊपर कर दो",
+        "mela scroll pannu",
         "scroll up",
-        "ऊपर की तरफ स्क्रॉल करो",
+        "page ah mela scroll pannu",
       ],
     ],
-    [200, ["thoda sa scroll kar do", "थोड़ा नीचे स्क्रोल कर दो", "scroll a bit"]],
-    [-1200, ["zyada upar scroll karo", "scroll up a lot"]],
+    [200, ["konjam scroll pannu", "konjam keela scroll pannu", "scroll a bit"]],
+    [-1200, ["neraya mela scroll pannu", "scroll up a lot"]],
   ])
     for (const phrase of phrases) assert.equal(parse(phrase)?.dy, dy, phrase);
   for (const phrase of [
     "please don't scroll",
-    "scroll mat karo",
+    "scroll pannadha",
     "scroll up down",
     "type scroll",
     "scroll scroll",
     "click scroll",
-    "scroll kar do aur delete karo",
+    "scroll pannu apparam delete pannu",
   ])
     assert.notEqual(parse(phrase)?.action, "scroll", phrase);
 });
-test("new tabs accept Hindi, Hinglish and mixed script without swallowing a follow-up", () => {
+test("new tabs accept English and Tanglish without swallowing a follow-up", () => {
   for (const platform of ["win32", "darwin"]) {
     for (const text of [
-      "Naye tab khol lo",
-      "नई टैब खोल दो।",
-      "नये tab खोल लो",
-      "new tab open kardo",
-      "ek naya tab khol do",
+      "pudhu tab open pannu",
+      "new tab open pannu",
+      "oru pudhu tab thora",
     ]) {
       assert.equal(parse(text, platform)?.kind, "new_tab", text);
     }
     for (const [text, url] of [
-      ["naye tab mein jaake YouTube kholo", "https://www.youtube.com/"],
-      ["नये टैब में जाकर यूट्यूब खोल दो", "https://www.youtube.com/"],
+      ["pudhu tab open panni YouTube thora", "https://www.youtube.com/"],
       [
-        "नया टैब खोलकर गूगल पर मौसम सर्च करो",
-        "https://www.google.com/search?q=" + encodeURIComponent("मौसम"),
-      ],
-      [
-        "Naya tab khol ke YouTube par lofi music search karo",
+        "pudhu tab open panni YouTube la lofi music search pannu",
         "https://www.youtube.com/results?search_query=lofi%20music",
       ],
       [
@@ -78,11 +68,11 @@ test("new tabs accept Hindi, Hinglish and mixed script without swallowing a foll
         "https://www.google.com/search?q=coffee",
       ],
       [
-        "naye tab mein jaakar Google par Jiwa search karo",
-        "https://www.google.com/search?q=jiwa",
+        "pudhu tab open panni Google la ultron search pannu",
+        "https://www.google.com/search?q=ultron",
       ],
       ["open github in a new tab", "https://github.com/"],
-      ["naye tab mein example.com kholo", "https://example.com/"],
+      ["pudhu tab la example.com open pannu", "https://example.com/"],
       [
         "search for coffee in a new tab",
         "https://www.google.com/search?q=coffee",
@@ -98,15 +88,15 @@ test("new tabs accept Hindi, Hinglish and mixed script without swallowing a foll
         text,
       );
   }
-  assert.equal(parse("Edge mein naye tab mein Gmail kholo").browser, "edge");
-  assert.equal(parse("naye tab mein jaake ye kar do").kind, "clarify");
+  assert.equal(parse("Edge la pudhu tab la Gmail open pannu").browser, "edge");
+  assert.equal(parse("pudhu tab open panni idhu pannu").kind, "clarify");
   assert.deepEqual(
-    parse("new tab khol ke scroll kar do").steps.map((s) => s.kind),
+    parse("new tab open panni scroll pannu").steps.map((s) => s.kind),
     ["new_tab", "local"],
   );
   for (const phrase of [
-    "naya tab kholo aur YouTube kholo aur scroll kar do",
-    "naye tab mein jaake YouTube kholo aur phir scroll kar do",
+    "pudhu tab open pannu apparam YouTube thora apparam scroll pannu",
+    "pudhu tab open panni YouTube thora apparam scroll pannu",
     "open a new tab and search for coffee and scroll down",
   ]) {
     const plan = parse(phrase);
@@ -125,30 +115,29 @@ test("new tabs accept Hindi, Hinglish and mixed script without swallowing a foll
 });
 test("dictation, negation, fragments and arbitrary protocols cannot trigger automatic navigation", () => {
   for (const text of [
-    "type new tab mein YouTube kholo",
+    "type pudhu tab la YouTube open pannu",
     "don't open YouTube in a new tab",
-    "new tab mein jaake mail mat kholo",
-    "new tab mein jaake",
-    "naye tab mein javascript:alert(1) kholo",
+    "pudhu tab open panni mail open pannadha",
+    "pudhu tab open panni",
+    "pudhu tab la javascript:alert(1) open pannu",
     "open file:///test in a new tab",
-    "new tab mein Google kholo aur delete karo",
-    "new tab mein https://user@example.com kholo",
+    "pudhu tab la Google open pannu apparam delete pannu",
+    "pudhu tab la https://user@example.com open pannu",
   ]) {
     assert.ok(!parse(text)?.destination, text);
   }
-  assert.equal(liveBrowserSpeech("NetApp call low."), "new tab");
+  assert.equal(liveBrowserSpeech("new tab open panu."), "new tab");
   assert.equal(
-    liveBrowserSpeech("type NetApp call low."),
-    "type NetApp call low.",
+    liveBrowserSpeech("type new tab open panu."),
+    "type new tab open panu.",
   );
-  assert.equal(liveBrowserSpeech("Scroll cardu."), "scroll down");
-  assert.equal(liveBrowserSpeech("Scroll card."), "scroll down");
-  assert.equal(liveBrowserSpeech("scroll card you"), "scroll down");
+  assert.equal(liveBrowserSpeech("Scroll panu."), "scroll down");
+  assert.equal(liveBrowserSpeech("Scroll pannu."), "scroll down");
   assert.equal(
-    liveBrowserSpeech("type scroll card you"),
-    "type scroll card you",
+    liveBrowserSpeech("type scroll pannu"),
+    "type scroll pannu",
   );
-  assert.equal(liveBrowserSpeech("NetApp kholo"), "NetApp kholo");
+  assert.equal(liveBrowserSpeech("NetApp thora"), "NetApp thora");
 });
 test("navigation needs the same window, selected tab and focused address field before Enter", async () => {
   const view = {

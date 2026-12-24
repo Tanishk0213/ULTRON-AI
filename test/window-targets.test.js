@@ -14,32 +14,29 @@ const { EventEmitter } = require("node:events");
 test("spoken requests resolve named and foreground snap targets", () => {
   for (const [phrase, action, text] of [
     [
-      "bhai, is window ko utha karke left side mein laga do",
+      "intha window ah left side la vai",
       "snap_left",
       "active",
     ],
-    ["इस विंडो को उठाकर लेफ्ट साइड में लगा दो", "snap_left", "active"],
     ["Move the current window to the right half", "snap_right", "active"],
-    ["इसे दाईं तरफ लगा दो", "snap_right", "active"],
-    ["usko left side pe laga do", "snap_left", "active"],
-    ["this window ko drag karke right side me laga do", "snap_right", "active"],
-    ["Paint ko left side mein laga do", "snap_left", "paint"],
+    ["idha valadhu pakkam vai", "snap_right", "active"],
+    ["intha window va drag panni right side la podu", "snap_right", "active"],
+    ["Paint ah left side la vai", "snap_left", "paint"],
     [
-      "Paint ki window ko left side mein drag karke laga do",
+      "Paint window ah left side la drag panni vai",
       "snap_left",
       "paint",
     ],
-    ["इस विंडो को उठा करके दाईं तरफ़ लगा दो", "snap_right", "active"],
-    ["MS Paint ko maximize karo", "maximize_window", "paint"],
+    ["MS Paint ah maximize pannu", "maximize_window", "paint"],
     ["close Microsoft Paint", "close_window", "paint"],
-    ["पेंट को बंद कर दो", "close_window", "paint"],
+    ["Paint ah moodu", "close_window", "paint"],
     [
-      "Android Studio ko screen ke left side par laga do",
+      "Android Studio ah screen oda left side la vai",
       "snap_left",
       "androidstudio",
     ],
     ["Snap Command Prompt right", "snap_right", "cmd"],
-    ["एंड्रॉयड स्टूडियो खोलो", "open", "androidstudio"],
+    ["Android Studio open pannu", "open", "androidstudio"],
     ["open Android Studio", "open", "androidstudio"],
   ]) {
     const step = local(phrase, "auto", "win32");
@@ -49,10 +46,10 @@ test("spoken requests resolve named and foreground snap targets", () => {
   }
   for (const phrase of [
     "don't snap Paint left",
-    "Paint ko left mat laga do",
+    "Paint ah left la vai vendam",
     "left click",
     "right click",
-    "Paint ko left laga do aur Chrome kholo",
+    "Paint ah left la vai apparam Chrome thora",
     "close this",
     "close unknown.exe",
     "drag the file to the left",

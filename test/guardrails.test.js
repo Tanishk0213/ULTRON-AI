@@ -85,7 +85,7 @@ function desktop(platform, reviewMode) {
         },
         request: (text) => { asked = text; },
         performDesktop,
-        followUp: () => shortcuts.peek("thoda aur","auto"),
+        followUp: () => shortcuts.peek("konjam innum","auto"),
         smartMouse(value){config.smartMouse=value;},
         runBatch,
         localClick() {
@@ -170,7 +170,7 @@ test("conflicting labels cannot suppress a detected send", async () => {
   ]) {
     const desk = desktop("win32", "never");
     desk.request("remove a word from the draft");
-    assert.match(await desk.act([step]), /Jiwa blocked.*send/);
+    assert.match(await desk.act([step]), /ULTRON blocked.*send/);
     assert.deepEqual(desk.approvals, []);
     assert.equal(desk.clicks ?? 0, 0);
     assert.deepEqual(desk.keys, []);
@@ -180,14 +180,14 @@ test("conflicting labels cannot suppress a detected send", async () => {
 test("asked only to edit a draft, Send is blocked in every mode, and nothing is clicked", async () => {
   for (const mode of modes)
     for (const words of [
-      "is draft mein ye line change karo",
-      "इस ड्राफ्ट में ये लाइन बदलो",
+      "intha draft la intha line maathu",
+      "draft ah edit pannu",
       "Change the second line of my draft to say Friday",
     ]) {
       const desk = desktop("win32", mode);
       desk.request(words);
       const result = await desk.act([send]);
-      assert.match(result, /Jiwa blocked this step and nothing was done/, mode);
+      assert.match(result, /ULTRON blocked this step and nothing was done/, mode);
       assert.match(result, /did not ask to/, mode);
       assert.match(result, /Do not try to send another way/, mode);
       assert.equal(desk.clicks ?? 0, 0, mode);
@@ -205,35 +205,35 @@ test("every way of sending is blocked when the request didn't ask to send", asyn
   ];
   for (const steps of routes) {
     const desk = desktop("win32", "never");
-    desk.request("draft ki spelling theek karo");
+    desk.request("draft spelling sari pannu");
     const result = await desk.act(steps);
-    assert.match(result, /Jiwa blocked/, JSON.stringify(steps));
+    assert.match(result, /ULTRON blocked/, JSON.stringify(steps));
     assert.deepEqual(desk.keys, []);
     assert.equal(desk.clicks ?? 0, 0);
   }
   // Return in a chat app sends what was typed.
   const desk = desktop("win32", "never");
   desk.front = { id: "WhatsApp.exe" };
-  desk.request("Riya ka message padho");
+  desk.request("Riya message ah padi");
   const result = await desk.act([{ action: "type", text: "ok\n", effect: "none" }]);
-  assert.match(result, /Jiwa blocked/);
+  assert.match(result, /ULTRON blocked/);
   assert.deepEqual(desk.keys, []);
 });
 
 test("a block holds for the whole request, so a retry by another route is blocked too", async () => {
   const desk = desktop("win32", "never");
-  desk.request("is mail mein ek line add karo");
-  assert.match(await desk.act([send]), /Jiwa blocked/);
+  desk.request("intha mail la oru line add pannu");
+  assert.match(await desk.act([send]), /ULTRON blocked/);
   assert.match(
     await desk.act([{ action: "press", text: "primary+enter" }]),
-    /Jiwa blocked/,
+    /ULTRON blocked/,
   );
   assert.equal(desk.clicks ?? 0, 0);
   assert.deepEqual(desk.keys, []);
 });
 
-test("“mat bhejna” refuses sending even in a request that mentions it", async () => {
-  for (const words of ["draft likho, abhi mat bhejna", "write the reply but don't send it", "मत भेजना, बस ड्राफ्ट बनाओ"]) {
+test("“anuppadha” refuses sending even in a request that mentions it", async () => {
+  for (const words of ["draft type pannu, ippo anuppadha", "write the reply but don't send it", "draft ezhuthu, send pannadha"]) {
     const desk = desktop("win32", "never");
     desk.request(words);
     const result = await desk.act([send]);
@@ -244,7 +244,7 @@ test("“mat bhejna” refuses sending even in a request that mentions it", asyn
 
 test("a send the person asked for still asks first, hands-free included", async () => {
   for (const mode of modes)
-    for (const words of ["Riya ko mail bhej do", "भेज दो", "send it", "reply kar do"]) {
+    for (const words of ["Riya ku mail anuppu", "send pannu", "send it", "reply pannu"]) {
       const desk = desktop("win32", mode);
       desk.request(words);
       await desk.act([send]);
@@ -253,11 +253,11 @@ test("a send the person asked for still asks first, hands-free included", async 
     }
 });
 
-test("after a block, saying “haan, bhej do” is a fresh request that can send", async () => {
+test("after a block, saying “aama, send pannu” is a fresh request that can send", async () => {
   const desk = desktop("win32", "never");
-  desk.request("draft mein naam badlo");
-  assert.match(await desk.act([send]), /Jiwa blocked/);
-  desk.request("haan, bhej do");
+  desk.request("draft la name maathu");
+  assert.match(await desk.act([send]), /ULTRON blocked/);
+  desk.request("aama, send pannu");
   await desk.act([send]);
   assert.deepEqual(desk.approvals, ["click"]);
   assert.equal(desk.clicks, 1);
@@ -265,9 +265,9 @@ test("after a block, saying “haan, bhej do” is a fresh request that can send
 
 test("paying and deleting are blocked unless asked for, and ask when they are", async () => {
   const cases = [
-    ["price check karo", "Buy now", null],
-    ["Amazon pe ye kharid lo", "Buy now", "asks"],
-    ["mails dikhao", "Delete", null],
+    ["price check pannu", "Buy now", null],
+    ["Amazon la idha vaangu", "Buy now", "asks"],
+    ["mails kaatu", "Delete", null],
   ];
   for (const [words, target, expected] of cases) {
     const desk = desktop("win32", "never");
@@ -277,7 +277,7 @@ test("paying and deleting are blocked unless asked for, and ask when they are", 
       assert.deepEqual(desk.approvals, ["click"], words);
       assert.equal(desk.clicks, 1, words);
     } else {
-      assert.match(result, /Jiwa blocked/, words);
+      assert.match(result, /ULTRON blocked/, words);
       assert.equal(desk.clicks ?? 0, 0, words);
     }
   }
@@ -288,30 +288,30 @@ test("a destructive terminal command is blocked unless asked for; routine ones r
   // Typed with its Return in one step.
   let desk = desktop("win32", "never");
   desk.front = terminal;
-  desk.request("build folder dekho");
-  assert.match(await desk.act([{ action: "type", text: "rm -rf build\n" }]), /Jiwa blocked/);
+  desk.request("build folder paaru");
+  assert.match(await desk.act([{ action: "type", text: "rm -rf build\n" }]), /ULTRON blocked/);
   assert.deepEqual(desk.keys, []);
   // Typed in pieces, then Return: the whole line is checked.
   desk = desktop("win32", "never");
   desk.front = terminal;
-  desk.request("build folder dekho");
+  desk.request("build folder paaru");
   const result = await desk.act([
     { action: "type", text: "rm -rf " },
     { action: "type", text: "build" },
     { action: "press", text: "enter" },
   ]);
-  assert.match(result, /Jiwa blocked/);
+  assert.match(result, /ULTRON blocked/);
   assert.ok(!desk.keys.some(([, key]) => key === "enter"));
   // Asked for: a question, never a silent run.
   desk = desktop("win32", "never");
   desk.front = terminal;
-  desk.request("terminal mein rm -rf build chalao");
+  desk.request("terminal la rm -rf build run pannu");
   await desk.act([{ action: "type", text: "rm -rf build\n" }]);
   assert.deepEqual(desk.approvals, ["type"]);
   // Routine: no question at all.
   desk = desktop("win32", "never");
   desk.front = terminal;
-  desk.request("tests chalao");
+  desk.request("tests run pannu");
   await desk.act([{ action: "type", text: "npm test\n" }]);
   assert.deepEqual(desk.approvals, []);
   assert.match(typed(desk), /^npm test/);
@@ -319,7 +319,7 @@ test("a destructive terminal command is blocked unless asked for; routine ones r
 
 test("hands-free editing stays silent: no question for routine steps", async () => {
   const desk = desktop("win32", "never");
-  desk.request("is draft mein ye line change karo");
+  desk.request("intha draft la intha line maathu");
   await desk.act([
     { action: "click", x: 500, y: 500, effect: "none" },
     { action: "press", text: "primary+a" },
@@ -345,18 +345,18 @@ test("Jiwa never types into a password field: it hands it over", async () => {
   // An ordinary field types as before, without a question hands-free.
   const desk = desktop("win32", "never");
   desk.access = (method) => (method === "secure" ? false : null);
-  desk.request("search mein Jiwa likho");
-  await desk.act([{ action: "type", text: "Jiwa" }]);
-  assert.equal(typed(desk), "Jiwa");
+  desk.request("search la ULTRON ezhuthu");
+  await desk.act([{ action: "type", text: "ULTRON" }]);
+  assert.equal(typed(desk), "ULTRON");
   assert.deepEqual(desk.approvals, []);
 });
 
 test("a dictated password, OTP or card number is the person's to type", async () => {
   for (const [words, text] of [
-    ["mera password hunter22 daal do", "hunter22"],
-    ["OTP 482913 bhar do", "482913"],
-    ["card number daal do", "4111 1111 1111 1111"],
-    ["PAN bhar do", "ABCDE1234F"],
+    ["en password hunter22 podu", "hunter22"],
+    ["OTP 482913 type pannu", "482913"],
+    ["card number podu", "4111 1111 1111 1111"],
+    ["PAN card podu", "ABCDE1234F"],
   ]) {
     const desk = desktop("win32", "never");
     desk.request(words);
@@ -371,23 +371,23 @@ test("removing an address from a draft is editing: no question, nothing blocked"
   // “Is email address ko hata do, mujhe ispe nahi bhejna”: the chip's X is
   // named Remove. Asked for or not, it just runs.
   for (const words of [
-    "is email address ko hata do, mujhe ispe nahi bhejna",
+    "intha email address ah thookidu, naan anuppadha",
     "remove this email address",
-    "draft theek karo",
+    "draft sari pannu",
   ]) {
     const desk = desktop("win32", "never");
     desk.request(words);
     const result = await desk.act([
       { action: "click", x: 500, y: 500, target: "Remove riya@example.com", effect: "none" },
     ]);
-    assert.doesNotMatch(String(result), /Jiwa blocked/, words);
+    assert.doesNotMatch(String(result), /ULTRON blocked/, words);
     assert.deepEqual(desk.approvals, [], words);
     assert.equal(desk.clicks, 1, words);
   }
 });
 
 test("a delete the person asked for just runs hands-free; a permanent one still asks", async () => {
-  for (const words of ["purane mails hata do", "delete this email", "इसे डिलीट कर दो"]) {
+  for (const words of ["pazhaya mails azhi", "delete this email", "intha mail ah thooku"]) {
     const desk = desktop("win32", "never");
     desk.request(words);
     await desk.act([{ action: "click", x: 500, y: 500, target: "Delete", effect: "none" }]);
@@ -396,7 +396,7 @@ test("a delete the person asked for just runs hands-free; a permanent one still 
   }
   for (const target of ["Delete forever", "Empty Trash now"]) {
     const desk = desktop("win32", "never");
-    desk.request("trash khali kar do, sab delete karo");
+    desk.request("trash empty pannu, ellam delete pannu");
     await desk.act([{ action: "click", x: 500, y: 500, target, effect: "none" }]);
     assert.deepEqual(desk.approvals, ["click"], target);
   }

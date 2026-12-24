@@ -106,7 +106,7 @@ function report(job, slides) {
     (slides
       ? "html{scroll-snap-type:y proximity}article,header{min-height:85vh;scroll-snap-align:start;break-after:page;display:grid;align-content:center;font-size:clamp(18px,2vw,30px)}"
       : "") +
-    "</style><header><small>JIWA &nbsp; / &nbsp; RESEARCH &nbsp; · &nbsp; " +
+    "</style><header><small>ULTRON &nbsp; / &nbsp; RESEARCH &nbsp; · &nbsp; " +
     new Date(job.finished).toISOString().slice(0, 10) +
     "</small><h1>" +
     html(job.text) +
@@ -187,7 +187,7 @@ async function draft(directory, job, to) {
   const mail = [
     "X-Unsent: 1",
     "To: " + to,
-    "Subject: Jiwa research report",
+    "Subject: ULTRON research report",
     "MIME-Version: 1.0",
     'Content-Type: multipart/mixed; boundary="' + boundary + '"',
     "",

@@ -34,7 +34,7 @@ cp.spawn = (file, args, ...rest) => {
   }
   return spawn(file, args, ...rest);
 };
-const jiwa = require("../app/jiwa"),
+const jiwa = require("../app/ultron"),
   start = jiwa.start;
 jiwa.start = (adapter) =>
   start({
@@ -61,7 +61,7 @@ async function until(fn) {
   throw Error("Timed out " + fn);
 }
 (async () => {
-  const hub = await until(() => find("jiwa.html"));
+  const hub = await until(() => find("ultron.html"));
   const js = (s) => hub.webContents.executeJavaScript(s);
   await until(() => js("document.getElementById('feed')?.children.length"));
   await js("document.querySelector('[data-start]').click()");

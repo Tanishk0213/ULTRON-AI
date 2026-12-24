@@ -8,7 +8,7 @@ const { spawn } = require("node:child_process");
 const { setTimeout: delay } = require("node:timers/promises");
 module.exports = (dir) => {
   const { Desktop } = require("../app/desktop-state");
-  const jiwa = require("../app/jiwa");
+  const jiwa = require("../app/ultron");
   const front = require("../app/controls/front");
   const browser = front.frontApp;
   const chrome = jiwa.chrome();

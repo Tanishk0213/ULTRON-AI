@@ -2,37 +2,37 @@
 // from numbers and a fixed operator. Never execute or type the transcript.
 const numbers = new Map();
 for (const [n, names] of [
-  "zero shunya शून्य",
-  "one ek एक",
-  "two do दो",
-  "three teen तीन",
-  "four chaar char चार",
-  "five paanch panch पाँच पांच",
-  "six chhe chhah छह छः",
-  "seven saat सात",
-  "eight aath आठ",
-  "nine nau नौ",
-  "ten das दस",
-  "eleven gyarah ग्यारह",
-  "twelve barah बारह",
-  "thirteen terah तेरह",
-  "fourteen chaudah चौदह",
-  "fifteen pandrah पंद्रह",
-  "sixteen solah सोलह",
-  "seventeen satrah सत्रह",
-  "eighteen atharah अठारह",
-  "nineteen unnis उन्नीस",
+  "zero poojyam",
+  "one onnu oru",
+  "two rendu",
+  "three moonu",
+  "four naalu",
+  "five anju",
+  "six aaru",
+  "seven ezhu",
+  "eight ettu",
+  "nine onbadhu",
+  "ten pathu",
+  "eleven padhinonnu",
+  "twelve pannendu",
+  "thirteen padhimoonu",
+  "fourteen padhinaalu",
+  "fifteen padhinanju",
+  "sixteen padhinaaru",
+  "seventeen padhinezhu",
+  "eighteen padhinettu",
+  "nineteen pathonbadhu",
 ].entries())
   for (const word of names.split(" ")) numbers.set(word, n);
 for (const [i, names] of [
-  "twenty bees बीस",
-  "thirty tees तीस",
-  "forty chalis चालीस",
-  "fifty pachaas pachas पचास",
-  "sixty साठ",
-  "seventy sattar सत्तर",
-  "eighty assi अस्सी",
-  "ninety nabbe नब्बे",
+  "twenty iruvadhu",
+  "thirty muppadhu",
+  "forty naarpadhu",
+  "fifty aimbadhu",
+  "sixty aruvadhu",
+  "seventy ezhuvadhu",
+  "eighty enbadhu",
+  "ninety thonnooru",
 ].entries())
   for (const word of names.split(" ")) numbers.set(word, 20 + i * 10);
 
@@ -46,10 +46,10 @@ function small(text) {
   if (a >= 20 && b >= 1 && b <= 9) return a + b;
 }
 function operand(text) {
-  const unsigned = text.replace(/^(?:-|minus |negative |ऋण )/u, "");
+  const unsigned = text.replace(/^(?:-|minus |negative )/u, "");
   let n = small(unsigned);
   if (/^[1-9]\d{2}$/.test(unsigned)) n = Number(unsigned);
-  const h = /^(\S+) (?:hundred|sau|सौ)(?: (?:and )?(.+))?$/u.exec(unsigned);
+  const h = /^(\S+) (?:hundred|nooru)(?: (?:and )?(.+))?$/u.exec(unsigned);
   if (h) {
     const hundreds = small(h[1]),
       tail = h[2] ? small(h[2]) : 0;
@@ -82,32 +82,25 @@ const operations = [
   [/^divide /, /^by$/, "/"],
   [/^subtract /, /^from$/, "-", true],
   [/^(?:add|sum of) /, /^(?:and|to)$/, "+"],
-  [/(?: ko)? (?:jodo|jod do|जोड़ो|जोड़ दो)$/u, /^(?:aur|mein|me|और|में)$/u, "+"],
-  [/(?: ko)? (?:ghatao|ghata do|घटाओ|घटा दो)$/u, /^(?:se|से)$/u, "-"],
-  [/ (?:multiply|guna|गुणा) (?:karo|kar do|करो|कर दो)$/u, /^(?:se|से)$/u, "*"],
-  [/ (?:divide|bhaag|भाग) (?:karo|kar do|करो|कर दो)$/u, /^(?:se|से)$/u, "/"],
+  [/(?: ah)? (?:add pannu|koottu)$/u, /^(?:and|ooda|kooda)$/u, "+"],
+  [/(?: ah)? (?:subtract pannu|kazhi)$/u, /^(?:la irundhu|from)$/u, "-"],
+  [/ multiply pannu$/u, /^(?:ooda|by)$/u, "*"],
+  [/ divide pannu$/u, /^(?:aala|by)$/u, "/"],
 ];
 function calculation(text) {
   if (!text || text.length > 150) return;
-  let body = text
-    .replace(/[०-९]/gu, (d) => String(d.charCodeAt(0) - 0x966))
-    .replace(/कैलकुलेटर/gu, "calculator")
-    .replace(/^(?:can you |could you |please )/, "");
+  let body = text.replace(/^(?:can you |could you |please )/, "");
   const named = body
     .replace(
-      /^(?:(?:open|launch|start) (?:the )?calculator(?:,? (?:and then|and|then|to)|,)|calculator (?:mein|me|pe|par|में|पर|पे|kholo (?:aur|phir)|khol ?(?:ke|kar)(?: phir)?|खोलो और|खोल ?(?:के|कर))) /u,
+      /^(?:(?:open|launch|start) (?:the )?calculator(?:,? (?:and then|and|then|to)|,)|calculator (?:la|open pannu (?:apparam|and)|open panni)) /u,
       "",
     )
     .replace(/ (?:on|in) (?:the )?calculator$/, "");
   const show = body !== named;
   body = show ? named.replace(/^search (?:for )?/, "") : body;
   const expression = body
-    .replace(
-      /^(?:calculate |compute |what is |what's |how much is |work out )/,
-      "",
-    )
-    .replace(/ (?:kitna (?:hai|hoga)|कितना (?:है|होगा))$/u, "");
-  // A bare hyphenated number might be a phone number or date.
+    .replace(/^(?:calculate |compute |what is |what's |how much is |work out )/, "")
+    .replace(/ evvalavu$/u, "");
   if (show || expression !== body) {
     const numeric = /^(-?\d{1,3})\s*([+\-*/×÷x])\s*(-?\d{1,3})$/.exec(
       expression,
@@ -120,31 +113,21 @@ function calculation(text) {
         show,
       );
   }
-  // “23 ko 7 se divide karo” means 23 / 7.
-  const natural = expression.replace(
-    / (?:ko|को) (.{1,40}?) (?:se|से) (?=multiply|guna|गुणा|divide|bhaag|भाग)/u,
-    " se $1 ",
-  );
-  const rule = operations.find(([verb]) => verb.test(natural));
+  const rule = operations.find(([verb]) => verb.test(expression));
   const terms = (
     rule
-      ? natural.replace(rule[0], "")
-      : natural
+      ? expression.replace(rule[0], "")
+      : expression
           .replace(/ multiplied by /, " times ")
           .replace(/ divided by /, " divide ")
   ).split(" ");
   if (terms.length < 3 || terms.length > 14) return;
   const words = {
     plus: "+",
-    प्लस: "+",
     minus: "-",
-    माइनस: "-",
     times: "*",
     into: "*",
-    guna: "*",
-    गुणा: "*",
     divide: "/",
-    बटा: "/",
   };
   for (let i = 1; i < terms.length - 1; i++) {
     const word = terms[i];

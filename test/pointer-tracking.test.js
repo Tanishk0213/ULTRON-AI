@@ -55,16 +55,16 @@ test("click it requires the immediately preceding hovered control, an unchanged 
   choice.finish();
   for (const bad of [
     "don't click it",
-    "ispe click mat karo",
+    "adhula click pannadha",
     "click it and send",
     "type click it",
     "left",
-    "right wala",
+    "right side",
   ])
     assert.equal(choice.match(bad), undefined);
-  const task = choice.match("Ab ispe click kar do.");
+  const task = choice.match("Ippo adhula click pannu.");
   assert.equal(task.gesture, "click");
-  assert.equal(choice.match("अब इस पर क्लिक करो").anchor, task.anchor);
+  assert.equal(choice.match("click it").anchor, task.anchor);
   assert.ok(choice.accept(task));
   assert.equal(choice.accept(task), false);
   assert.equal(hoveredControl([other, item], task.anchor, point), item);
@@ -275,14 +275,14 @@ test("the immediate answer to a duplicate label is single use, short-lived and n
   for (const bad of [
     "left click",
     "do not click right",
-    "left wala mat karo",
+    "left side vendam",
     "turn right",
     "type right",
     "left and right",
   ])
     assert.equal(choice.match(bad), undefined);
-  assert.equal(choice.match("बाएँ वाला").position, "left");
-  const answer = choice.match("Right wala.");
+  assert.equal(choice.match("idathu pakkam").position, "left");
+  const answer = choice.match("Right side.");
   assert.equal(answer.position, "right");
   assert.equal(answer.gesture, "move");
   assert.ok(choice.accept(answer));

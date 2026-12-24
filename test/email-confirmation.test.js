@@ -30,14 +30,14 @@ test("a fresh, complete send instruction is required for each voice preview", ()
   for (const t of [
     "send this email",
     "Send the email.",
-    "Mail bhej do",
+    "Mail anuppu",
     "please send email",
   ])
     assert.equal(emailRequest(t), true, t);
   for (const t of [
-    "haan, bhej do",
+    "aama, send pannu",
     "send it",
-    "\u0939\u093e\u0902 \u092d\u0947\u091c \u0926\u094b\u0964",
+    "seri, anuppu",
   ]) {
     assert.equal(emailRequest(t), false);
     assert.equal(spokenAnswer(t, words), true);
@@ -45,14 +45,14 @@ test("a fresh, complete send instruction is required for each voice preview", ()
   for (const t of [
     "Allow",
     "yes",
-    "haan",
-    "ruko",
+    "aama",
+    "nillu",
     "don't send",
     "send this email, wait",
     "send the email?",
     "send the email send the email",
     "send it to Riya",
-    "bhej do mat bhejna",
+    "anuppu vendam",
     "edit the email",
   ]) {
     assert.equal(emailRequest(t), false, t);
@@ -114,7 +114,7 @@ function recording(transcribe) {
   return { results, feed, listener };
 }
 test("audio continuing from the request cannot confirm, a separate answer can", async () => {
-  const { feed, results, listener } = recording(async () => "haan, bhej do");
+  const { feed, results, listener } = recording(async () => "aama, send pannu");
   feed(25, 42);
   await new Promise(setImmediate);
   assert.deepEqual(results, []);

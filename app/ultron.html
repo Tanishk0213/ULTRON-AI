@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'"
+    />
+    <title>ULTRON | Desktop</title>
+    <link rel="stylesheet" href="ultron.css" />
+  </head>
+  <body class="sentinel" data-state="ready">
+    <header>
+      <div class="brand">
+        <img class="mark" src="../assets/ultron.png" alt="" />
+        ULTRON
+      </div>
+      <div class="top-status">
+        <span class="dot"></span>
+        <span id="coreStatus">Ready</span>
+      </div>
+      <div class="grow"></div>
+      <button data-tab="models" id="model">Local commands</button>
+      <span id="hands" hidden>Hands-free</span>
+      <div id="updates">
+        <button
+          id="upgrade"
+          type="button"
+          aria-label="Check for updates"
+          aria-describedby="release"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+          </svg>
+        </button>
+        <div id="updateCard">
+          <div class="updatePanel">
+            <div class="updateLine">
+              <b id="release" role="status"></b>
+              <span id="updatePercent"></span>
+            </div>
+            <progress
+              id="updateBar"
+              max="100"
+              aria-label="Update download"
+              hidden
+            ></progress>
+            <div id="updateHint"></div>
+            <label>
+              <input id="daily" type="checkbox" /> Check GitHub daily
+            </label>
+          </div>
+        </div>
+      </div>
+      <span id="privacy">Mic off</span>
+      <i class="divider"></i>
+      <button data-op="stop" id="stop" class="btn-stop" title="Stop current task (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <rect width="14" height="14" x="5" y="5" rx="2" />
+        </svg>
+        Stop <kbd>Esc</kbd>
+      </button>
+    </header>
+
+    <aside>
+      <nav aria-label="Workspace">
+        <button data-tab="home" class="selected">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 10v3" />
+            <path d="M6 6v11" />
+            <path d="M10 3v18" />
+            <path d="M14 8v7" />
+            <path d="M18 5v13" />
+            <path d="M22 10v3" />
+          </svg>
+          Console
+        </button>
+        <button data-tab="voice">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19v3" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+          </svg>
+          Voice
+        </button>
+        <button data-tab="models">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 5 3-3" />
+            <path d="m2 22 3-3" />
+            <path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" />
+            <path d="M7.5 13.5 10 11" />
+            <path d="M10.5 16.5 13 14" />
+            <path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z" />
+          </svg>
+          AI Link
+        </button>
+        <button data-tab="tasks">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+            <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+            <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+          </svg>
+          Tasks
+          <span id="taskCount" hidden></span>
+        </button>
+        <button data-tab="history">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+          </svg>
+          Activity
+        </button>
+        <div class="push"></div>
+        <button id="barToggle" data-op="bar" aria-pressed="false" title="Toggle floating bar">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M3 9h18" />
+            <path d="M9 21V9" />
+          </svg>
+          HUD
+          <span class="pill-dot" aria-hidden="true"></span>
+        </button>
+        <button data-op="main" title="Settings">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 17H5" />
+            <path d="M19 7h-9" />
+            <circle cx="17" cy="17" r="3" />
+            <circle cx="7" cy="7" r="3" />
+          </svg>
+          Settings
+        </button>
+      </nav>
+      <div class="theme" aria-label="Theme">
+        <button data-theme="light" title="Light theme">L</button>
+        <button data-theme="dark" title="Dark theme">D</button>
+        <button data-theme="system" title="System theme">A</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="grid" aria-hidden="true"></div>
+
+      <section id="home">
+        <div class="workarea">
+          <div class="scene-tools" aria-label="Appearance">
+            <button id="changeLook" type="button" title="Switch between visor and reactor" aria-label="Switch appearance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+              </svg>
+              <span id="lookName">Visor</span>
+            </button>
+            <button id="pauseMotion" type="button" title="Pause motion" aria-label="Pause motion">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path id="playShape" d="M6 5h4v14H6zm8 0h4v14h-4z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="scene" aria-label="Assistant status">
+            <canvas id="waves" aria-hidden="true"></canvas>
+            <div class="pilot" aria-hidden="true">
+              <div class="face"></div>
+              <i class="lens"></i>
+              <i class="optic"></i>
+              <i class="pulseLine"></i>
+            </div>
+            <div class="circle" aria-hidden="true">
+              <div class="ring outer"></div>
+              <div class="ring ticks"></div>
+              <div class="ring markers"></div>
+              <div class="ring fine"></div>
+              <div class="ring grey"></div>
+              <div class="hardware">
+                <div class="heat"></div>
+                <div class="flare"></div>
+              </div>
+              <i class="aim left"></i>
+              <i class="aim right"></i>
+            </div>
+            <div id="wave" aria-hidden="true"></div>
+          </div>
+
+          <div class="welcome">
+            <h1 id="state">What shall we do today?</h1>
+            <p id="hint">Speak naturally or type a task.</p>
+          </div>
+
+          <div id="taskPlan" hidden role="status" aria-live="polite">
+            <div>
+              <strong id="planIndex"></strong>
+              <span id="planAction"></span>
+            </div>
+            <progress
+              id="planBar"
+              aria-label="Steps complete"
+              value="0"
+              max="1"
+            ></progress>
+          </div>
+
+          <form class="composer">
+            <input
+              id="prompt"
+              placeholder="Ask ULTRON anything…"
+              aria-label="Command"
+              maxlength="5000"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="mic"
+              class="iconBtn"
+              data-op="voice"
+              title="Use microphone"
+              aria-label="Use microphone"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19v3" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <rect x="9" y="2" width="6" height="13" rx="3" />
+              </svg>
+            </button>
+            <button id="send" class="btn-ok" title="Send" aria-label="Send">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 7-7 7 7" />
+                <path d="M12 19V5" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="examples" id="shortcuts">
+            <button type="button" data-text="Notepad open pannu">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+                <path d="M2 6h4M2 10h4M2 14h4M2 18h4" />
+                <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+              </svg>
+              Take a note
+            </button>
+            <button type="button" data-text="show numbers">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+              </svg>
+              Show controls
+            </button>
+            <button type="button" data-text="YouTube la AI tutorials search pannu">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              Find a video
+            </button>
+            <button type="button" class="wake" data-start data-windows>
+              Enable “Hey ULTRON”
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="voice" class="page" hidden>
+        <h1>Voice</h1>
+        <p>Wake ULTRON once, then give follow-up commands.</p>
+        <article>
+          <h3>Microphone check</h3>
+          <p>
+            Speak for a few seconds. This test runs locally without recording or
+            sending audio.
+          </p>
+          <div class="micSource">
+            <label for="micInput">Audio input</label>
+            <select id="micInput">
+              <option value="">System default</option>
+            </select>
+          </div>
+          <div class="controls">
+            <button id="checkMic">Test microphone</button>
+            <meter
+              id="micLevel"
+              min="0"
+              max="100"
+              value="0"
+              hidden
+              aria-label="Microphone level"
+            ></meter>
+          </div>
+          <p id="micResult" role="status"></p>
+          <p data-windows>
+            Live voice and the test use this input. Local dictation and “Hey
+            ULTRON” use the Windows default.
+          </p>
+          <div class="controls" data-windows>
+            <button data-op="micPrivacy">Microphone privacy</button>
+            <button data-op="micSound">Windows sound settings</button>
+          </div>
+          <div id="chatAudioOption" hidden>
+            <label>
+              <input type="checkbox" id="chatAudio" /> Use direct ChatGPT audio
+            </label>
+            <p id="chatAudioHint"></p>
+          </div>
+        </article>
+        <article id="pointerCard">
+          <label><input type="checkbox" id="smartMouse" /> Smart mouse</label>
+          <p>
+            Watch the pointer move to a named button. After a click, it returns
+            to where it started. Move the mouse to take over. ULTRON can also
+            check English labels at 2× zoom on this device. A match based only
+            on a screenshot requires confirmation.
+          </p>
+          <p>
+            Try “Move the mouse to Save”, then “Click it”. If two buttons match,
+            say “the right one” or “right side”.
+          </p>
+        </article>
+        <article id="spaceCard">
+          <p id="macBarHint" hidden></p>
+          <label>
+            <input type="checkbox" id="spaceShortcuts" /> Use Space shortcuts
+          </label>
+          <p>
+            Double-tap Space to start or stop ULTRON. A live voice session shares
+            your mic and screen. Tap once to mute or unmute the mic. Screen
+            sharing continues while muted. Space also reaches the active app.
+          </p>
+        </article>
+        <article data-windows>
+          <h3>Hey ULTRON</h3>
+          <p>
+            Windows listens locally in English (US). Say “Hey ULTRON” or “Hi
+            ULTRON”. A soft chime means ULTRON heard you. With AI voice, just talk
+            after the chime; ULTRON listens for the wake phrase again when the session
+            ends.
+          </p>
+          <select id="mode" aria-label="Wake action">
+            <option value="local">Local commands</option>
+            <option value="live">Start AI voice after wake</option>
+          </select>
+          <p id="modeInfo"></p>
+          <button class="btn-ok" data-start>Enable “Hey ULTRON”</button>
+        </article>
+        <article data-windows>
+          <h3>Local phrases</h3>
+          <p>
+            Open Chrome · Open calculator · Notepad open pannu · Keela scroll pannu · Mela
+            scroll pannu · Show numbers · Open YouTube · YouTube search (dictate, then
+            Send) · What can you do?
+          </p>
+          <p>
+            “Go to sleep” returns to standby. “Stop” switches the listener off.
+            Local recognition can mishear speech.
+          </p>
+        </article>
+        <article>
+          <label>
+            <input type="checkbox" id="liveReplies" /> Play Gemini Live voice
+            replies
+          </label>
+          <label>
+            <input type="checkbox" id="sound" /> Play a soft chime when ULTRON
+            starts or stops listening and finishes a quick action
+          </label>
+        </article>
+        <article data-windows>
+          <label>
+            <input type="checkbox" id="speak" /> Speak replies to typed commands
+          </label>
+          <p>
+            Muted while listening. Use the dashboard mic for one English voice
+            draft when no live model is connected.
+          </p>
+          <div class="controls">
+            <button data-op="dictate">Dictate once</button>
+            <button data-op="voice-settings">Language &amp; voice</button>
+          </div>
+        </article>
+      </section>
+
+      <section hidden id="models" class="page">
+        <h1>AI Link &amp; Connections</h1>
+        <p>Choose how ULTRON understands your screen and executes tasks.</p>
+        <article id="desktopCard">
+          <label>
+            <input type="checkbox" id="shareDesktop" /> Share desktop context
+            with AI
+          </label>
+          <p>
+            Include open window titles and up to 30 minutes of ULTRON actions with
+            supported AI requests. Titles can contain private information.
+            Switching this off clears recent desktop actions and stops sharing
+            conversation memory.
+          </p>
+        </article>
+        <article id="memoryCard">
+          <h3>Conversation memory</h3>
+          <label>
+            <input type="checkbox" id="rememberChats" /> Remember after restart
+          </label>
+          <p>
+            ULTRON keeps up to 16 recent requests, short replies and app names for
+            30 minutes in this session. Turn this on to start a new encrypted
+            history on this device for up to seven days. Switching it off clears
+            that history.
+          </p>
+          <p>
+            If desktop sharing and saved memory are both on, supported AI
+            requests can include up to three previous exchanges. Avoid sharing
+            sensitive information.
+          </p>
+          <p id="memoryInfo"></p>
+          <p>
+            Clearing memory also removes saved preferences, suggested phrases
+            and routines. Remove research and reminders individually in Tasks.
+          </p>
+          <button id="forgetMemory">Clear memory</button>
+        </article>
+        <article id="taskControls">
+          <h3>Desktop control</h3>
+          <label>
+            <input type="checkbox" id="routine" /> Hands-free for routine
+            actions
+          </label>
+          <p id="routineInfo">
+            ULTRON runs routine actions directly. A screenshot-only match still
+            asks for confirmation. Press Esc to stop.
+          </p>
+          <div class="fileRow">
+            <button id="chooseFile">Choose file</button>
+            <button id="showFile" hidden>Show in folder</button>
+            <button id="forgetFile" hidden>Clear</button>
+          </div>
+          <small id="taskFile" role="status"></small>
+        </article>
+        <article>
+          <small>Current connection</small>
+          <h3 id="provider">Local commands</h3>
+          <p id="detail"></p>
+          <div class="controls">
+            <button data-op="ai">Choose model</button>
+            <button id="review" data-op="ask">Approvals</button>
+          </div>
+        </article>
+        <article>
+          <h3>Provider API key</h3>
+          <p>
+            OpenAI, Google Gemini, OpenRouter and more. Paste your key in the
+            secure setup window and select a Live model for streaming.
+          </p>
+          <button class="btn-ok" data-op="key">Add API key</button>
+        </article>
+        <article>
+          <h3>Custom API</h3>
+          <p>
+            Use an OpenAI-compatible vision server with /models and
+            /chat/completions. ULTRON tests a sample picture first.
+          </p>
+          <div class="controls">
+            <button data-op="server">Connect server</button>
+            <button id="copy">Copy Ollama URL</button>
+          </div>
+        </article>
+        <p>
+          AI requests may share the primary display, voice and text with your
+          provider. Check pricing and close sensitive windows first.
+        </p>
+      </section>
+
+      <section hidden id="tasks" class="page">
+        <h1>Tasks</h1>
+        <p id="taskStorage"></p>
+        <div class="workPanel">
+          <h3>Background work</h3>
+          <div class="workRow">
+            <select id="jobKind" aria-label="Task type">
+              <option value="research">Research</option>
+              <option value="remind">Reminder</option>
+            </select>
+            <input
+              id="jobTopic"
+              maxlength="160"
+              placeholder="What should I look up?"
+              aria-label="Topic or reminder"
+            />
+          </div>
+          <div class="workRow">
+            <label for="jobAt">When</label>
+            <input
+              id="jobAt"
+              type="datetime-local"
+              aria-describedby="taskHelp"
+            />
+            <button id="jobAdd" class="btn-ok">Research now</button>
+          </div>
+          <p id="taskHelp"></p>
+          <div id="jobList" aria-live="polite"></div>
+        </div>
+        <div class="workPanel">
+          <h3>Routines</h3>
+          <p>
+            Save a shortcut for app launches and window layouts. Say its exact
+            name or press Run.
+          </p>
+          <div id="suggested"></div>
+          <div class="workRow">
+            <input
+              id="phrase"
+              placeholder="Work mode"
+              aria-label="Routine name"
+              maxlength="42"
+            />
+            <input
+              id="steps"
+              placeholder="Open Gmail and Maps side by side"
+              aria-label="Window commands"
+              maxlength="240"
+            />
+            <button id="savePhrase">Save</button>
+          </div>
+          <div id="savedPhrases"></div>
+        </div>
+        <div class="workPanel">
+          <h3>Preferences</h3>
+          <p>
+            Set “preferred browser” for layouts or save a detail to recall
+            later. Use the same name to update it.
+          </p>
+          <div class="workRow">
+            <input
+              id="factKey"
+              placeholder="Preferred browser"
+              aria-label="Preference name"
+              maxlength="42"
+            />
+            <input
+              id="factText"
+              placeholder="Edge"
+              aria-label="Preference value"
+              maxlength="160"
+            />
+            <button id="saveFact">Save</button>
+          </div>
+          <div id="savedFacts"></div>
+        </div>
+      </section>
+
+      <section hidden id="history" class="page">
+        <h1>Activity</h1>
+        <article id="analyticsCard" hidden>
+          <label>
+            <input
+              type="checkbox"
+              id="analytics"
+              aria-describedby="analyticsInfo"
+            />
+            Share usage with Google Analytics
+          </label>
+          <p id="analyticsInfo">
+            Optional and off by default. Google receives a random identifier,
+            device and network information, version, active time, provider
+            category and feature counts. No commands, recordings, screenshots or
+            keys. Turn this off to stop sharing and clear local analytics data.
+          </p>
+        </article>
+        <p>Recent events on this device. Cleared on exit.</p>
+        <div class="controls">
+          <button data-op="demo" id="demo" hidden>Test Freefall offline</button>
+          <button id="clear">Clear</button>
+        </div>
+        <div id="feed" role="log"></div>
+      </section>
+
+      <footer>
+        <button data-op="bar" class="stat">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>
+          Floating bar <kbd id="hotkey"></kbd>
+        </button>
+        <button data-tab="history" id="latest" class="stat">View activity</button>
+        <div class="grow"></div>
+        <time id="clock"></time>
+      </footer>
+    </main>
+
+    <dialog>
+      <div class="guideTitle"><i class="pulse"></i> ULTRON &nbsp;/&nbsp; VOICE</div>
+      <h2>Enable Hey ULTRON?</h2>
+      <p id="consent"></p>
+      <p>Stop switches listening off. Closing the app ends the session.</p>
+      <div class="controls">
+        <button id="cancel">Cancel</button>
+        <button class="btn-ok" id="allow">Enable microphone</button>
+      </div>
+    </dialog>
+
+    <div id="toast" hidden role="status"></div>
+
+    <script src="mic-input.js"></script>
+    <script src="mic-check.js"></script>
+    <script src="ultron-view.js"></script>
+    <script src="ultron-fx.js"></script>
+  </body>
+</html>

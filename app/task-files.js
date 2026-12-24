@@ -157,7 +157,7 @@ function windowsChooser() {
   if (
     !open ||
     klass(edit) !== "Edit" ||
-    !/^(open|choose|select|खोलें)$/i.test(text(open).replaceAll("&", "").trim())
+    !/^(open|choose|select)$/i.test(text(open).replaceAll("&", "").trim())
   )
     throw Error(
       "Could not verify the browser file picker. Select the file manually.",

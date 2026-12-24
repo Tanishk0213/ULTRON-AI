@@ -104,7 +104,7 @@ test("desired switches are idempotent and ambiguity never turns into an OCR clic
   const on = ctl("Notifications", "switch", true);
   assert.equal(await find("turn on notifications", map(on)), null);
   assert.equal(
-    (await find("notifications ko off karo", map(on))).desired,
+    (await find("notifications ah off pannu", map(on))).desired,
     false,
   );
   await assert.rejects(
@@ -174,9 +174,9 @@ test("resumed step snapshots preserve partial counts", () => {
 test("negation is checked before splitting, dictation stays literal", () => {
   for (const text of [
     "open Chrome then do not click Send",
-    "Chrome mat kholo",
+    "Chrome open pannadha",
     "don’t open 4 browsers",
-    "open Maps phir Gmail mat kholo",
+    "open Maps apparam Gmail open pannadha",
   ]) {
     assert.equal(declinedAction(text), true);
     assert.equal(request(text), undefined);
@@ -226,7 +226,7 @@ test("five through nine windows fill odd, offset work areas without overlap", ()
           );
     }
   assert.equal(request("open six browser windows on display 2").monitor, 2);
-  assert.equal(request("nau browser windows kholo").slots.length, 9);
+  assert.equal(request("onbadhu browser windows open pannu").slots.length, 9);
   assert.equal(request("split my screen into seven").slots.length, 7);
   assert.equal(request("open four brave windows").browser, "brave");
   assert.equal(request("open 10 browser windows").kind, "clarify");
@@ -441,7 +441,7 @@ test("scheduled work runs once, restart marks missed or interrupted jobs for rev
   const st = reload();
   await st.command(st.parse("remind me in 1 minute to stretch"));
   await st.command(st.parse("research in 1 minute Mars"));
-  await st.command(st.parse("5 minute baad walk yaad dilana"));
+  await st.command(st.parse("5 minute apparam walk nyabaga paduthu"));
   clock += 60000;
   st.tick();
   st.tick();
@@ -573,13 +573,13 @@ test("confirmation stays on the original named Connect button", () => {
   );
 });
 
-test("scroll understands mixed Hindi and English without matching negated or chained speech", () => {
+test("scroll understands mixed Tanglish and English without matching negated or chained speech", () => {
   const { local } = require("../app/commands");
   for (const [phrase, dy] of [
-    ["scroll down करो", 600],
-    ["स्क्रॉल डाउन कर दो।", 600],
-    ["upar scroll kar de", -600],
-    ["scroll ऊपर करो", -600],
+    ["scroll down pannu", 600],
+    ["keela scroll pannu", 600],
+    ["mela scroll pannu", -600],
+    ["scroll mela po", -600],
   ])
     assert.deepEqual(
       local(phrase, "auto", "win32"),
@@ -587,9 +587,9 @@ test("scroll understands mixed Hindi and English without matching negated or cha
       phrase,
     );
   for (const text of [
-    "scroll down mat karo",
+    "scroll down pannadha",
     "don't scroll up",
-    "scroll down aur click karo",
+    "scroll down apparam click pannu",
     "type scroll up",
   ])
     assert.notEqual(local(text, "auto", "win32")?.action, "scroll", text);

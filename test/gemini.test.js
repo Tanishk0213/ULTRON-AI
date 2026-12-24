@@ -209,7 +209,7 @@ test(
       { action: "click", x: 990, y: 12 },
       { action: "press", text: "Alt+F4" },
     ]) {
-      await bot.receive({ spoken: true, transcript: "Chrome band kar de" });
+      await bot.receive({ spoken: true, transcript: "Chrome moodu" });
       assert.equal(actions.length, step.action === "click" ? 0 : 1);
       await bot.receive({
         calls: [{ id: step.action, name: "desktop", args: { steps: [step] } }],
@@ -234,10 +234,10 @@ test(
     await start(bot);
     bot.streaming = true;
     bot.screen.previous = blue;
-    await bot.receive({ spoken: true, transcript: "baaki sab tabs" });
+    await bot.receive({ spoken: true, transcript: "matha tabs" });
     assert.equal(prepared, true);
     assert.equal(actions.length, 0);
-    await bot.receive({ spoken: true, transcript: " band kar do" });
+    await bot.receive({ spoken: true, transcript: " close pannu" });
     assert.equal(actions.length, 0);
     await bot.receive({
       calls: ["ctrl+f4", "ctrl+w", "alt+f4"].map((text) => ({
@@ -265,8 +265,8 @@ test(
     bot.streaming = true;
     bot.screen.previous = blue;
     for (const [transcript, name] of [
-      ["Command Prompt khol do", "cmd"],
-      ["पेंट खोलो", "paint"],
+      ["Command Prompt open pannu", "cmd"],
+      ["Paint thora", "paint"],
     ]) {
       await bot.receive({ spoken: true, transcript });
       assert.ok(bot.turn);
@@ -297,10 +297,10 @@ test(
     bot.streaming = true;
     bot.screen.previous = blue;
     bot.screen.frame = async () => red;
-    await bot.receive({ spoken: true, transcript: "VS Code kholo" });
+    await bot.receive({ spoken: true, transcript: "VS Code open pannu" });
     await bot.receive({
       spoken: true,
-      transcript: " aur usme Test42.txt mein Hello likho",
+      transcript: " apparam adhula Test42.txt la Hello type pannu",
     });
     assert.equal(actions.length, 0);
     await bot.receive({
@@ -440,9 +440,9 @@ test(
     bot.screen.previous = blue;
     await bot.receive({
       spoken: true,
-      transcript: "bhai is window ko utha karke ",
+      transcript: "intha window va ",
     });
-    await bot.receive({ spoken: true, transcript: "left side mein laga do" });
+    await bot.receive({ spoken: true, transcript: "left side la vai" });
     assert.equal(actions.length, 0);
     await bot.receive({
       calls: [desktopCall("a", { action: "snap_right", text: "bad.exe" })],
@@ -487,7 +487,7 @@ test(
   async (t) => {
     const { bot, actions } = setup(t, "gemini", { activeTarget: () => 7 });
     await start(bot);
-    await bot.ask("Paint kholo aur usko right side mein laga do");
+    await bot.ask("Paint open pannu apparam adha right side la vai");
     await bot.receive({
       calls: [
         desktopCall("a", { action: "press", text: "win+r" }),
@@ -1637,8 +1637,8 @@ test("a failed or uncertain click stops dependent parallel calls", async (t) => 
 test("Gemini respects a negated launch and uses the final explicitly corrected app", async (t) => {
   for (const text of [
     "Do not open 4 browsers",
-    "Chrome mat kholo",
-    "Chrome kholo, nahi, calculator kholo",
+    "Chrome open pannadha",
+    "Chrome open pannu, illa, calculator open pannu",
   ]) {
     const { bot, actions } = setup(t);
     await start(bot);
@@ -1691,9 +1691,9 @@ test("live layout corrections and negation supersede partial speech", async (t) 
   bot.screen.previous = blue;
   await bot.receive({
     spoken: true,
-    transcript: "Chrome aur Paint side by side",
+    transcript: "Chrome and Paint side by side",
   });
-  await bot.receive({ transcript: " mat lagao" });
+  await bot.receive({ transcript: " arrange pannadha" });
   await bot.receive({ calls: [call] });
   assert.deepEqual(answers, ["No action taken."]);
   assert.deepEqual(actions, []);
@@ -1721,8 +1721,8 @@ test("a verbal promise alone runs the complete user command once, with no early 
   bot.streaming = true;
   bot.screen.previous = blue;
   for (const [first, second] of [
-    ["naya tab", " khol do"],
-    ["saari windows", " minimize kar do"],
+    ["pudhu tab", " open pannu"],
+    ["ella windows", " minimize pannu"],
   ]) {
     await bot.receive({ spoken: true, transcript: first });
     await bot.receive({ transcript: second });
@@ -1769,8 +1769,8 @@ test("late cancellation of a partial tab request cannot execute", async (t) => {
   await start(bot);
   bot.streaming = true;
   bot.screen.previous = blue;
-  await bot.receive({ spoken: true, transcript: "Naya tab" });
-  await bot.receive({ transcript: " mat kholo" });
+  await bot.receive({ spoken: true, transcript: "Pudhu tab" });
+  await bot.receive({ transcript: " open pannadha" });
   await bot.receive({ done: true, delta: "Done" });
   assert.deepEqual(results, [{ text: "No action taken.", kind: "note" }]);
 });
@@ -1859,7 +1859,7 @@ test("a completed Live turn recovers a missing activity end without repeating a 
   bot.streaming = true;
   bot.screen.previous = blue;
   await bot.receive({ started: true });
-  await bot.receive({ spoken: true, transcript: "Scroll down karo." });
+  await bot.receive({ spoken: true, transcript: "Scroll down pannu." });
   const calls = [desktopCall("wheel", { action: "scroll", dy: -600 })];
   await bot.receive({ calls });
   assert.deepEqual(actions, []);
@@ -1873,7 +1873,7 @@ test("a spoken-only scroll uses the final direction and survives a late end mark
   bot.streaming = true;
   bot.screen.previous = blue;
   await bot.receive({ started: true });
-  await bot.receive({ spoken: true, transcript: "ऊपर स्क्रॉल कर दो।" });
+  await bot.receive({ spoken: true, transcript: "Mela scroll pannu." });
   const finished = bot.receive({ delta: "Done", done: true });
   await bot.receive({ ended: true, spoken: true });
   await finished;
@@ -1912,7 +1912,7 @@ test("a phonetic launch hint requires an independent matching open and consumes 
     await start(bot);
     bot.streaming = true;
     bot.screen.previous = blue;
-    await bot.receive({ spoken: true, transcript: "Chrome Cola" });
+    await bot.receive({ spoken: true, transcript: "Chrome open pano" });
     if (first)
       await bot.receive({
         calls: [
@@ -1954,9 +1954,9 @@ test("local browser commands finish at end of speech, once, even with delayed pr
   bot.streaming = true;
   bot.screen.previous = blue;
   for (const [i, phrase] of [
-    "NetApp call low.",
-    "scroll card",
-    "naye tab mein jaake youtube kholo",
+    "new tab open panu.",
+    "scroll panu",
+    "pudhu tab open panni youtube thora",
   ].entries()) {
     await bot.receive({ started: true });
     await bot.receive({ spoken: true, transcript: phrase });

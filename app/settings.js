@@ -559,7 +559,7 @@ const pages = {
   },
   updates() {
     return [
-      row("Jiwa " + prefs.version, "Beta", ""),
+      row("ULTRON " + prefs.version, "Beta", ""),
       tip("Updates are manual in this beta."),
     ];
   },

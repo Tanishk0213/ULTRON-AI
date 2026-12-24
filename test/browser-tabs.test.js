@@ -8,17 +8,17 @@ const {
   moveTabPointer,
 } = require("../app/browser-tabs");
 
-test("English, Hindi and Hinglish requests distinguish tabs from windows", () => {
+test("English and Tanglish requests distinguish tabs from windows", () => {
   for (const [phrase, text] of [
     ["close this tab", "current"],
-    ["ye tab band kar de", "current"],
-    ["इस टैब को बंद कर दो", "current"],
-    ["baaki sab tabs band kar do", "others"],
+    ["intha tab ah moodu", "current"],
+    ["intha tab close pannu", "current"],
+    ["matha tabs close pannu", "others"],
     ["close all other tabs", "others"],
-    ["सारे टैब बंद करो", "all"],
+    ["ella tabs close pannu", "all"],
     ["close 3 tabs", "count:3"],
-    ["तीन टैब बंद कर दो", "count:3"],
-    ["youtube wala tab band kar do", "title:youtube"],
+    ["moonu tabs close pannu", "count:3"],
+    ["youtube tab close pannu", "title:youtube"],
     ["close tab number 3", "index:3"],
     ["close the second tab", "index:2"],
     ["close tabs to the right", "right"],
@@ -32,17 +32,17 @@ test("English, Hindi and Hinglish requests distinguish tabs from windows", () =>
       );
   }
   assert.equal(
-    local("chrome band kar do", "auto", "win32").action,
+    local("chrome moodu", "auto", "win32").action,
     "close_window",
   );
   assert.equal(
-    local("chrome ke sabhi tabs band kar do", "auto", "win32").browser,
+    local("chrome la ella tabs close pannu", "auto", "win32").browser,
     "chrome",
   );
   for (const phrase of [
     "type close this tab",
     "don't close tabs",
-    "tab mat band karo",
+    "tab close pannadha",
     "close tab and open gmail",
     "close all tabs except Gmail",
   ])

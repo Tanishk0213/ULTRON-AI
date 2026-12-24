@@ -164,7 +164,7 @@ test("Jiwa styles gain no raw colors, text sizes or corners", () => {
     "bar.css": 3,
     "brand.css": 29,
     "island.css": 19,
-    "jiwa.css": 63,
+    "ultron.css": 63,
     "overlay.html": 3,
     "pulse.css": 22,
     "controls/review.css": 25,

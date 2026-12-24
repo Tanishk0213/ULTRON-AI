@@ -27,66 +27,46 @@ function validateTab(step) {
 
 function tabCommand(input) {
   let text = input
-    .replace(/।$/, "")
-    .replace(/टैब्स/gu, "tabs")
-    .replace(/टैब/gu, "tab")
-    .replace(/^(?:ab |अब |bhai )/u, "");
+    .replace(/^(?:ippo )/, "");
   if (!/\btabs?\b/.test(text)) return;
   if (text.startsWith("close ")) text = text.slice(6);
   else {
     const end =
-      / (?:ko |को )?(?:(?:band|bandh|close)(?: karo| kar ?(?:de|do|dena)| kar)?|(?:बंद|क्लोज़?)(?: करो| कर ?(?:दो|दे|दीजिए))?)$/u;
+      / (?:ah |va )?(?:close|moodu|mudu)(?: pannu| panni vidu)?$/u;
     if (!end.test(text)) return;
     text = text.replace(end, "");
   }
   text = text
     .replace(/^(?:the |my )/, "")
-    .replace(
-      /^(?:all|sare|saare|sab|sabhi|सारे|सभी) (chrome|क्रोम|edge|firefox|brave|safari) (tabs?)$/u,
-      "$1 all $2",
-    )
-    .replace(/^(?:google chrome|(?:गूगल )?क्रोम) /u, "chrome ");
+    .replace(/^(?:all|ella) (chrome|edge|firefox|brave|safari) (tabs?)$/u, "$1 all $2")
+    .replace(/^google chrome /u, "chrome ");
   const match =
-    /^(chrome|edge|brave|safari|firefox|browser) (?:(?:ka|ki|ke|mein|me|का|की|के|में) )?/u.exec(
-      text,
-    );
+    /^(chrome|edge|brave|safari|firefox|browser) (?:(?:oda|la) )?/u.exec(text);
   if (match) text = text.slice(match[0].length);
   const action = (target) => ({
     action: "close_tab",
     text: target,
     ...(match && match[1] !== "browser" ? { browser: match[1] } : {}),
   });
-  if (
-    /^(?:this |current |active |ye |yeh |is |abhi wala |ye wala |yeh wala |ये |ये वाला |यह |इस |करंट )?tab$/u.test(
-      text,
-    )
-  )
+  if (/^(?:this |current |active |intha )?tab$/u.test(text))
     return action("current");
-  if (
-    /^(?:all(?: the| my| open)?|sab|sabhi|saare|sare|saari|sari|सारे|सभी|सब) tabs?$/u.test(
-      text,
-    )
-  )
+  if (/^(?:all(?: the| my| open)?|ella) tabs?$/u.test(text))
     return action("all");
-  if (
-    /^(?:all other|other|baaki(?: ke| sab| saare)?|baki(?: ke| sab| sare)?|बाकी(?: के| सब| सारे)?) tabs?$/u.test(
-      text,
-    )
-  )
+  if (/^(?:all other|other|matha|meedhi) tabs?$/u.test(text))
     return action("others");
   const side =
-    /^(?:tabs (?:to (?:the )?)?(left|right)|(left|right)(?: side)?(?: ke| wale)? tabs)$/.exec(
+    /^(?:tabs (?:to (?:the )?)?(left|right)|(left|right)(?: side| pakkam)? tabs)$/.exec(
       text,
     );
   if (side) return action(side[1] || side[2]);
-  if (/^(?:last|aakhri|akhri|आखिरी) tab$/u.test(text)) return action("last");
+  if (/^(?:last|kadaisi) tab$/u.test(text)) return action("last");
   const number =
     /^(?:tab (?:number )?([1-9]\d{0,2})|([1-9]\d{0,2})(?:st|nd|rd|th) tab)$/.exec(
       text,
     );
   if (number) return action("index:" + (number[1] || number[2]));
   const ordinal =
-    /^(first|second|third|pehla|dusra|teesra|पहला|दूसरा|तीसरा) tab$/u.exec(text);
+    /^(first|second|third|modhal|rendavadhu|moonavadhu) tab$/u.exec(text);
   if (ordinal)
     return action(
       "index:" +
@@ -95,17 +75,14 @@ function tabCommand(input) {
             "first",
             "second",
             "third",
-            "pehla",
-            "dusra",
-            "teesra",
-            "पहला",
-            "दूसरा",
-            "तीसरा",
+            "modhal",
+            "rendavadhu",
+            "moonavadhu",
           ].indexOf(ordinal[1]) %
             3)),
     );
   const count =
-    /^([1-9]\d{0,2}|one|two|three|four|five|do|teen|chaar|paanch|दो|तीन|चार|पाँच) tabs?$/u.exec(
+    /^([1-9]\d{0,2}|one|two|three|four|five|oru|rendu|moonu|naalu|anju) tabs?$/u.exec(
       text,
     );
   if (count)
@@ -117,20 +94,17 @@ function tabCommand(input) {
           three: 3,
           four: 4,
           five: 5,
-          do: 2,
-          teen: 3,
-          chaar: 4,
-          paanch: 5,
-          दो: 2,
-          तीन: 3,
-          चार: 4,
-          पाँच: 5,
+          oru: 1,
+          rendu: 2,
+          moonu: 3,
+          naalu: 4,
+          anju: 5,
         }[count[1]] || count[1]),
     );
-  const title = /^([\p{L}\p{M}\d.-]{2,70})(?: wala| वाला)? tab$/u.exec(text);
+  const title = /^([\p{L}\p{M}\d.-]{2,70}) tab$/u.exec(text);
   if (
     title &&
-    !/^(?:not|mat|other|next|previous|left|right|all|any|every|no|मत)$/.test(
+    !/^(?:not|other|next|previous|left|right|all|any|every|no|illa|vendam)$/.test(
       title[1],
     )
   )
@@ -365,7 +339,7 @@ async function navigateTab(
     if (
       !title ||
       title === initial.name ||
-      /^(?:new tab|about:blank|loading(?:…|\.{1,3})?|नया टैब|start page)(?:$| [-–—] )/iu.test(
+      /^(?:new tab|about:blank|loading(?:…|\.{1,3})?|start page)(?:$| [-–—] )/iu.test(
         title,
       )
     )

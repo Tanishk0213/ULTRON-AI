@@ -7,7 +7,7 @@ const { planRequest } = require("./task-plan");
 const { research, report, save, draft } = require("./research");
 const day = 86400000;
 const privateText =
-  /[@\\/:]|www\.|[\p{Cc}\p{Cf}]|\b(?:password|secret|passcode|credential|otp|token|api[ _-]?key|bank|pin|bearer|login|ssn|credit card)\b|पासवर्ड|(?:\d[ -]?){7}|[\w-]{32}/iu;
+  /[@\\/:]|www\.|[\p{Cc}\p{Cf}]|\b(?:password|secret|passcode|credential|otp|token|api[ _-]?key|bank|pin|bearer|login|ssn|credit card)\b|(?:\d[ -]?){7}|[\w-]{32}/iu;
 function field(value, max = 160) {
   if (
     typeof value !== "string" ||
@@ -58,14 +58,14 @@ function parseCommand(input, platform) {
   if (permitted(t)) return t;
 }
 function duration(n, unit) {
-  return Number(n) * (/^(?:h|gh|घ)/iu.test(unit) ? 3600000 : 60000);
+  return Number(n) * (/^(?:h|m(?:ani)?)/iu.test(unit) && !/^min/i.test(unit) ? 3600000 : 60000);
 }
 function intent(raw, phrases) {
   if (typeof raw !== "string" || !raw.trim() || declinedAction(raw)) return;
   const text = raw
     .trim()
-    .replace(/^(?:(?:hey jiwa|jiwa|please|bhai|ab)[, ]+)+/i, "")
-    .replace(/[.?!।]+$/u, "");
+    .replace(/^(?:(?:hey ultron|ultron|please|konjam|ippo)[, ]+)+/i, "")
+    .replace(/[.?!]+$/u, "");
   const lower = clean(text);
   const direct = phrases.find((r) => r.name === lower);
   if (direct) return { op: "run", name: direct.name };
@@ -81,28 +81,28 @@ function intent(raw, phrases) {
     return { op: "pin", name: m[1] };
   if (
     (m =
-      /^(?:save routine|update routine|routine banao) (.+?)(?:\s*[:=]\s*| as | means )(.+)$/i.exec(
+      /^(?:save routine|update routine|routine podu) (.+?)(?:\s*[:=]\s*| as | means )(.+)$/i.exec(
         text,
       ))
   )
     return { op: "save", name: m[1], text: m[2] };
-  if ((m = /^(?:run routine|start routine|routine chalao) (.+)$/i.exec(text)))
+  if ((m = /^(?:run routine|start routine|routine run pannu) (.+)$/i.exec(text)))
     return { op: "run", name: m[1] };
   if ((m = /^(?:delete|forget) routine (.+)$/i.exec(text)))
     return { op: "deleteRoutine", name: m[1] };
   if (
     (m =
-      /^(?:remember (?:that )?|actually,? |yaad rakho (?:ki )?|याद रखो )(?:my )?(.+?)(?: is | hai |\s*=\s*)(.+)$/iu.exec(
+      /^(?:remember (?:that )?|actually,? |nyabagam vechuko )(?:my )?(.+?)(?: is |\s*=\s*)(.+)$/iu.exec(
         text,
       ))
   )
     return { op: "remember", name: m[1], text: m[2] };
   if (
     (m =
-      /^(?:what(?:'s| is) my |recall my |mera |meri )(.+?)(?: kya hai)?$/i.exec(
+      /^(?:what(?:'s| is) my |recall my |en |ennoda )(.+?)(?: enna)?$/i.exec(
         text,
       )) &&
-    (/^(?:what|recall)/i.test(text) || / kya hai$/i.test(text))
+    (/^(?:what|recall)/i.test(text) || / enna$/i.test(text))
   )
     return { op: "recall", name: m[1] };
   if ((m = /^forget my (.+)$/i.exec(text)))
@@ -120,7 +120,7 @@ function intent(raw, phrases) {
     };
   if (
     (m =
-      /^(\d+) (minute|min|ghante|मिनट|घंटे) (?:baad|बाद) (.+?) (?:yaad dilana|yaad dila do|याद दिलाना)$/iu.exec(
+      /^(\d+) (minute|min|nimisham|mani neram) (?:apparam|apram) (.+?) (?:nyabaga paduthu|remind pannu)$/iu.exec(
         text,
       ))
   )
@@ -134,10 +134,10 @@ function intent(raw, phrases) {
     return { op: "research", text: m[1], also: m[2] };
   if (
     (m =
-      /^(?:background mein |background me )?(.+?) (?:par |pe )?research (?:karo|kar do)$/i.exec(
+      /^(?:background la )?(.+?) (?:pathina |la )?research pannu$/i.exec(
         text,
       )) &&
-    !/^(?:type|write|search|dictate|likho|लिखो|google|youtube)\s/iu.test(text)
+    !/^(?:type|write|search|dictate|ezhuthu|google|youtube)\s/iu.test(text)
   )
     return { op: "research", text: m[1] };
   if (
@@ -153,7 +153,7 @@ function intent(raw, phrases) {
     return { op: "draft", to: m[1] };
   // Malformed definitions must never be handed to a model as desktop steps.
   if (
-    /^(?:(?:save|update|run|start|delete|forget) routine\b|remember |yaad rakho |remind me in |research in \d|draft report to )/i.test(
+    /^(?:(?:save|update|run|start|delete|forget) routine\b|remember |nyabagam vechuko |remind me in |research in \d|draft report to )/i.test(
       text,
     )
   )
@@ -463,7 +463,7 @@ class Studio {
       else this.update();
       return !at
         ? "Research started. Check Tasks for sources."
-        : "Scheduled in Tasks. Keep Jiwa open.";
+        : "Scheduled in Tasks. Keep ULTRON open.";
     }
     if (op === "help") return "Check the examples in Tasks. No action taken.";
     if (op === "clear") {

@@ -3,26 +3,14 @@
 // original native identities before it may use the requested position.
 const direction = {
   left: "left",
-  baaya: "left",
-  baya: "left",
-  बायां: "left",
-  बाएं: "left",
-  बाएँ: "left",
-  बायाँ: "left",
+  idathu: "left",
   right: "right",
-  daaya: "right",
-  daya: "right",
-  दायां: "right",
-  दाएं: "right",
-  दाएँ: "right",
-  दायाँ: "right",
+  valadhu: "right",
   top: "top",
-  upar: "top",
-  ऊपर: "top",
+  mela: "top",
   bottom: "bottom",
-  neeche: "bottom",
-  niche: "bottom",
-  नीचे: "bottom",
+  keela: "bottom",
+  keezha: "bottom",
 };
 class ControlChoice {
   constructor(now = () => performance.now()) {
@@ -82,11 +70,11 @@ class ControlChoice {
     const phrase = text
       .toLowerCase()
       .trim()
-      .replace(/[.!?।]+$/u, "")
+      .replace(/[.!?]+$/u, "")
       .trim();
     if (this.task.anchor) {
       if (
-        /^(?:(?:now )?click (?:on )?(?:it|that|this)(?: please)?|(?:ab |अब )?(?:ispe|uspe|is par|us par|is pe|us pe|इसपे|उसपे|इस पर|उस पर|इस पे|उस पे) (?:click|क्लिक)(?: ka?ro| ka?r ?(?:do|de)| करो| कर दो| कर दे)?)$/u.test(
+        /^(?:(?:now )?click (?:on )?(?:it|that|this)(?: please)?|(?:ippo )?(?:adhula|ithula|adhu mela|idhu mela) click(?: pannu)?)$/u.test(
           phrase,
         )
       )
@@ -94,8 +82,8 @@ class ControlChoice {
       return;
     }
     const answer = phrase
-      .replace(/^(?:the |us |woh |वो |जो )/u, "")
-      .replace(/ (?:one|wala|wale|wali|वाला|वाली|वाले|side)(?: please)?$/u, "");
+      .replace(/^(?:the |andha |intha )/u, "")
+      .replace(/ (?:one|pakkam|side)(?: please)?$/u, "");
     if (Object.hasOwn(direction, answer))
       return { ...this.task, position: direction[answer] };
   }

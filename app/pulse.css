@@ -2,15 +2,15 @@
    dashboard and the floating bar. */
 :root {
   color-scheme: dark;
-  --surface: #222327;
+  --surface: #131113f5;
   --ink: #f4f4f5;
   --muted: #afb1b9;
-  --line: #ffffff22;
-  --key: #ffffff14;
+  --line: #4d2e2a88;
+  --key: #ff49371c;
   --listen: #77dabb;
-  --work: #90bdff;
+  --work: #ff4937;
   --warn: #f2c063;
-  --stop: #ff8d85;
+  --stop: #ff6b57;
 }
 @media (prefers-color-scheme: light) {
   :root {
@@ -69,11 +69,13 @@ body {
   opacity: 1;
   transform: none;
 }
-svg {
+.logo {
   flex: none;
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 6px #ff493766);
 }
 div {
   flex: 1;

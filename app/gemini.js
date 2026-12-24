@@ -26,7 +26,7 @@ const failedStep =
 function joinSpeech(previous, chunk) {
   if (
     !previous ||
-    /^(?:type|write|dictate|likho|लिखो)(?:\s|$)/iu.test(previous)
+    /^(?:type|write|dictate|ezhuthu|type pannu)(?:\s|$)/iu.test(previous)
   )
     return (previous || "") + chunk;
   const head = previous.trim(),
@@ -39,19 +39,19 @@ function joinSpeech(previous, chunk) {
   )
     return next;
   if (/\s$/u.test(previous) || /^\s/u.test(chunk)) return previous + chunk;
-  if (/(?:^|\s)(?:chrome|gmail|edge|brave|firefox|notepad|calculator|kholo|khol do|open)[,.]?$/i.test(head) &&
-      /^(?:kholo|khol|chrome|gmail|open|usme|usmein|draft)\b/i.test(next))
+  if (/(?:^|\s)(?:chrome|gmail|edge|brave|firefox|notepad|calculator|thora|open)[,.]?$/i.test(head) &&
+      /^(?:thora|pannu|chrome|gmail|open|adhula|ithula|draft)\b/i.test(next))
     return previous + " " + chunk;
   // Some providers omit the space between complete words. Never add one
   // inside an arbitrary name, dictated value or partial word.
   if (
-    /^(?:mat|nahi|nahin|don't|don’t|do not|and|then|aur|phir|मत|नहीं|और|फिर)(?:\s|$)/iu.test(
+    /^(?:illa|vendam|venam|don't|don’t|do not|and|then|apparam|apram|aduthu)(?:\s|$)/iu.test(
       next,
     ) ||
-    (/(?:^|\s)(?:scroll|new|naya|naye|tab|khol|kar|स्क्रॉल|नया|नए|टैब|खोल|कर)$/iu.test(
+    (/(?:^|\s)(?:scroll|new|pudhu|tab|open)$/iu.test(
       head,
     ) &&
-      /^(?:up|down|upar|neeche|tab|khol|kholo|kar|karo|lo|do|ऊपर|नीचे|टैब|खोल|खोलो|कर|करो|दो|लो)(?:\s|[.!?।]|$)/iu.test(
+      /^(?:up|down|mela|keela|keezha|tab|open|pannu|panu)(?:\s|[.!?]|$)/iu.test(
         next,
       ))
   )
@@ -73,12 +73,12 @@ function navigationHint(raw) {
   if (raw.length > 100) return;
   const text = raw
     .trim()
-    .replace(/^(?:(?:um+|uh+|erm+|hmm+|please|zara|jiwa)[, ]+)+/i, "")
+    .replace(/^(?:(?:um+|uh+|erm+|hmm+|please|konjam|ultron)[, ]+)+/i, "")
     .replace(/(?:,? +please)?[.!?]*$/i, "")
     .trim();
   if (
     text !== raw &&
-    /^(?:scroll (?:up|down|upar|neeche|niche)(?: karo| kar do)?|(?:open (?:a )?)?new tab(?: kholo| khol do)?)$/i.test(text)
+    /^(?:scroll (?:up|down)|(?:mela|keela|keezha) scroll pannu|(?:open (?:a )?)?new tab(?: open pannu| thora)?)$/i.test(text)
   )
     return text;
 }
@@ -477,7 +477,7 @@ class Gemini {
     turn.declined = declinedAction(raw);
     turn.possibleLaunch = null;
     turn.command =
-      /^(?:(?:please|jiwa|bhai|ab)[, ]+)*(?:open|click|press|close|switch|move|minimi[sz]e|maximi[sz]e|scroll|type|save|select|attach|send|arrange|launch|double[ -]click|right[ -]click)\s|(?:^|\s)(?:kholo|khol do|karo|kar do|kar de|खोलो|खोल दो|करो|कर दो|कर दे)[.!?।]*$/iu.test(
+      /^(?:(?:please|ultron|konjam|ippo)[, ]+)*(?:open|click|press|close|switch|move|minimi[sz]e|maximi[sz]e|scroll|type|save|select|attach|send|arrange|launch|double[ -]click|right[ -]click)\s|(?:^|\s)(?:open pannu|thora|pannu|panni vidu)[.!?]*$/iu.test(
         raw.trim(),
       );
     // Replace a partial match when the next piece of speech arrives.
@@ -513,7 +513,7 @@ class Gemini {
     // This hint alone must never open an app or change dictated text.
     if (this.streaming && !step && !turn.declined) {
       const match =
-        /^([\p{L}\d]+(?: [\p{L}\d]+){0,2}) (?:[ck]h?ol[ao]|खोला|कोला|कोलो)[।.]?$/iu.exec(
+        /^([\p{L}\d]+(?: [\p{L}\d]+){0,2}) (?:open pann?o|torah?)[.]?$/iu.exec(
           text,
         );
       const candidate = match && local("open " + match[1], this.language);
@@ -528,7 +528,7 @@ class Gemini {
         : !step
           ? launchRequest(raw.trim(), this.language)
           : null;
-    if (/\btabs?\b|टैब/i.test(text)) this.prepareTabs?.();
+    if (/\btabs?\b/i.test(text)) this.prepareTabs?.();
     turn.builtin =
       step?.action === "open" ||
       step?.action === "scroll" ||

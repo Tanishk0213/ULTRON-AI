@@ -56,7 +56,7 @@ app
       height: 600,
       show: false,
       webPreferences: {
-        preload: path.join(__dirname, "../app/jiwa-preload.js"),
+        preload: path.join(__dirname, "../app/ultron-preload.js"),
         sandbox: true,
         contextIsolation: true,
         nodeIntegration: false,
@@ -65,7 +65,7 @@ app
     });
     w.removeMenu();
     const run = (s) => w.webContents.executeJavaScript(s);
-    await w.loadFile(path.join(__dirname, "../app/jiwa.html"));
+    await w.loadFile(path.join(__dirname, "../app/ultron.html"));
     const check = async (s) => {
       for (let n = 0; n < 50; n++) {
         if (await run(s)) return;

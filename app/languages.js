@@ -17,7 +17,7 @@ const otherCodes = `ab ace ak ast awa az-Arab bal ban bem bho bm brx ckb co cv
  doi dyo dv dz ee eo ff fil fon fy ga gd gom gsw hil hmn ig ilo jv kab kam kg
  ki kok kr ks ku ky lg lu lua luo mai mni mos nd nds new nso ny om or os pcm
  raj rn rw sat sc scn se sg ss st syr ti tn ts ug ve wal wo xh yue za zgh zu
- zh-Hans zh-Hant pt-BR pt-PT sr-Latn pa-Arab nb hi-Latn`.split(/\s+/);
+ zh-Hans zh-Hant pt-BR pt-PT sr-Latn pa-Arab nb ta-Latn`.split(/\s+/);
 
 const writingSystems = {
   "zh-Hans": "Simplified Chinese",
@@ -25,7 +25,7 @@ const writingSystems = {
   "sr-Latn": "Serbian (Latin)",
   "pa-Arab": "Punjabi (Shahmukhi)",
   "az-Arab": "Azerbaijani (Arabic script)",
-  "hi-Latn": "Hinglish",
+  "ta-Latn": "Tanglish",
 };
 const aliases = { fil: "tl", jv: "jw", nb: "no" };
 const supported = new Set([...whisperCodes, ...otherCodes]);
@@ -48,8 +48,8 @@ function whisperLanguage(value) {
 function languageInstructions(value) {
   const id = languageCode(value);
   const rule =
-    id === "hi-Latn"
-      ? "Understand spoken and typed requests in Hindi, English or Hinglish. Always reply in Hinglish: natural spoken Hindi mixed with English words, written only in Latin (Roman) letters, never in Devanagari."
+    id === "ta-Latn"
+      ? "Understand spoken and typed requests in Tamil, English or Tanglish. Always reply in Tanglish: natural spoken Tamil mixed with English words, written only in Latin (Roman) letters, never in Tamil script."
       : id === "auto"
         ? "Reply in the language of the latest spoken or typed request, regardless of the screen language."
         : "Expect spoken and typed requests in " +
@@ -71,7 +71,7 @@ function phraseId(id) {
 // Whisper uses zh for both scripts. Share only the exact shortcuts and
 // keep the selected script for examples, status text and model replies.
 function shortcutLanguage(id) {
-  if (id === "hi-Latn") return "hi";
+  if (id === "ta-Latn") return "ta";
   return id === "zh-Hant" ? "zh" : phraseId(id);
 }
 function normalize(text) {
@@ -120,8 +120,8 @@ function languageCatalog() {
     .map((id) => {
       const label = name(id);
       const native =
-        writingSystems[id] === "Hinglish"
-          ? "Hinglish"
+        writingSystems[id] === "Tanglish"
+          ? "Tanglish"
           : new Intl.DisplayNames(id, {
               type: "language",
               fallback: "none",

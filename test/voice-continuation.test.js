@@ -35,13 +35,13 @@ function clip(phrases) {
 test("a 400 ms mid-sentence pause does not dispatch the first clause", async () => {
   for (const first of [
     "scroll down",
-    "scroll kar do",
+    "scroll pannu",
     "open a new tab",
     "open Chrome",
     "open Paint",
-    "naye tab khol lo",
+    "pudhu tab open pannu",
   ]) {
-    const final = first + " aur phir neeche scroll karo";
+    const final = first + " apparam keela scroll pannu";
     const { feed, turns, calls } = clip([first, final]);
     await feed(28, 19);
     await feed(12);
@@ -54,8 +54,8 @@ test("a 400 ms mid-sentence pause does not dispatch the first clause", async () 
   }
 });
 
-test("a short Hinglish prefix waits for a correction, but a short explicit direction stays fast", async () => {
-  const prefix = clip(["scroll kar do"]);
+test("a short Tanglish prefix waits for a correction, but a short explicit direction stays fast", async () => {
+  const prefix = clip(["scroll pannu"]);
   const direction = clip(["scroll up"]);
   for (const { feed } of [prefix, direction]) {
     await feed(9, 17);
@@ -66,7 +66,7 @@ test("a short Hinglish prefix waits for a correction, but a short explicit direc
   await prefix.feed(10);
   assert.deepEqual(prefix.turns, []);
   await prefix.feed(1);
-  assert.deepEqual(prefix.turns, ["scroll kar do"]);
+  assert.deepEqual(prefix.turns, ["scroll pannu"]);
   assert.equal(prefix.calls.length, 1);
 });
 
@@ -134,7 +134,7 @@ const phrase = (transcript) => ({ spoken: true, transcript });
 const end = { spoken: true, ended: true };
 
 test("a filler hint dispatches only complete navigation and preserves the transcript", async (t) => {
-  for (const tail of ["", " mat karo", " and send it"]) {
+  for (const tail of ["", " vendam", " and send it"]) {
     const { bot, heard, performed } = live(t);
     await bot.receive({started:true});
     await bot.receive(phrase("umm, please scroll"));
@@ -152,7 +152,7 @@ test("speech-end and a delayed tool cannot race a final negation", async (t) => 
   await bot.receive(phrase("new tab"));
   const pending = bot.receive(end);
   await bot.receive({ calls: [call], audio: [Buffer.alloc(24, 19)] });
-  await bot.receive(phrase("mat kholo"));
+  await bot.receive(phrase("open pannadha"));
   await pending;
   assert.deepEqual([...performed, ...actions, ...chimes, ...played], []);
 });

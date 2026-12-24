@@ -1,9 +1,9 @@
 {
-  "name": "jiwa",
-  "productName": "Jiwa",
+  "name": "ultron",
+  "productName": "ULTRON",
   "version": "0.9.3",
   "private": true,
-  "description": "Voice assistant for Windows and macOS in Hindi, English and Hinglish",
+  "description": "Voice assistant for Windows and macOS in English and Tanglish",
   "author": "Aryabandhu and Yashu Developer",
   "main": "app/main.js",
   "scripts": {
@@ -14,7 +14,7 @@
     "pretest": "node scripts/reference-data.js",
     "precheck": "node scripts/reference-data.js",
     "test": "node --test",
-    "pack": "electron-builder --dir --config.appId=app.jiwa.desktop.dev --publish never",
+    "pack": "electron-builder --dir --config.appId=app.ultron.desktop.dev --publish never",
     "dist": "electron-builder --publish never",
     "servers": "node scripts/whisper.js && node scripts/llama.js",
     "whisper": "node scripts/whisper.js",
@@ -40,7 +40,7 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.jiwa.desktop",
+    "appId": "app.ultron.desktop",
     "files": [
       "app/**",
       "assets/**",
@@ -65,7 +65,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Jiwa listens while voice control is active."
+        "NSMicrophoneUsageDescription": "ULTRON listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -116,7 +116,7 @@
         "assets/icon.png"
       ]
     },
-    "artifactName": "Jiwa-${version}-${os}-${arch}.${ext}",
+    "artifactName": "ULTRON-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -128,9 +128,9 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Jiwa-${version}-win-${arch}-Setup.exe",
-      "shortcutName": "Jiwa",
-      "uninstallDisplayName": "Jiwa"
+      "artifactName": "ULTRON-${version}-win-${arch}-Setup.exe",
+      "shortcutName": "ULTRON",
+      "uninstallDisplayName": "ULTRON"
     },
     "productName": "Jiwa"
   },

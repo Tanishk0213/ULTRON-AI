@@ -4,7 +4,8 @@ const confirmationMs = 15000;
 const address = /^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
 const token = /^[0-9a-f]{64}$/;
 function phrase(text) {
-  return romanize(String(text || "").normalize("NFKC"))
+  return String(text || "")
+    .normalize("NFKC")
     .toLowerCase()
     .trim()
     .replace(/[.!]+$/, "")
@@ -13,14 +14,14 @@ function phrase(text) {
 // These match whole utterances only. No subjects, instructions or names can
 // be added by a second utterance. A correction cancels this proposal.
 function emailRequest(text) {
-  return /^(?:(?:jiwa|please) )?(?:send (?:this |the |that )?(?:email|e-mail|mail)|(?:ye |yeh |is )?(?:email|e-mail|mail) (?:ko )?bhej (?:do|de|dena)|(?:email|mail) bhejo)(?: please)?$/.test(
+  return /^(?:(?:ultron|please) )?(?:send (?:this |the |that )?(?:email|e-mail|mail)|(?:intha |andha )?(?:email|e-mail|mail) (?:ah |va )?(?:anuppu|send pannu)|(?:email|mail) (?:anuppu|send pannu))(?: please)?$/.test(
     phrase(text),
   );
 }
 function emailAnswer(text) {
   return (
     emailRequest(text) ||
-    /^(?:(?:haan|han|ha|yes) )?(?:bhej do|bhejo|send it)$/.test(phrase(text))
+    /^(?:(?:aama|ama|seri|yes) )?(?:anuppu|send pannu|send it)$/.test(phrase(text))
   );
 }
 

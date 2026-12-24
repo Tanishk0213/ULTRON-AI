@@ -214,7 +214,6 @@ async function discover(provider, request = fetch, checkSpeech = true) {
 // Use nouns only. An echoed hint must never be an executable command.
 const vocabulary = {
   ar: "الحاسوب، الآلة الحاسبة، المتصفح، البريد، الإعدادات، التقويم.",
-  hi: "डेस्कटॉप, कैलकुलेटर, ब्राउज़र, ईमेल, सेटिंग्स, कैलेंडर।",
   ja: "デスクトップ、電卓、ブラウザ、メール、設定、カレンダー。",
   ko: "데스크톱, 계산기, 브라우저, 메일, 설정, 달력.",
 };

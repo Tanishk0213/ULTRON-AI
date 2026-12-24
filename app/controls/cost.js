@@ -39,8 +39,8 @@ const latin = {
     "купить",
     "zapłać",
     "kup",
-    "kharid(?:o|en)",
-    "bhugtan",
+    "vaangu",
+    "kattu",
   ],
   // “Remove” on its own takes something out of what is being edited: a
   // recipient, an attachment, formatting, an item in a cart. That is editing.
@@ -71,7 +71,7 @@ const latin = {
     "verwijderen",
     "удалить",
     "usuń",
-    "mita(?:o|yen|en)",
+    "azhi",
   ],
   send: [
     "send",
@@ -99,8 +99,7 @@ const latin = {
     "отправить",
     "опубликовать",
     "wyślij",
-    "bhej(?:o|en)",
-    "sajha",
+    "anuppu",
   ],
   move: ["move", "rename", "new folder with selection", "replace"],
   agree: [
@@ -113,17 +112,17 @@ const latin = {
     "deploy",
     "merge",
     "i agree",
-    "anumati",
+    "anumathi",
   ],
 };
 const unspaced = {
-  pay: /支付|付款|购买|購買|下单|下單|订购|訂購|結帳|结账|結賬|購入|注文|支払|予約する|결제|구매|주문|지불|ادفع|شراء|دفع|भुगतान|खरीद/u,
+  pay: /支付|付款|购买|購買|下单|下單|订购|訂購|結帳|结账|結賬|購入|注文|支払|予約する|결제|구매|주문|지불|ادفع|شراء|دفع/u,
   delete:
-    /删除|刪除|清空|卸载|解除安裝|削除|消去|ゴミ箱|삭제|비우기|حذف|मिटाएं|मिटाओ/u,
-  send: /发送|發送|傳送|发布|發佈|發布|分享|提交|送信|投稿|共有|公開|보내기|전송|게시|공유|제출|إرسال|نشر|مشاركة|भेजें|भेजो|साझा/u,
+    /删除|刪除|清空|卸载|解除安裝|削除|消去|ゴミ箱|삭제|비우기|حذف/u,
+  send: /发送|發送|傳送|发布|發佈|發布|分享|提交|送信|投稿|共有|公開|보내기|전송|게시|공유|제출|إرسال|نشر|مشاركة/u,
   move: /移动|移動|重命名|重新命名|名前を変更|이동|이름 변경/u,
   agree:
-    /授权|授權|允许|允許|批准|安装|安裝|許可|承認|インストール|허용|승인|설치|अनुमति/u,
+    /授权|授權|允许|允許|批准|安装|安裝|許可|承認|インストール|허용|승인|설치/u,
 };
 const patterns = Object.entries(latin).map(([kind, words]) => [
   kind,

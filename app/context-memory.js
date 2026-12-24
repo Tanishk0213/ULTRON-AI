@@ -10,7 +10,7 @@ function excerpt(value) {
     typeof value !== "string" ||
     !value.trim() ||
     value.length > 420 ||
-    /[@\\/:]|www\.|\b(?:type|paste|copy|dictate|write|likho|email|address|phone|card|password|passcode|key|pin|login|token|secret|otp|code|credential|bank|bearer|private|ssn|verification|auth|clipboard|screenshot|save|attach|send)\b|लिखो|पासवर्ड|भेजो|कोड|[\w-]{24}|(?:\d[ -]?){5}|[\p{Cc}\p{Cf}]/iu.test(
+    /[@\\/:]|www\.|\b(?:type|paste|copy|dictate|write|ezhuthu|email|address|phone|card|password|passcode|key|pin|login|token|secret|otp|code|credential|bank|bearer|private|ssn|verification|auth|clipboard|screenshot|save|attach|send)\b|[\w-]{24}|(?:\d[ -]?){5}|[\p{Cc}\p{Cf}]/iu.test(
       value,
     )
   )
@@ -93,7 +93,7 @@ class ContextMemory {
     const question = excerpt(input);
     if (
       !question ||
-      /^(?:what did i |last (?:request|answer|reply)|pichl|maine kya|what was your last|मैंने क्या|पिछला जवाब|resume plan|resume task|baaki kaam)/iu.test(
+      /^(?:what did i |last (?:request|answer|reply)|munnadhi|naan enna|what was your last|resume plan|resume task|meedhi velai)/iu.test(
         question,
       )
     )

@@ -5,7 +5,7 @@
 // Words that say the request carries a secret. “pin” and “pan” alone are
 // everyday words (a pin code, a frying pan), so they need company.
 const secretWords =
-  /(?<![\p{L}\p{N}])(?:password|passcode|passwd|pass ?word|otp|one[- ]time (?:password|code)|verification code|security code|cvv|cvc|card number|aadhaa?r|pan (?:card|number)|(?:atm|upi|card|bank|debit|credit|mpin) pin|pin number|mpin|पासवर्ड|ओटीपी|आधार|पैन (?:कार्ड|नंबर)|पिन नंबर)(?![\p{L}\p{N}])/iu;
+  /(?<![\p{L}\p{N}])(?:password|passcode|passwd|pass ?word|otp|one[- ]time (?:password|code)|verification code|security code|cvv|cvc|card number|aadhaa?r|pan (?:card|number)|(?:atm|upi|card|bank|debit|credit|mpin) pin|pin number|mpin)(?![\p{L}\p{N}])/iu;
 
 function luhn(digits) {
   let sum = 0;
@@ -48,9 +48,9 @@ function secretText(text, request) {
 // The person sees one line. The model hears that Jiwa won't type it and
 // must ask the person to, without repeating the secret.
 function handoff(why) {
-  return Object.assign(Error("This is yours to type: Jiwa never types passwords or codes."), {
+  return Object.assign(Error("This is yours to type: ULTRON never types passwords or codes."), {
     blocked: "secret",
-    recover: `Jiwa did not type this: ${why === "field" ? "the focused field is a password field" : "it is a password, code or ID number"}, and Jiwa never types or says secrets. Do not type it another way and never repeat it. Ask the user in one short line, in their language, to type it themselves (for example “Aap bhar do”), then wait for them and continue the task after they say it's done.`,
+    recover: `ULTRON did not type this: ${why === "field" ? "the focused field is a password field" : "it is a password, code or ID number"}, and ULTRON never types or says secrets. Do not type it another way and never repeat it. Ask the user in one short line, in their language, to type it themselves (for example “Neenga type pannunga”), then wait for them and continue the task after they say it's done.`,
   });
 }
 

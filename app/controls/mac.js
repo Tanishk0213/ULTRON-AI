@@ -353,7 +353,7 @@ function createAdapter(lib) {
                 flag(focused) === true &&
                 flag(enabled) !== false &&
                 string(subrole) !== "AXSecureTextField" &&
-                /address|location bar|smart search|पता बार/i.test(
+                /address|location bar|smart search/i.test(
                   string(desc) || string(title) || "",
                 )
               ) {
@@ -367,7 +367,7 @@ function createAdapter(lib) {
               if (inToolbar.has(node) && role === "AXButton") {
                 const [desc, title] = read(el, "AXDescription", "AXTitle");
                 if (
-                  /^(?:reload(?: this page| current page| page)?|refresh|फिर से लोड करें)$/iu.test(
+                  /^(?:reload(?: this page| current page| page)?|refresh)$/iu.test(
                     string(desc) || string(title) || "",
                   )
                 )
@@ -377,7 +377,7 @@ function createAdapter(lib) {
             if (tabRequest.probe === "new-tab" && role === "AXButton") {
               const [desc, title] = read(el, "AXDescription", "AXTitle");
               if (
-                /^(?:new tab|open (?:a )?new tab|नया टैब(?: खोलें)?)$/iu.test(
+                /^(?:new tab|open (?:a )?new tab)$/iu.test(
                   string(desc) || string(title),
                 )
               )
@@ -428,7 +428,7 @@ function createAdapter(lib) {
               );
               if (
                 string(sub) === "AXCloseButton" ||
-                /^(?:close(?: tab)?|टैब बंद करें|बंद करें)$/i.test(
+                /^(?:close(?: tab)?)$/i.test(
                   string(label) || string(name),
                 )
               )

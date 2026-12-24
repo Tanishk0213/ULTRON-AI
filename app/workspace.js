@@ -25,8 +25,6 @@ const sites = {
 const aliases = new Map(
   Object.entries({
     "you tube": "youtube",
-    यूट्यूब: "youtube",
-    जीमेल: "gmail",
     "g mail": "gmail",
     "google maps": "maps",
     "google drive": "drive",
@@ -60,7 +58,7 @@ function slot(value, platform) {
     .trim()
     .replace(/^(?:open |launch )/, "")
     .replace(/^the /, "")
-    .replace(/ (?:website|site|ko|को)$/u, "");
+    .replace(/ (?:website|site|ah|va)$/u, "");
   const site = aliases.get(name) || name;
   if (Object.hasOwn(sites, site)) return { site };
   const app = targetName(name, platform);
@@ -69,19 +67,19 @@ function slot(value, platform) {
 const corners = ["top left", "top right", "bottom left", "bottom right"];
 const counts = new Map(
   [
-    "two do दो",
-    "three teen तीन",
-    "four chaar char चार",
-    "five paanch panch पांच पाँच",
-    "six chhe che छह छः",
-    "seven saat सात",
-    "eight aath आठ",
-    "nine nau नौ",
+    "two rendu",
+    "three moonu",
+    "four naalu",
+    "five anju",
+    "six aaru",
+    "seven ezhu",
+    "eight ettu",
+    "nine onbadhu",
   ].flatMap((line, i) => line.split(" ").map((word) => [word, i + 2])),
 );
 function workspace(text, platform) {
   if (
-    /(?:^|[\s,])(?:don't|do not|never|no|not|mat|nahi|nahin|मत|नहीं)(?:\s|$)/iu.test(
+    /(?:^|[\s,])(?:don't|do not|never|no|not|illa|vendam|venam)(?:\s|$)/iu.test(
       text,
     )
   )
@@ -89,16 +87,16 @@ function workspace(text, platform) {
   let monitor;
   text = text
     .replace(
-      / (?:on )?(?:monitor|display|screen) ([1-9])(?: pe| par)?$/,
+      / (?:on )?(?:monitor|display|screen) ([1-9])(?: la| mela)?$/,
       (_, n) => {
         monitor = Number(n);
         return "";
       },
     )
-    .replace(/\b(?:side-by-side|saath saath|sath sath)\b/g, "side by side")
+    .replace(/\b(?:side-by-side|pakkathula pakkathula)\b/g, "side by side")
     .replace(/\b(top|bottom)-(left|right)\b/g, "$1 $2");
   let browser = "chrome";
-  const swap = /^swap (.+?) (?:with|and|aur) (.+)$/.exec(text);
+  const swap = /^swap (.+?) (?:with|and|apparam) (.+)$/.exec(text);
   if (swap && !monitor) {
     const who = slot(swap[1], platform),
       other = slot(swap[2], platform);
@@ -142,37 +140,34 @@ function workspace(text, platform) {
         "Firefox grid creation is unavailable on Mac. Use Chrome, Edge or Brave?",
     };
   const reposition =
-    /^(?:move |put |swap )?(.+?) (?:ko |to |on )?(?:the )?(top left|top right|bottom left|bottom right|left|right)(?: corner| side)?(?: pe| par| mein)?(?: laga do| rakho| bhejo)?$/.exec(
+    /^(?:move |put |swap )?(.+?) (?:ah |va |to |on )?(?:the )?(top left|top right|bottom left|bottom right|left|right)(?: corner| side)?(?: la| mela)?(?: vai| podu| pannu)?$/.exec(
       text,
     );
   if (
     reposition &&
     !monitor &&
-    (/^(move|put|swap) /.test(text) || /(laga do|rakho|bhejo)$/.test(text))
+    (/^(move|put|swap) /.test(text) || /(vai|podu|pannu)$/.test(text))
   ) {
     const who = slot(reposition[1], platform);
     if (who && (who.site || corners.includes(reposition[2])))
       return { kind: "reposition", who, position: reposition[2] };
   }
   const setup =
-    /^(?:open|launch|arrange|put|tile|show|split|layout) | (?:grid|side by side|split screen|kholo|khol do|laga do|rakho|open karo|खोलो|लगा दो)(?: |$)/u.test(
+    /^(?:open|launch|arrange|put|tile|show|split|layout) | (?:grid|side by side|split screen|open pannu|thora|vai|podu)(?: |$)/u.test(
       text,
     );
   if (!setup) return;
   const body = text
     .replace(/^(?:open|launch|arrange|put|tile|show|split|layout) /, "")
+    .replace(/ (?:vai|podu|open pannu|thora)$/u, "")
     .replace(
-      / (?:laga do|lagao|rakho|kholo|khol do|open karo|खोलो|लगा दो)$/u,
+      / (?:in (?:a |the )?)?(?:2x2 )?(?:grid|side by side|split screen)(?: la)?$/u,
       "",
     )
-    .replace(
-      / (?:in (?:a |the )?)?(?:2x2 )?(?:grid|side by side|split screen)(?: mein| me| में)?$/u,
-      "",
-    )
-    .replace(/ (?:ko|को)$/u, "")
+    .replace(/ (?:ah|va)$/u, "")
     .trim();
   const counted =
-    /^(\S+) (?:new )?(?:browser windows?|browsers?|chrome windows?|chrome browsers?|विंडो)(?:[, :]+(?:with )?(.+))?$/u.exec(
+    /^(\S+) (?:new )?(?:browser windows?|browsers?|chrome windows?|chrome browsers?)(?:[, :]+(?:with )?(.+))?$/u.exec(
       body,
     );
   const count =

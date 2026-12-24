@@ -8,17 +8,15 @@ const { hostedConsole, checkOpened } = require("../app/open-check");
 
 test("exact spoken Windows app names and aliases resolve without OS search", () => {
   for (const [text, name] of [
-    ["mere system mein command prompt khol de", "cmd"],
-    ["Jiwa, mere PC pe C M D open karo", "cmd"],
-    ["कमांड प्रॉम्प्ट खोल दो।", "cmd"],
-    ["मेरे सिस्टम में पेंट खोल दो", "paint"],
-    ["MS Paint ko open kar de", "paint"],
+    ["en system la command prompt open pannu", "cmd"],
+    ["ULTRON, en pc la C M D open pannu", "cmd"],
+    ["Command Prompt thora", "cmd"],
+    ["MS Paint ah open pannu", "paint"],
     ["open Microsoft Paint", "paint"],
     ["Launch Windows Terminal", "terminal"],
     ["Open the task manager", "taskmanager"],
-    ["वी एस कोड खोलो", "vscode"],
-    ["V S Code kholo", "vscode"],
-    ["snipping tool open kar do", "snippingtool"],
+    ["V S Code thora", "vscode"],
+    ["snipping tool open pannu", "snippingtool"],
   ])
     assert.deepEqual(
       local(text, "auto", "win32"),
@@ -26,32 +24,30 @@ test("exact spoken Windows app names and aliases resolve without OS search", () 
       text,
     );
   for (const s of [
-    "cmd mat kholo",
+    "cmd open pannadha",
     "open cmd /c notepad",
     "don't open Paint",
     "open paint.exe /x",
     "please don't open cmd",
-    "command prompt kholna mat",
-    "C:\\Windows\\System32\\cmd.exe kholo",
+    "command prompt open pannadha",
+    "C:\\Windows\\System32\\cmd.exe open pannu",
   ])
     assert.equal(local(s, "auto", "win32"), undefined, s);
   assert.deepEqual(
-    local("likho Paint kholo aur Chrome kholo", "auto", "win32"),
-    { action: "type", text: "Paint kholo aur Chrome kholo" },
+    local("ezhuthu Paint open pannu apparam Chrome thora", "auto", "win32"),
+    { action: "type", text: "Paint open pannu apparam Chrome thora" },
   );
 });
 
 test("compound launches preserve the remaining task as written", () => {
   for (const input of [
-    "VS Code kholo aur ",
+    "VS Code open pannu apparam ",
     "Open VS Code, then ",
-    "VS Code khol ke ",
-    "VS Code open karke ",
-    "वी एस कोड खोलकर ",
-    "VS Code खोलो, ",
+    "VS Code open panni ",
+    "VS Code thora, ",
   ]) {
     const remaining =
-      'File MyTest.js banao aur usme "Hi and Bye" likho. Phir save karo.';
+      'File MyTest.js create pannu apparam adhula "Hi and Bye" ezhuthu. Apparam save pannu.';
     assert.deepEqual(
       launchRequest(input + remaining, "auto", "win32"),
       { step: { action: "open", text: "vscode" }, remaining },

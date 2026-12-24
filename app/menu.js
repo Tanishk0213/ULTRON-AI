@@ -6,11 +6,11 @@ menuBridge.items(({ platform, state, kind, items }) => {
     h(
       "header",
       null,
-      h("img", { src: "../assets/icon.svg", alt: "" }),
+      h("img", { src: "../assets/ultron.png", alt: "" }),
       h(
         "div",
         null,
-        h("b", null, "Opensky"),
+        h("b", null, "ULTRON"),
         h("small" + (kind ? "." + kind : ""), null, state),
       ),
     ),

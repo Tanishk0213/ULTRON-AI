@@ -1,85 +1,68 @@
 {
  "wake": [
-  "hey jiwa",
-  "hey jeeva",
-  "hey jiva",
-  "hey jeewa",
-  "hi jiwa",
-  "hi jeeva",
-  "hi jiva",
-  "hi jeewa",
-  "hello jiwa",
-  "hello jeeva",
-  "hello jiva",
-  "hello jeewa",
-  "okay jiwa",
-  "okay jeeva",
-  "okay jiva",
-  "okay jeewa",
-  "ok jiwa",
-  "ok jeeva",
-  "ok jiva",
-  "ok jeewa",
-  "hey aru",
-  "hey ah roo",
-  "hey a roo",
-  "hey arrow",
-  "hi aru",
-  "hi ah roo",
-  "hello aru",
-  "okay aru",
-  "ok aru"
+  "hey ultron",
+  "hi ultron",
+  "hello ultron",
+  "okay ultron",
+  "ok ultron"
  ],
  "commands": {
   "open notepad": [
    "open notepad",
-   "notepad kholo"
+   "notepad open pannu",
+   "notepad thora"
   ],
   "open calculator": [
    "open calculator",
-   "calculator kholo",
-   "calculator khol do"
+   "calculator open pannu",
+   "calculator thora"
   ],
   "open youtube": [
    "open youtube",
-   "youtube kholo",
-   "youtube khol do"
+   "youtube open pannu",
+   "youtube thora"
   ],
   "youtube search": [
    "youtube search",
    "search youtube",
-   "youtube search karo",
-   "youtube search kar do"
+   "youtube search pannu",
+   "youtube la search pannu"
   ],
   "open chrome": [
    "open chrome",
-   "chrome kholo"
+   "chrome open pannu",
+   "chrome thora"
   ],
   "scroll down": [
    "scroll down",
-   "neeche karo"
+   "keela scroll pannu",
+   "keela po"
   ],
   "scroll up": [
    "scroll up",
-   "upar karo"
+   "mela scroll pannu",
+   "mela po"
   ],
   "show numbers": [
    "show numbers",
-   "numbers dikhao"
+   "numbers kaatu"
   ],
   "help": [
    "what can you do",
    "help",
-   "tum kya kar sakte ho"
+   "enna panna mudiyum"
   ],
   "sleep": [
    "go to sleep",
-   "sleep mode"
+   "sleep mode",
+   "thoongu",
+   "sleep pannu"
   ],
   "stop": [
    "stop",
    "stop listening",
-   "ruko"
+   "nillu",
+   "niruthu"
   ]
  }
 }

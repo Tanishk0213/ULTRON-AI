@@ -2348,7 +2348,9 @@ function translateDocument(doc, locale) {
 
 let uiLanguage = "en";
 function tr(text, values) {
-  return translate(uiLanguage, text, values).replaceAll("Opensky", "Jiwa");
+  return translate(uiLanguage, text, values)
+    .replaceAll("Opensky", "ULTRON")
+    .replaceAll("Jiwa", "ULTRON");
 }
 
 function setUiLanguage(locale) {

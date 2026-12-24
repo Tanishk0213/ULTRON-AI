@@ -73,7 +73,7 @@ async function mockWindow(name, title) {
 setTimeout(() => app.exit(2), 90000).unref();
 require("../app/main");
 (async () => {
-  const hub = await until(() => find("jiwa.html"), "dashboard");
+  const hub = await until(() => find("ultron.html"), "dashboard");
   const bar = await until(() => find("bar.html"), "bar");
   const emit = bar.webContents.send.bind(bar.webContents);
   bar.webContents.send = (topic, name, value, ...args) => {

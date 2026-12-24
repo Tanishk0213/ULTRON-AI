@@ -6,16 +6,16 @@ const { tabContext, destination, mapSearch } = require("./browser-voice");
 const { calculation } = require("./voice-math");
 
 const ordinalWords = [
-  "first|1st|pehla|pehle|पहला|पहले",
-  "second|2nd|dusra|doosra|dusre|doosre|दूसरा|दूसरे",
-  "third|3rd|teesra|teesre|तीसरा|तीसरे",
-  "fourth|4th|chautha|chauthe|चौथा|चौथे",
-  "fifth|5th|paanchva|पांचवां",
-  "last|aakhri|आखिरी",
+  "first|1st|modhal",
+  "second|2nd|rendavadhu",
+  "third|3rd|moonavadhu",
+  "fourth|4th|naalavadhu",
+  "fifth|5th|anjavadhu",
+  "last|kadaisi",
 ];
 function ordinalTarget(text) {
   const m =
-    /^(?:click (?:on )?(?:the )?(\S+) (?:([\p{L}\p{M}0-9 -]{1,40}) )?(button|tab|link|checkbox|field)|(\S+) (?:([\p{L}\p{M}0-9 -]{1,40}) )?(button|tab|link|checkbox|field|बटन|टैब|लिंक) (?:par|pe|पर|पे) (?:click|क्लिक)(?: karo| kar do| करो| कर दो)?)$/u.exec(
+    /^(?:click (?:on )?(?:the )?(\S+) (?:([\p{L}\p{M}0-9 -]{1,40}) )?(button|tab|link|checkbox|field)|(\S+) (?:([\p{L}\p{M}0-9 -]{1,40}) )?(button|tab|link|checkbox|field) (?:la|mela) click(?: pannu)?)$/u.exec(
       text,
     );
   if (!m) return;
@@ -26,13 +26,12 @@ function ordinalTarget(text) {
   const filter = m[2] || m[5];
   if (
     filter &&
-    /(?:^| )(?:and|or|aur|ya|और|या|mat|nahi|not|except|instead)(?: |$)/u.test(
+    /(?:^| )(?:and|or|illana|vendam|venam|illa|not|except|instead)(?: |$)/u.test(
       filter,
     )
   )
     return;
-  const name = m[3] || m[6],
-    role = { बटन: "button", टैब: "tab", लिंक: "link" }[name] || name;
+  const role = m[3] || m[6];
   return {
     kind: "target",
     gesture: "click",
@@ -54,7 +53,7 @@ const allowed = new Set([
 ]);
 function specific(text, platform) {
   const video =
-    /^(?:play (?:the )?(\S+) video|(\S+) video (?:chalao|chala do|play karo))$/u.exec(
+    /^(?:play (?:the )?(\S+) video|(\S+) video (?:podu|play pannu))$/u.exec(
       text,
     );
   if (video) {
@@ -71,7 +70,7 @@ function specific(text, platform) {
       };
   }
   const toggle =
-    /^(?:(turn on|turn off|enable|disable) (?:the )?(.+?)|(.+?) (?:ko )?(on|off) (?:kar do|karo|कर दो))$/u.exec(
+    /^(?:(turn on|turn off|enable|disable) (?:the )?(.+?)|(.+?) (?:ah |va )?(on|off) pannu)$/u.exec(
       text,
     );
   if (toggle && !join.test(text)) {
@@ -116,13 +115,13 @@ function tabTask(text, platform, scoped = tabContext(text)) {
   const browser = scoped.browser === "browser" ? undefined : scoped.browser;
   if (dest) return { kind: "new_tab", browser, destination: dest };
   if (
-    /^(?:(?:ye|yeh|yah|ye wala|यह|ये|वो|woh|wo|isko|इसे|इसको) (?:ka?r ?do|ka?ro|ka?r de|कर दो|करो)|do (?:it|this|that)|search(?: ka?ro| ka?r ?do| करो| कर दो)?)$/u.test(
+    /^(?:(?:idhu|intha|adhu) (?:pannu|podu)|do (?:it|this|that)|search(?: pannu)?)$/u.test(
       scoped.body,
     )
   )
     return {
       kind: "clarify",
-      message: "Naye tab mein kaunsi website kholun ya kya search karun?",
+      message: "Pudhu tab la endha website open pannanum illa enna search pannanum?",
     };
 }
 function planRequest(input, platform = process.platform) {
@@ -137,7 +136,7 @@ function planRequest(input, platform = process.platform) {
   if (
     !text ||
     declinedAction(text) ||
-    /^(?:type|write|dictate|likho|लिखो) |["“”\n]/u.test(text)
+    /^(?:type|write|dictate|ezhuthu|type pannu) |["“”\n]/u.test(text)
   )
     return;
   const scope = tabContext(text);
@@ -149,10 +148,8 @@ function planRequest(input, platform = process.platform) {
   if (math) return math;
   if (text.startsWith("search ")) return desktopRequest(text, platform);
   if (scope && !(scope.browser === "safari" && platform !== "darwin")) {
-    // Keep a new tab and its destination together, even in a longer list.
-    // Accept a local scroll tail only when every part is understood.
     const tail = scope.body.split(
-      /(?:,?\s+(?:and then|then|aur phir|aur fir|phir|fir|uske baad|उसके बाद|और फिर|फिर|and|aur|और)\s+|[,;]\s*)/u,
+      /(?:,?\s+(?:and then|then|apparam|apram|aduthu|adhuku apparam|and)\s+|[,;]\s*)/u,
     );
     const dest = destination(tail[0]);
     if (dest) tail.shift();
@@ -174,37 +171,37 @@ function planRequest(input, platform = process.platform) {
     }
   }
   if (
-    /^(?:what did i (?:ask|say)(?: last| before)?|last request|pichli command|maine kya (?:bola|poocha) tha|मैंने क्या कहा था)$/u.test(
+    /^(?:what did i (?:ask|say)(?: last| before)?|last request|munnadhi command|naan enna sonnen)$/u.test(
       text,
     )
   )
     return { kind: "recall" };
   if (
-    /^(?:last (?:answer|reply)|what was your last (?:answer|reply)|pichla jawab|पिछला जवाब)$/u.test(
+    /^(?:last (?:answer|reply)|what was your last (?:answer|reply)|munnadhi badhil|last reply enna)$/u.test(
       text,
     )
   )
     return { kind: "answer" };
   if (
-    /^(?:repeat (?:the )?(?:last |previous )?layout|wahi layout (?:lagao|laga do)|वही लेआउट लगा दो)$/u.test(
+    /^(?:repeat (?:the )?(?:last |previous )?layout|pazhaya layout (?:vai|podu))$/u.test(
       text,
     )
   )
     return { kind: "repeat_layout" };
   if (
-    /^(?:open (?:the )?(?:previous|last|same) app|wahi app (?:kholo|khol do)|वही ऐप खोलो)$/u.test(
+    /^(?:open (?:the )?(?:previous|last|same) app|pazhaya app (?:open pannu|thora))$/u.test(
       text,
     )
   )
     return { kind: "previous_app" };
   if (
-    /^(?:resume (?:the )?(?:last )?(?:plan|task)|baaki (?:kaam )?(?:karo|kar do)|बाकी काम करो)$/u.test(
+    /^(?:resume (?:the )?(?:last )?(?:plan|task)|meedhi (?:velai |task )?(?:pannu|mudichu vidu))$/u.test(
       text,
     )
   )
     return { kind: "resume" };
   const divider =
-    /(?:,?\s+(?:and then|then|aur phir|aur fir|phir|fir|uske baad|iske baad|उसके बाद|और फिर|फिर)\s+|;\s*)/u;
+    /(?:,?\s+(?:and then|then|apparam|apram|aduthu|adhuku apparam)\s+|;\s*)/u;
   if (!divider.test(text)) {
     const direct =
       workspace(text, platform) ||
@@ -217,14 +214,14 @@ function planRequest(input, platform = process.platform) {
   if (parts.length === 1) {
     parts = text.split(join);
     const list =
-      /^(?:open|launch) /.test(text) || / (?:kholo|khol do|खोलो)$/u.test(text);
+      /^(?:open|launch) /.test(text) || / (?:open pannu|thora)$/u.test(text);
     if (list) {
       const apps = parts.map((p) =>
         part(
           "open " +
             p
               .replace(/^(?:open|launch) /, "")
-              .replace(/ (?:kholo|khol do|खोलो)$/u, ""),
+              .replace(/ (?:open pannu|thora)$/u, ""),
           platform,
         ),
       );
@@ -267,8 +264,6 @@ function uncertain(message) {
     )
   );
 }
-// Only user-initiated resumption of idempotent steps is supported. A click,
-// tab creation, screenshot or site launch may already have taken effect.
 function resumable(task) {
   return (
     task.kind === "layout" ||

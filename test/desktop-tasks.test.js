@@ -10,13 +10,13 @@ const { wheelPath } = require("../app/motion");
 const { Guard } = require("../app/controls/guard");
 const { cost } = require("../app/controls/cost");
 
-test("Hinglish window actions require an unambiguous complete command", () => {
+test("Tanglish window actions require an unambiguous complete command", () => {
   for (const [text, action] of [
-    ["Chrome band kar de", "close_window"],
-    ["क्रोम बंद कर दो", "close_window"],
-    ["गूगल क्रोम को बंद कर दो", "close_window"],
+    ["Chrome moodu", "close_window"],
+    ["Chrome close pannu", "close_window"],
+    ["Google Chrome ah close pannu", "close_window"],
     ["close Google Chrome", "close_window"],
-    ["Chrome ko minimize karke left side mein laga de screen ke", "snap_left"],
+    ["Chrome ah minimize panni left side la vai", "snap_left"],
     ["snap chrome right", "snap_right"],
     ["minimise chrome", "minimize_window"],
     ["restore chrome", "restore_window"],
@@ -25,8 +25,8 @@ test("Hinglish window actions require an unambiguous complete command", () => {
     assert.deepEqual(local(text, "auto", "win32"), { action, text: "chrome" });
   }
   for (const text of [
-    "Chrome band mat karo",
-    "Chrome band kar de aur calculator kholo",
+    "Chrome close pannadha",
+    "Chrome close pannu apparam calculator thora",
     "don't close chrome",
     "close explorer.exe",
   ])
@@ -52,12 +52,12 @@ test("snap respects offset work areas and multiple windows use the most recent o
   assert.throws(() => choose([], 3), /No matching/);
 });
 
-test("Hinglish mouse commands and eased scrolling retain direction and total", () => {
-  assert.equal(local("left click karo").action, "click");
-  assert.equal(local("right click karo").action, "right_click");
-  assert.equal(local("double click karo").action, "double_click");
-  assert.ok(local("neeche scroll karo").dy > 0);
-  assert.ok(local("upar scroll karo").dy < 0);
+test("Tanglish mouse commands and eased scrolling retain direction and total", () => {
+  assert.equal(local("left click pannu").action, "click");
+  assert.equal(local("right click pannu").action, "right_click");
+  assert.equal(local("double click pannu").action, "double_click");
+  assert.ok(local("keela scroll pannu").dy > 0);
+  assert.ok(local("mela scroll pannu").dy < 0);
   for (const dy of [-3000, -601, -100, 1, 240, 725, 3000]) {
     const ticks = wheelPath(dy);
     assert.equal(
@@ -178,12 +178,12 @@ test("hands-free doesn't ask for editing a draft or other routine steps", () => 
 
 test("Win+D phrases show the desktop on Windows only", () => {
   for (const phrase of [
-    "Windows D dabao",
-    "window d press karo",
-    "win+d dabao",
-    "desktop dikhao",
-    "Hey Jiwa, desktop pe jao",
-    "sab minimize kar do",
+    "Windows D azhuthu",
+    "window d press pannu",
+    "win+d press pannu",
+    "desktop kaatu",
+    "Hey ULTRON, desktop po",
+    "ella minimize pannu",
     "show desktop",
     "minimize all windows",
   ]) {
@@ -204,11 +204,11 @@ test("save remembers the exact PNG, rejects stale files and clears failed saves"
   const files = new TaskFiles((name) => path.join(dir, name));
   const signal = new AbortController().signal;
   const png = "data:image/png;base64,iVBORw0KGgo=";
-  assert.deepEqual(local("screenshot yahan pe save karo"), {
+  assert.deepEqual(local("screenshot inga save pannu"), {
     action: "save_screenshot",
     text: "choose",
   });
-  assert.equal(local("screenshot desktop pe save kar do").text, "desktop");
+  assert.equal(local("screenshot desktop la save pannu").text, "desktop");
   const name = await files.save(png, undefined, signal);
   const original = files.current;
   const file = await files.verified(original);

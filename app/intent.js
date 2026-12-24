@@ -1,11 +1,9 @@
-// What the person's own request lets Jiwa do that can't be taken back.
+// What the person's own request lets ULTRON do that can't be taken back.
 // It is read on this computer, from the words typed or heard, never from the
 // model or the screen. Anything not clearly asked for is not allowed: a
 // misreading blocks an action and never lets one through.
-const { romanize } = require("./hinglish");
 
-// Each kind: words that ask for it. English, Hinglish in Latin letters, and
-// Hindi in Devanagari (romanize spells some Hindi loosely, so both are read).
+// Each kind: words that ask for it. English and Tanglish (Latin letters).
 const asks = {
   send: [
     "(?:re)?send(?:s|ing)?",
@@ -18,14 +16,8 @@ const asks = {
     "submit(?:s|ted|ting)?",
     "shar(?:e|es|ed|ing)",
     "publish(?:es|ed|ing)?",
-    "bhej\\w*",
-    "(?:e-?mail|mail|message|msg|text|sms|whatsapp|dm|reply|forward|post)\\s+(?:kar\\w*|de\\w*|daal\\w*)",
-    "भेज\\S*",
-    "जवाब\\s+(?:दे\\S*|भेज\\S*)",
-    "रिप्लाई",
-    "फॉरवर्ड",
-    "पोस्ट",
-    "शेयर",
+    "anupp\\w*",
+    "(?:e-?mail|mail|message|msg|text|sms|whatsapp|dm|reply|forward|post|send)\\s+(?:pann\\w*|panni\\w*|anupp\\w*)",
   ],
   pay: [
     "pay(?:s|ing)?",
@@ -41,15 +33,11 @@ const asks = {
     "transfer",
     "recharge",
     "book",
-    "kharid\\w*",
-    "bhugtan",
-    "pement",
-    "paise\\s+(?:bhej\\w*|de\\w*|transfer\\w*)",
-    "खरीद\\S*",
-    "भुगतान",
-    "पेमेंट",
-    "ऑर्डर",
-    "बुक",
+    "vaang\\w*",
+    "vang\\w*",
+    "katt\\w*",
+    "(?:pay|order|book|transfer)\\s+pann\\w*",
+    "kaasu\\s+(?:anupp\\w*|katt\\w*|transfer\\w*)",
   ],
   delete: [
     "delet(?:e|es|ed|ing)",
@@ -59,21 +47,16 @@ const asks = {
     "discard(?:s|ed|ing)?",
     "empty",
     "uninstall",
-    "hata\\w*",
-    "mita\\w*",
-    "uda\\s+d\\w*",
-    "nikal\\s+d\\w*",
-    "हटा\\S*",
-    "मिटा\\S*",
-    "डिलीट",
+    "azhi\\w*",
+    "thook\\w*",
+    "thookk\\w*",
+    "(?:delete|remove|clear)\\s+pann\\w*",
   ],
   upload: [
     "upload(?:s|ed|ing)?",
     "attach(?:es|ed|ing)?",
     "attachment",
-    "atta?ch\\s+kar\\w*",
-    "अपलोड",
-    "अटैच",
+    "(?:upload|attach)\\s+pann\\w*",
   ],
   grant: [
     "allow",
@@ -85,55 +68,42 @@ const asks = {
     "accept",
     "agree",
     "enable",
-    "anum(?:a)?ti",
-    "ijazat",
-    "अनुमति",
-    "इजाज़?त",
-    "इंस्टॉल",
+    "anumathi",
+    "(?:allow|approve|install|accept|enable)\\s+pann\\w*",
   ],
   run: [
     "run",
     "execute",
-    "chala\\w*",
+    "run\\s+pann\\w*",
     "command",
-    "चला\\S*",
   ],
 };
 const kinds = Object.keys(asks);
 
-// “mat bhejna”, “bhejna mat”, “don't send”, “send nahi karna”, “bina bheje”.
-// One word may sit in between: “abhi mat bhejo”, “don't actually send”.
-// After the verb “na” asks nicely (“bhej na”), so only before it does it refuse.
-const no = "(?:mat|na|nahi|nahin|nhi|don['’]?t|do not|never|not|without|bina|मत|ना|नहीं|बिना)";
-const notAfter = "(?:mat|nahi|nahin|nhi|मत|नहीं)";
+// “anuppadha”, “send pannadha”, “don't send”, “send vendaam”, “anuppama”.
+const no = "(?:don['’]?t|do not|never|not|without|illa|vendam|venam|venda)";
+const notAfter = "(?:vendam|venam|venda|koodadhu|koodathu|pannadha|pannadhe|illa)";
 const boundary = (s) => "(?<![\\p{L}\\p{N}\\p{M}])(?:" + s + ")(?![\\p{L}\\p{N}\\p{M}])";
 const wanted = {},
   refused = {};
 for (const kind of kinds) {
   const verb = "(?:" + asks[kind].join("|") + ")";
   wanted[kind] = new RegExp(boundary(verb), "giu");
-  // A comma or a full stop ends the thought: “nahi, bhej do” sends.
-  const gap = "\\s+(?:[^\\s,.;:!?।]+\\s+)?";
+  const gap = "\\s+(?:[^\\s,.;:!?]+\\s+)?";
   refused[kind] = new RegExp(
-    boundary(no + gap + verb) + "|" + boundary(verb + gap + notAfter),
+    boundary(no + gap + verb) + "|" + boundary(verb + gap + notAfter) + "|" + boundary("(?:send|anupp|pay|buy|vaang|delet|remov|azhi|thook|upload|attach|allow|install|run)\\w*(?:adhe|adha|ama)"),
     "giu",
   );
 }
-// Uploading is part of sending a file: “ye PDF Riya ko bhej do”.
+// Uploading is part of sending a file: “intha PDF Priya ku send pannu”.
 const fileWords = boundary(
-  "file|files|pdf|photo|photos|image|images|picture|screenshot|document|doc|attachment|फ़ाइल|फाइल|फोटो|पीडीएफ",
+  "file|files|pdf|photo|photos|image|images|picture|screenshot|document|doc|attachment",
 );
 
-// The request as typed or heard, and again in Latin letters when it has
-// Hindi in it. Each is read on its own, so word order means the same in both.
 function readings(text) {
-  const raw = String(text || "").normalize("NFC").toLowerCase();
-  const latin = String(romanize(raw)).toLowerCase();
-  return latin === raw ? [raw] : [raw, latin];
+  return [String(text || "").normalize("NFC").toLowerCase()];
 }
 
-// The last thing said about a kind of action wins: “mat bhejna… nahi, bhej
-// do” sends, “bhej do… nahi, mat bhejna” doesn't. "yes", "refused" or null.
 function latest(said, kind) {
   let refusedAt = -1;
   const spans = [];
@@ -149,8 +119,6 @@ function latest(said, kind) {
   return wantedAt > refusedAt ? "yes" : "refused";
 }
 
-// Returns null when there is no request to go by. Otherwise a scope that
-// answers, for a kind of action: "yes", "no" (not asked for) or "refused".
 function scope(text) {
   if (typeof text !== "string" || !text.trim()) return null;
   const said = readings(text);

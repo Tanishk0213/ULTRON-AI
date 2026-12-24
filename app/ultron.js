@@ -10,7 +10,7 @@ const {
   splitCommand,
   followUp,
   dictationFor,
-} = require("./jiwa-commands");
+} = require("./ultron-commands");
 function chrome() {
   for (const key of ["ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"]) {
     const root = process.env[key];
@@ -145,7 +145,7 @@ function start(adapter) {
           wakeState = cloud ? "armed" : "standby";
           notify(
             "wake",
-            cloud ? "Say Hey Jiwa to start AI voice" : "Say Hey Jiwa to wake",
+            cloud ? "Say Hey ULTRON to start AI voice" : "Say Hey ULTRON to wake",
           );
         };
         if (line === "READY") {
@@ -252,12 +252,12 @@ function start(adapter) {
     minHeight: Math.min(600, height),
     show: false,
     skipTaskbar: !!adapter.trayOnly,
-    backgroundColor: "#090c16",
+    backgroundColor: "#08090b",
     autoHideMenuBar: true,
-    title: "Jiwa",
-    icon: path.join(__dirname, "../assets/jiwa.png"),
+    title: "ULTRON",
+    icon: path.join(__dirname, "../assets/ultron.png"),
     webPreferences: {
-      preload: path.join(__dirname, "jiwa-preload.js"),
+      preload: path.join(__dirname, "ultron-preload.js"),
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
@@ -580,7 +580,7 @@ function start(adapter) {
       return;
     }
     if (op === "studio") {
-      if (!w.isFocused()) return "Bring Jiwa to the front to manage tasks.";
+      if (!w.isFocused()) return "Bring ULTRON to the front to manage tasks.";
       try {
         await adapter.studio(data);
         return state();
@@ -655,7 +655,7 @@ function start(adapter) {
       op === "stop" ||
       (op === "send" &&
         typeof data === "string" &&
-        /^(stop|ruko|रुको)$/i.test(data.trim()))
+        /^(stop|nillu|niruthu)$/i.test(data.trim()))
     )
       return halt();
     if (op === "quit") return app.quit();
@@ -746,7 +746,7 @@ function start(adapter) {
     else if (windows && !adapter.trayOnly) w.minimize();
     notify("ready", "Windows controller ready");
   });
-  w.loadFile(path.join(__dirname, "jiwa.html"));
+  w.loadFile(path.join(__dirname, "ultron.html"));
   const occupied = () =>
     !!(openingPage || lab || dictation || pending || speaker);
   return {

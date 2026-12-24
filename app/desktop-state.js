@@ -9,7 +9,7 @@ const { expects, hostedConsole, matchesApp } = require("./open-check");
 // Windows apps whose window belongs to a shared host process. The title says
 // which app it is.
 const titled = {
-  calculator: /^(?:calculator|कैलकुलेटर)$/i,
+  calculator: /^calculator$/i,
   settings: /^settings$/i,
   camera: /^camera$/i,
   whatsapp: /^whatsapp$/i,

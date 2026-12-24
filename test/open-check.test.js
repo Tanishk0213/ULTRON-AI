@@ -139,12 +139,12 @@ test("the AI is told to open only what was asked for", () => {
 
 test("an unsure wake phrase never runs, but stop still stops", () => {
   const s = new Listener();
-  assert.equal(s.doubt("Hey Jiwa, open Notepad"), "open notepad");
+  assert.equal(s.doubt("Hey ULTRON, open Notepad"), "open notepad");
   assert.equal(s.doubt("stop"), "stop");
-  assert.equal(s.doubt("ruko"), "stop");
+  assert.equal(s.doubt("nillu"), "stop");
   // Without the wake words, or without a command, it is only noise.
   assert.equal(s.doubt("open notepad"), undefined);
-  assert.equal(s.doubt("hey jiwa"), undefined);
+  assert.equal(s.doubt("hey ultron"), undefined);
   // Doubting never wakes the listener.
   assert.equal(s.until, 0);
 });

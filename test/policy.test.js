@@ -76,13 +76,13 @@ test("only destructive terminal commands count as lasting", () => {
 
 test("a lasting action runs only when asked for, and asks even then", () => {
   assert.deepEqual(decide(null, scope("anything")), { decision: "allow" });
-  assert.deepEqual(decide("send", scope("bhej do")), { decision: "ask" });
-  assert.deepEqual(decide("send", scope("line badlo")), { decision: "block", why: "no" });
-  assert.deepEqual(decide("send", scope("mat bhejna")), { decision: "block", why: "refused" });
+  assert.deepEqual(decide("send", scope("anuppu")), { decision: "ask" });
+  assert.deepEqual(decide("send", scope("line maathu")), { decision: "block", why: "no" });
+  assert.deepEqual(decide("send", scope("anuppadha")), { decision: "block", why: "refused" });
   // A saved workflow has no request of its own: it asks, it isn't blocked.
   assert.deepEqual(decide("send", null), { decision: "ask" });
-  assert.deepEqual(decide("upload", scope("ye PDF Riya ko bhej do")), { decision: "ask" });
-  assert.deepEqual(decide("upload", scope("Riya ko mail karo")), { decision: "block", why: "no" });
+  assert.deepEqual(decide("upload", scope("intha PDF Riya ku anuppu")), { decision: "ask" });
+  assert.deepEqual(decide("upload", scope("Riya ku mail pannu")), { decision: "block", why: "no" });
 });
 
 test("a block tells the person one line and tells the model not to try again", () => {

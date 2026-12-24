@@ -36,7 +36,7 @@ class Journal {
       const ago = s < 60 ? s + " s ago" : Math.round(s / 60) + " min ago";
       return `- ${e.what} (${ago})`;
     });
-    return lines.length ? "Done by Jiwa earlier:\n" + lines.join("\n") : "";
+    return lines.length ? "Done by ULTRON earlier:\n" + lines.join("\n") : "";
   }
 }
 module.exports = { Journal };
