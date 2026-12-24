@@ -53,7 +53,7 @@ function findUpdate(releases, current, platform, arch) {
       ],
     }[platform];
     if (!target) continue;
-    const prefix = "Jiwa-" + version + "-";
+    const prefix = "ULTRON-" + version + "-";
     const file = prefix + target[0];
     const manual =
       platform === "linux"

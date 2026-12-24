@@ -1,0 +1,63 @@
+[
+  {
+    "id": "mars",
+    "query": "Mars planet",
+    "wikipedia": {
+      "title": "Mars",
+      "extract": "Mars is the fourth planet from the Sun. It is a dusty, cold, desert world with a very thin atmosphere."
+    },
+    "wikidata": {
+      "id": "Q111",
+      "label": "Mars",
+      "description": "fourth planet from the Sun in the Solar System"
+    },
+    "expected": {
+      "status": "ready",
+      "minSources": 2,
+      "firstCitedBody": "Mars is the fourth planet from the Sun"
+    }
+  },
+  {
+    "id": "taj-mahal",
+    "query": "Taj Mahal",
+    "wikipedia": {
+      "title": "Taj Mahal",
+      "extract": "The Taj Mahal is an ivory-white marble mausoleum on the right bank of the river Yamuna in Agra."
+    },
+    "wikidata": {
+      "id": "Q9141",
+      "label": "Taj Mahal",
+      "description": "ivory-white marble mausoleum on the south bank of the Yamuna river in the Indian city of Agra"
+    },
+    "expected": {
+      "status": "ready",
+      "minSources": 2,
+      "firstCitedBody": "Taj Mahal is an ivory-white marble mausoleum"
+    }
+  },
+  {
+    "id": "partial",
+    "query": "Partial Only",
+    "wikipedia": null,
+    "wikidata": {
+      "id": "Q99999",
+      "label": "Partial Only",
+      "description": "A topic with only one source."
+    },
+    "expected": {
+      "status": "partial",
+      "minSources": 1,
+      "firstCitedBody": "A topic with only one source"
+    }
+  },
+  {
+    "id": "empty",
+    "query": "xyzabcnomatch12345",
+    "wikipedia": null,
+    "wikidata": null,
+    "expected": {
+      "status": "unavailable",
+      "minSources": 0
+    }
+  }
+]

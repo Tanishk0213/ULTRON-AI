@@ -9,9 +9,8 @@ const plain = (s, n = 700) =>
         .slice(0, n)
     : "";
 async function read(source, query, signal, request) {
-  const lang = /\p{Script=Devanagari}/u.test(query) ? "hi" : "en";
   const wiki = source === "Wikipedia";
-  const host = wiki ? lang + ".wikipedia.org" : "www.wikidata.org";
+  const host = wiki ? "en.wikipedia.org" : "www.wikidata.org";
   const url = new URL("https://" + host + "/w/api.php");
   url.search = new URLSearchParams({
     format: "json",
@@ -31,8 +30,8 @@ async function read(source, query, signal, request) {
         }
       : {
           action: "wbsearchentities",
-          language: lang,
-          uselang: lang,
+          language: "en",
+          uselang: "en",
           search: query,
           limit: "3",
         }),
@@ -42,7 +41,7 @@ async function read(source, query, signal, request) {
     redirect: "error",
     credentials: "omit",
     headers: {
-      "User-Agent": "JiwaDesktop/0.9 (https://github.com/AryaBandhu/jiwa)",
+      "User-Agent": "ULTRON-Desktop/0.9 (https://github.com/Tanishk0213/ULTRON-AI)",
     },
   });
   if (!res.ok) throw Error("Source unavailable");
@@ -74,8 +73,36 @@ async function read(source, query, signal, request) {
     ];
   });
 }
-// Return plain excerpts and fixed source links only. No page content ever
-// enters command parsing, voice context, IPC actions or an HTML template.
+
+function sentences(text) {
+  return text
+    .replace(/([.!?])(\s+)(?=[A-Z])/g, "$1\n")
+    .split("\n")
+    .map((s) => s.trim())
+    .filter((s) => s.length > 10);
+}
+
+function synthesize(items) {
+  const ranked = items.slice();
+  const used = [];
+  const parts = [];
+  const seen = new Set();
+  for (let i = 0; i < ranked.length && used.length < 5; i++) {
+    const item = ranked[i];
+    const candidates = sentences(item.body);
+    const pick =
+      candidates.find((s) => !seen.has(s.toLowerCase())) || item.body;
+    if (!pick) continue;
+    const key = pick.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    used.push(i);
+    parts.push(pick + " [" + used.length + "]");
+  }
+  const answer = parts.join(" ") || "No sources returned useful excerpts.";
+  return { answer, citations: used };
+}
+
 async function research(query, signal, request = fetch, onProgress = () => {}) {
   const bounded = AbortSignal.any([signal, AbortSignal.timeout(14000)]);
   const responses = await Promise.allSettled(
@@ -90,35 +117,55 @@ async function research(query, signal, request = fetch, onProgress = () => {}) {
     r.status === "fulfilled" ? r.value : [],
   );
   const count = new Set(items.map((item) => item.source)).size;
-  return { items, status: ["unavailable", "partial", "ready"][count] };
+  const status = ["unavailable", "partial", "ready"][count];
+  const { answer, citations } = synthesize(items);
+  return {
+    items,
+    status,
+    answer,
+    meta: { sources: items.length, cited: citations.length, query },
+  };
 }
+
 const html = (s) =>
   s
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+
+function citationsHtml(answer) {
+  return answer.replace(/\[(\d+)\]/g, '<sup>[$1]</sup>');
+}
+
 function report(job, slides) {
+  const synthesized =
+    job.answer && job.answer !== "No sources returned useful excerpts."
+      ? '<section style="margin:2em 0"><h2>Synthesized answer</h2><p>' +
+        citationsHtml(html(job.answer)) +
+        "</p></section>"
+      : "";
   return (
     '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>' +
     html(job.text) +
-    "</title><style>body{max-width:52rem;margin:auto;padding:5vw;font:18px/1.6 system-ui;color:#172a3e}h1,h2{line-height:1.15}h1{font-size:2.5em}small,a{color:#166758}article{border-top:1px solid #cededb;padding:2em 0;break-inside:avoid}" +
+    "</title><style>body{max-width:52rem;margin:auto;padding:5vw;font:18px/1.6 system-ui;color:#172a3e}h1,h2{line-height:1.15}h1{font-size:2.5em}small,a{color:#166758}article{border-top:1px solid #cededb;padding:2em 0;break-inside:avoid}sup{color:#166758;font-weight:600}</style>" +
     (slides
-      ? "html{scroll-snap-type:y proximity}article,header{min-height:85vh;scroll-snap-align:start;break-after:page;display:grid;align-content:center;font-size:clamp(18px,2vw,30px)}"
+      ? "<style>html{scroll-snap-type:y proximity}article,header{min-height:85vh;scroll-snap-align:start;break-after:page;display:grid;align-content:center;font-size:clamp(18px,2vw,30px)}</style>"
       : "") +
-    "</style><header><small>ULTRON &nbsp; / &nbsp; RESEARCH &nbsp; · &nbsp; " +
+    '<header><small>ULTRON &nbsp; / &nbsp; RESEARCH &nbsp; · &nbsp; ' +
     new Date(job.finished).toISOString().slice(0, 10) +
     "</small><h1>" +
     html(job.text) +
     "</h1><p>" +
     (job.status === "partial" ? "One source returned results. " : "") +
-    "Source excerpts. Review the original pages before sharing.</p></header>" +
+    "Review the original pages before sharing.</p></header>" +
+    synthesized +
     job.items
       .map(
         (r, i) =>
-          "<article><small>0" +
+          "<article><small>[" +
           (i + 1) +
-          " &nbsp; / &nbsp; " +
+          "] &nbsp; / &nbsp; " +
           html(r.source) +
           "</small><h2>" +
           html(r.title) +
@@ -135,10 +182,11 @@ function report(job, slides) {
       .join("")
   );
 }
+
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 async function save(directory, content, kind) {
   const name =
-    "Jiwa-" +
+    "Ultron-" +
     kind +
     "-" +
     randomUUID().slice(0, 8) +
@@ -163,7 +211,7 @@ async function draft(directory, job, to) {
   )
     throw Error("Enter one recipient address.");
   const file = job.document;
-  if (!file || !/^Jiwa-(?:report|slides)-[0-9a-f]{8}\.html$/.test(file.name))
+  if (!file || !/^Ultron-(?:report|slides)-[0-9a-f]{8}\.html$/.test(file.name))
     throw Error("Save a report or slides first.");
   let bytes;
   try {
@@ -183,7 +231,7 @@ async function draft(directory, job, to) {
       "This file changed or disappeared. Save a fresh report before attaching it.",
     );
   }
-  const boundary = "jiwa_" + randomUUID();
+  const boundary = "ultron_" + randomUUID();
   const mail = [
     "X-Unsent: 1",
     "To: " + to,
@@ -196,7 +244,8 @@ async function draft(directory, job, to) {
     "Content-Transfer-Encoding: base64",
     "",
     encode(
-      "Here are the research notes for " +
+      (job.answer ? job.answer + "\n\n" : "") +
+        "Here are the research notes for " +
         job.text +
         ". Please review the linked sources in the attachment.",
     ),
@@ -211,4 +260,4 @@ async function draft(directory, job, to) {
   ].join("\r\n");
   return save(directory, mail, "draft");
 }
-module.exports = { research, report, save, draft };
+module.exports = { research, report, save, draft, synthesize };

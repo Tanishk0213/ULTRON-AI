@@ -1,0 +1,47 @@
+{
+  "$schema": "./rubric.json",
+  "name": "SkyDive inline-citation research rubric",
+  "version": 1,
+  "criteria": {
+    "S1": {
+      "label": "Result shape",
+      "check": "research() returns an object with status, items, answer and meta keys"
+    },
+    "S2": {
+      "label": "At least one citation",
+      "check": "answer contains at least one inline citation [n]"
+    },
+    "S3": {
+      "label": "Valid citation indices",
+      "check": "every citation index in the answer is between 1 and items.length"
+    },
+    "S4": {
+      "label": "First citation starts with top source",
+      "check": "the first citation is [1] and the first sentence of the answer overlaps the body of the first source"
+    },
+    "S5": {
+      "label": "No out-of-range citations",
+      "check": "no citation index exceeds the number of returned sources"
+    },
+    "S6": {
+      "label": "Meta source count",
+      "check": "meta.sources equals items.length"
+    },
+    "S7": {
+      "label": "Meta cited count",
+      "check": "meta.cited equals the number of distinct sources actually cited"
+    },
+    "S8": {
+      "label": "Non-empty answer",
+      "check": "answer is a non-empty string"
+    },
+    "S9": {
+      "label": "Source order preserved",
+      "check": "items remain in the order returned by the upstream sources"
+    },
+    "S10": {
+      "label": "No internal duplication",
+      "check": "no sentence in the answer is repeated inside the answer itself"
+    }
+  }
+}

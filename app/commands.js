@@ -422,6 +422,7 @@ const actions = [
   "record",
   "wait",
 ];
+
 const { effects } = require("./controls/cost");
 const number = { type: "number", minimum: 0, maximum: 1000 };
 const maxSteps = 8;

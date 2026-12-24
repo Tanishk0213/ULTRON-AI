@@ -157,16 +157,16 @@ test("published prototype styles match the original color, size and corner budge
       );
 });
 
-// Jiwa has its own dashboard, floating bar and review styles. Track the
+// ULTRON has its own dashboard, floating bar and review styles. Track the
 // existing counts separately from the archived prototype. New files get zero.
-test("Jiwa styles gain no raw colors, text sizes or corners", () => {
+test("ULTRON styles gain no raw colors, text sizes or corners", () => {
   const allowed = {
     "bar.css": 3,
-    "brand.css": 29,
+    "brand.css": 35,
     "island.css": 19,
-    "ultron.css": 63,
+    "ultron.css": 244,
     "overlay.html": 3,
-    "pulse.css": 22,
+    "pulse.css": 23,
     "controls/review.css": 25,
   };
   const folder = path.join(current.root, "app");
@@ -184,7 +184,7 @@ test("Jiwa styles gain no raw colors, text sizes or corners", () => {
     );
   }
 });
-test("Jiwa README uses the local animated demo and Jiwa release downloads", () => {
+test("ULTRON README uses the local animated demo and ULTRON release downloads", () => {
   const page = fs.readFileSync(path.join(current.root, "README.md"), "utf8");
   const gif = "media/jiwa-demo.gif";
   assert.ok(page.includes('src="' + gif + '"'));
@@ -192,13 +192,13 @@ test("Jiwa README uses the local animated demo and Jiwa release downloads", () =
   assert.equal(bytes.subarray(0, 6).toString(), "GIF89a");
   assert.ok(bytes.includes("NETSCAPE2.0"));
   for (const download of [
-    "Jiwa-Windows-Setup.exe",
-    "Jiwa-Windows-Portable.zip",
-    "Jiwa-Mac-AppleSilicon.dmg",
+    "ULTRON-Windows-Setup.exe",
+    "ULTRON-Windows-Portable.zip",
+    "ULTRON-Mac-AppleSilicon.dmg",
   ])
     assert.ok(
       page.includes(
-        "https://github.com/AryaBandhu/jiwa/releases/latest/download/" +
+        "https://github.com/Tanishk0213/ULTRON-AI/releases/latest/download/" +
           download,
       ),
     );

@@ -49,8 +49,8 @@
     "npmRebuild": false,
     "publish": {
       "provider": "github",
-      "owner": "AryaBandhu",
-      "repo": "jiwa",
+      "owner": "Tanishk0213",
+      "repo": "ULTRON-AI",
       "releaseType": "release"
     },
     "mac": {
@@ -132,7 +132,7 @@
       "shortcutName": "ULTRON",
       "uninstallDisplayName": "ULTRON"
     },
-    "productName": "Jiwa"
+    "productName": "ULTRON"
   },
   "devDependencies": {
     "@electron/asar": "4.3.4",
@@ -153,11 +153,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AryaBandhu/jiwa.git"
+    "url": "git+https://github.com/Tanishk0213/ULTRON-AI.git"
   },
-  "homepage": "https://github.com/AryaBandhu/jiwa",
+  "homepage": "https://github.com/Tanishk0213/ULTRON-AI",
   "bugs": {
-    "url": "https://github.com/AryaBandhu/jiwa/issues"
+    "url": "https://github.com/Tanishk0213/ULTRON-AI/issues"
   },
   "engines": {
     "node": ">=22.13.0"

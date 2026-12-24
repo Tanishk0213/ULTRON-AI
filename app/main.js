@@ -195,6 +195,7 @@ const { decide, blocked } = require("./controls/policy");
 const { closeLabelWorker } = require("./pointing");
 const { romanize } = require("./hinglish");
 const { isWorkflow, managesWorkflows, workflow } = require("./workflows");
+const { WhatsAppStrategy } = require("./agent/whatsapp-strategy");
 const {
   approve,
   patchMatches,
@@ -741,6 +742,29 @@ const updates = new Updates({
   },
 });
 let updateProgress = "";
+const whatsapp = new WhatsAppStrategy({
+  platform: process.platform,
+  contacts: new Map(),
+  openExternal: (url) => shell.openExternal(url),
+  confirm: async ({ title, text, action }) => {
+    await show();
+    const { response } = await dialog.showMessageBox({
+      type: "question",
+      title: "ULTRON",
+      message: title,
+      detail: text + "\n\nCheck the recipient and message before confirming.",
+      buttons: ["Cancel", action || "Send"],
+      cancelId: 0,
+      defaultId: 0,
+      noLink: true,
+    });
+    return response === 1;
+  },
+  runDesktop: async (steps) => {
+    const result = await act(steps, false);
+    return result;
+  },
+});
 updates.changed = () => hub?.notify("updates");
 updates.downloaded = () => metrics.send("update_downloaded");
 updates.announce = (version) => {
@@ -3454,10 +3478,15 @@ function connect(voiceSession = false) {
               : null;
           }
         : undefined,
-    workflow: (text) => {
+    workflow: async (text) => {
       request = text;
       memoryInput = asked = text;
       acted = false;
+      const wa = WhatsAppStrategy.parse(text);
+      if (wa) {
+        const result = await whatsapp.run(text);
+        if (result) return result.ok ? result.message : result.reason;
+      }
       if (isWorkflow(text)) return runWorkflow(text, true);
       const task = desktopRequest(text);
       if (task) return performDesktop(task);

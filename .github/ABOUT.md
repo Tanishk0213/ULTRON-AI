@@ -1,8 +1,8 @@
-# Jiwa on GitHub
+# ULTRON on GitHub
 
 ## Description
 
-Just say “Hey Jiwa.” An open-source ChatGPT Skydive alternative for Windows and Mac. Open apps, click buttons and arrange windows by voice in Hindi, English or Hinglish.
+Just say “Hey ULTRON.” An open-source ChatGPT Skydive alternative for Windows and Mac. Open apps, click buttons and arrange windows by voice in English.
 
 ## Website
 
@@ -10,11 +10,11 @@ Just say “Hey Jiwa.” An open-source ChatGPT Skydive alternative for Windows 
 
 ## Topics
 
-`jiwa` `voice-assistant` `desktop-automation` `voice-control` `computer-use` `skydive-alternative` `ai-agent` `hinglish` `hindi` `hands-free` `accessibility` `gemini-live` `openai` `windows` `macos` `electron`
+`ultron` `voice-assistant` `desktop-automation` `voice-control` `computer-use` `skydive-alternative` `ai-agent` `hands-free` `accessibility` `gemini-live` `openai` `windows` `macos` `electron`
 
 ## Social preview
 
-![Jiwa social card](../media/jiwa-social.png)
+![ULTRON social card](../media/jiwa-social.png)
 
 [Social preview image, 1280 × 630](../media/jiwa-social.png) · [Animated demo](../media/jiwa-demo.gif)
 
