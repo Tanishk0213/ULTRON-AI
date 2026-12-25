@@ -196,6 +196,7 @@ const { closeLabelWorker } = require("./pointing");
 const { romanize } = require("./hinglish");
 const { isWorkflow, managesWorkflows, workflow } = require("./workflows");
 const { WhatsAppStrategy } = require("./agent/whatsapp-strategy");
+const { parseDrawCommand, getStrokes, playStrokes } = require("./draw");
 const {
   approve,
   patchMatches,
@@ -3491,6 +3492,37 @@ function connect(voiceSession = false) {
       if (wa) {
         const result = await whatsapp.run(text);
         if (result) return result.ok ? result.message : result.reason;
+      }
+      const drawing = parseDrawCommand(text);
+      if (drawing && process.platform === "win32") {
+        const token = epoch;
+        const bounds = primary().workArea;
+        if (drawing.openPaint) {
+          status("Opening Paint…");
+          await openProgram("paint");
+          await delay(1400);
+        }
+        if (token !== epoch) throw Error("Cancelled");
+        // Safe centered Paint canvas region below the top ribbon toolbar.
+        const canvas = {
+          x: Math.round(bounds.x + bounds.width * 0.2),
+          y: Math.round(bounds.y + bounds.height * 0.28),
+          width: Math.round(bounds.width * 0.6),
+          height: Math.round(bounds.height * 0.56),
+        };
+        const mappedDriver = {
+          move: (p) => driver.move(screen.dipToScreenPoint(p)),
+          down: (b) => driver.down(b),
+          up: (b) => driver.up(b),
+        };
+        status("Drawing " + drawing.shape + "…");
+        const count = await playStrokes(getStrokes(drawing.shape), canvas, mappedDriver, {
+          delay,
+          checkCancel: () => {
+            if (token !== epoch) throw Error("Cancelled");
+          },
+        });
+        return "Drew " + drawing.shape + " in Paint (" + count + " strokes).";
       }
       if (isWorkflow(text)) return runWorkflow(text, true);
       const task = desktopRequest(text);

@@ -96,6 +96,14 @@ function quartz() {
       modifiers: (Number(flagsState(1)) & modifierMask) !== 0,
     }),
     move: (p) => emit(mouse(null, 5, p, 0)),
+    down(p, button) {
+      const right = button === "right";
+      emit(mouse(null, right ? 3 : 1, p || { x: 0, y: 0 }, +right));
+    },
+    up(p, button) {
+      const right = button === "right";
+      emit(mouse(null, right ? 4 : 2, p || { x: 0, y: 0 }, +right));
+    },
     click(p, button, count) {
       const right = button === "right";
       for (let i = 1; i <= count; i++)
@@ -248,6 +256,10 @@ function windows() {
       held.pointerInput(() => {
         if (!move(p.x, p.y)) throw Error("Windows could not move the pointer.");
       }),
+    down: (button) =>
+      held.pointerInput(() => mouse(button === "right" ? 8 : 2, 0, 0, 0, 0)),
+    up: (button) =>
+      held.pointerInput(() => mouse(button === "right" ? 16 : 4, 0, 0, 0, 0)),
     click(p, button, count) {
       held.pointerInput(() => {
         const flag = button === "right" ? 8 : 2;
