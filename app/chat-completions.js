@@ -188,7 +188,7 @@ class ChatCompletions {
           res.body?.cancel().catch(() => {});
           this.status("Retrying…");
           await new Promise((ok) => {
-            const timer = setTimeout(ok, attempt ? 1500 : 700);
+            const timer = setTimeout(ok, attempt ? 1000 : 400);
             requestSignal.addEventListener("abort", () => {
               clearTimeout(timer);
               ok();
