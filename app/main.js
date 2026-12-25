@@ -2128,12 +2128,17 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
     const current = await cursor();
     if (reviewed) last = current;
     if (token !== epoch) throw Error("Cancelled");
-    if (
-      movedDuringAction(mode, last, current) ||
-      bar.isFocused() ||
-      driver.typing()
-    )
+    const pauseReason = movedDuringAction(mode, last, current)
+      ? "pointer moved"
+      : bar.isFocused()
+        ? "bar focused"
+        : driver.typing()
+          ? "key held"
+          : "";
+    if (pauseReason) {
+      console.log("[takeover] Paused:", pauseReason);
       throw Error("Paused · You took control");
+    }
     return current;
   };
   // After one out-of-date look, the retried step is shown to the person.
