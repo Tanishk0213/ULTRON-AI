@@ -197,6 +197,9 @@ const { romanize } = require("./hinglish");
 const { isWorkflow, managesWorkflows, workflow } = require("./workflows");
 const { WhatsAppStrategy } = require("./agent/whatsapp-strategy");
 const { parseDrawCommand, getStrokes, playStrokes } = require("./draw");
+const { parseQuickSkill } = require("./quick-skills");
+const { CursorOverlay } = require("./cursor-overlay");
+const virtualCursor = new CursorOverlay();
 const {
   approve,
   patchMatches,
@@ -3493,6 +3496,12 @@ function connect(voiceSession = false) {
         const result = await whatsapp.run(text);
         if (result) return result.ok ? result.message : result.reason;
       }
+      const quick = parseQuickSkill(text);
+      if (quick) {
+        status(quick.kind === "youtube_search" ? "Opening YouTube…" : "Searching Google…");
+        await shell.openExternal(quick.url);
+        return quick.message;
+      }
       const drawing = parseDrawCommand(text);
       if (drawing && process.platform === "win32") {
         const token = epoch;
@@ -3511,18 +3520,25 @@ function connect(voiceSession = false) {
           height: Math.round(bounds.height * 0.56),
         };
         const mappedDriver = {
-          move: (p) => driver.move(screen.dipToScreenPoint(p)),
+          move: (p) => {
+            virtualCursor.move(p);
+            driver.move(screen.dipToScreenPoint(p));
+          },
           down: (b) => driver.down(b),
           up: (b) => driver.up(b),
         };
         status("Drawing " + drawing.shape + "…");
-        const count = await playStrokes(getStrokes(drawing.shape), canvas, mappedDriver, {
-          delay,
-          checkCancel: () => {
-            if (token !== epoch) throw Error("Cancelled");
-          },
-        });
-        return "Drew " + drawing.shape + " in Paint (" + count + " strokes).";
+        try {
+          const count = await playStrokes(getStrokes(drawing.shape), canvas, mappedDriver, {
+            delay,
+            checkCancel: () => {
+              if (token !== epoch) throw Error("Cancelled");
+            },
+          });
+          return "Drew " + drawing.shape + " in Paint (" + count + " strokes).";
+        } finally {
+          virtualCursor.hide();
+        }
       }
       if (isWorkflow(text)) return runWorkflow(text, true);
       const task = desktopRequest(text);

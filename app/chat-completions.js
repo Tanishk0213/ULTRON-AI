@@ -183,8 +183,11 @@ class ChatCompletions {
             ![502, 503, 504].includes(res.status) ||
             attempt === 2 ||
             turn.signal.aborted
-          )
+          ) {
+            if (!res.ok) this.router?.markFailure?.(this.model, res.status);
             break;
+          }
+          this.router?.markFailure?.(this.model, res.status);
           res.body?.cancel().catch(() => {});
           this.status("Retrying…");
           await new Promise((ok) => {
