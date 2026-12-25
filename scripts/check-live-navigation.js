@@ -8,11 +8,11 @@ const { spawn } = require("node:child_process");
 const { setTimeout: delay } = require("node:timers/promises");
 module.exports = (dir) => {
   const { Desktop } = require("../app/desktop-state");
-  const jiwa = require("../app/ultron");
+  const ultron = require("../app/ultron");
   const front = require("../app/controls/front");
   const browser = front.frontApp;
-  const chrome = jiwa.chrome();
-  const token = "Jiwa " + path.basename(dir);
+  const chrome = ultron.chrome();
+  const token = "ULTRON " + path.basename(dir);
   function open(title) {
     const file = path.join(dir, title + ".html");
     fs.writeFileSync(
@@ -68,7 +68,7 @@ module.exports = (dir) => {
     assert.ok(win, "Isolated Chrome was not found");
     return win;
   };
-  jiwa.openPage = async (url) => {
+  ultron.openPage = async (url) => {
     assert.equal(url, "https://mail.google.com/");
     assert.ok(frontApp()?.title.startsWith(token));
     starts.push(performance.now());

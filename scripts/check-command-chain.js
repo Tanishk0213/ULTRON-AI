@@ -7,9 +7,9 @@ const os = require("node:os");
 const assert = require("node:assert/strict");
 const wait = require("node:timers/promises").setTimeout;
 const ffi = require("koffi");
-const folder = fs.mkdtempSync(path.join(os.tmpdir(), "jiwa-chain-"));
+const folder = fs.mkdtempSync(path.join(os.tmpdir(), "ultron-chain-"));
 app.setPath("userData", folder);
-fs.writeFileSync(path.join(folder, "jiwa-sound.txt"), "off");
+fs.writeFileSync(path.join(folder, "ultron-sound.txt"), "off");
 fs.writeFileSync(
   path.join(folder, "preferences.json"),
   JSON.stringify({
@@ -62,7 +62,7 @@ async function mockWindow(name, title) {
   await win.loadURL(
     "data:text/html," +
       encodeURIComponent(
-        "<title>" + title + "</title><p>Jiwa offline focus test</p>",
+        "<title>" + title + "</title><p>ULTRON offline focus test</p>",
       ),
   );
   const id = win.getNativeWindowHandle().readBigUInt64LE().toString();
@@ -88,10 +88,10 @@ require("../app/main");
       ),
     "controls",
   );
-  const note = await mockWindow("notepad", "Jiwa offline check - Notepad");
+  const note = await mockWindow("notepad", "ULTRON offline check - Notepad");
   const video = await mockWindow(
     "chrome",
-    "Jiwa offline check - YouTube - Google Chrome",
+    "ULTRON offline check - YouTube - Google Chrome",
   );
   hub.show();
   hub.focus();

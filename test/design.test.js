@@ -186,7 +186,7 @@ test("ULTRON styles gain no raw colors, text sizes or corners", () => {
 });
 test("ULTRON README uses the local animated demo and ULTRON release downloads", () => {
   const page = fs.readFileSync(path.join(current.root, "README.md"), "utf8");
-  const gif = "media/jiwa-demo.gif";
+  const gif = "media/ultron-demo.gif";
   assert.ok(page.includes('src="' + gif + '"'));
   const bytes = fs.readFileSync(path.join(current.root, gif));
   assert.equal(bytes.subarray(0, 6).toString(), "GIF89a");

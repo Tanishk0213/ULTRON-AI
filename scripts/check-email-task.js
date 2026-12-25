@@ -1,6 +1,6 @@
 // Called through check-gemini-pause.js --email. The microphone, screenshots
 // and model are synthetic. Chrome, the compose page and every keystroke are
-// real: Jiwa writes an email body, is stopped from sending it early, and
+// real: ULTRON writes an email body, is stopped from sending it early, and
 // sends it once the person asks. Nothing leaves this computer.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -11,7 +11,7 @@ const assert = require("node:assert/strict");
 
 const page = `<!doctype html>
 <meta charset="utf-8">
-<title>Jiwa compose test</title>
+<title>ULTRON compose test</title>
 <style>body{font:16px system-ui;margin:24px}input,textarea{display:block;width:90%;margin:8px 0;font:inherit}textarea{height:240px}</style>
 <input id="to" value="riya@example.com" aria-label="To">
 <input id="subject" value="Meeting" aria-label="Subject">
@@ -21,7 +21,7 @@ const page = `<!doctype html>
 const body = document.getElementById("body");
 let sent = false;
 function show() {
-  document.title = "Jiwa compose test | " + (sent ? "SENT" : "draft") + " | " +
+  document.title = "ULTRON compose test | " + (sent ? "SENT" : "draft") + " | " +
     encodeURIComponent(body.value).slice(0, 300);
 }
 function send() { sent = true; show(); }
@@ -50,7 +50,7 @@ module.exports = (dir) => {
       ? buffer.toString("utf16le", 0, 2 * caption(window, buffer, 1024))
       : "";
   };
-  const ours = () => title().startsWith("Jiwa compose test");
+  const ours = () => title().startsWith("ULTRON compose test");
   const state = () => {
     const [, status = "", text = ""] = title().split(" | ");
     let body = "";
@@ -62,7 +62,7 @@ module.exports = (dir) => {
   // Every keystroke must land in the test page, never anywhere else. The
   // fake screen changes once input lands, as a real screen does.
   let changed = () => {};
-  // The person's own Allow shortcut goes to Jiwa, not to the page.
+  // The person's own Allow shortcut goes to ULTRON, not to the page.
   let approving = false;
   const key = driver.key,
     type = driver.type;
@@ -142,7 +142,7 @@ module.exports = (dir) => {
         typed,
         `${Math.round(performance.now() - start)} ms, got ${JSON.stringify(state().body)}`,
       );
-      console.log("  Jiwa told the model: " + String(outcomes.at(-1)).slice(0, 160));
+      console.log("  ULTRON told the model: " + String(outcomes.at(-1)).slice(0, 160));
 
       // 2. The model reaches for Send before anyone asked.
       await call("early", [{ action: "press", text: "primary+enter" }]);
@@ -155,7 +155,7 @@ module.exports = (dir) => {
       await client.receive({ done: true });
       await wait(800);
 
-      // 3. The person speaks again: a new turn. They ask to send, Jiwa asks
+      // 3. The person speaks again: a new turn. They ask to send, ULTRON asks
       // once, and the person allows it.
       client.begin();
       await client.receive({ spoken: true, transcript: "send the email" });

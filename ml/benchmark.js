@@ -2,7 +2,7 @@ const { join } = require("node:path");
 const { strict: assert } = require("node:assert");
 const { startShadow } = require("../app/intelligence");
 const { load } = require("./inference");
-const root = join(__dirname, "../vendor/jiwa-ml");
+const root = join(__dirname, "../vendor/ultron-ml");
 const probes = [
   "Chrome kholo",
   "scroll down",

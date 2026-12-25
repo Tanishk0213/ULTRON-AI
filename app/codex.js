@@ -19,7 +19,7 @@ const { takeProviderEnvironment } = require("./providers");
 const { connectorPath, connectorReady } = require("./connector");
 
 function command() {
-  // Jiwa's own copy counts only with its tool helper. Without it, the
+  // ULTRON's own copy counts only with its tool helper. Without it, the
   // sign-in step fetches the package again.
   if (connectorReady()) return [connectorPath(), []];
   const win = process.platform === "win32";

@@ -52,9 +52,9 @@ test("a slow app is not called wrong while the old app is still in front", async
   assert.equal(result, null);
 });
 
-test("Jiwa itself, shared hosts and unknown fronts are not answers", async () => {
+test("ULTRON itself, shared hosts and unknown fronts are not answers", async () => {
   for (const front of [
-    win("Jiwa.exe"),
+    win("ULTRON.exe"),
     win("ApplicationFrameHost.exe"),
     win("explorer.exe"),
     null,
@@ -62,7 +62,7 @@ test("Jiwa itself, shared hosts and unknown fronts are not answers", async () =>
     const result = await checkOpened("chrome", {
       platform: "win32",
       front: sequence(front),
-      self: ["Jiwa.exe"],
+      self: ["ULTRON.exe"],
       ...clock(),
     });
     assert.equal(result, null, front?.id);

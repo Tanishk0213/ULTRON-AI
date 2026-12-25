@@ -115,7 +115,7 @@ test("a lost window reports back to the model instead of pausing", async () => {
 });
 
 test("a screen that moved before an unnamed click never clicks it", async () => {
-  // Asking only about what matters: a click Jiwa can't name is asked about,
+  // Asking only about what matters: a click ULTRON can't name is asked about,
   // whatever the model calls it, and a screen that moved after the answer
   // pauses instead of clicking what was approved.
   const desk = desktop("win32", "matters");
@@ -163,7 +163,7 @@ test("a click that changed nothing twice is reported back unless clicks are revi
     }
     assert.equal(clicks, 1, mode);
     // Hands-free doesn't ask about routine clicks. The other two ask about a
-    // click Jiwa can't name, once.
+    // click ULTRON can't name, once.
     assert.deepEqual(desk.approvals, mode === "never" ? [] : ["click"], mode);
     assert.deepEqual(desk.keys, [], mode);
   }
@@ -518,7 +518,7 @@ test("voice and typed routines use the same validated dispatcher", async () => {
     kind: "studio",
     op: "remember",
     name: "project",
-    text: "Jiwa",
+    text: "ULTRON",
   });
   assert.equal(
     await desk.performDesktop({
@@ -526,7 +526,7 @@ test("voice and typed routines use the same validated dispatcher", async () => {
       op: "recall",
       name: "project",
     }),
-    "Jiwa",
+    "ULTRON",
   );
   await assert.rejects(
     desk.performDesktop({

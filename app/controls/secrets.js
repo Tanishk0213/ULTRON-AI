@@ -1,5 +1,5 @@
-// Jiwa never types a secret itself. A password, OTP, PIN, card number,
-// Aadhaar or PAN is the person's to enter: Jiwa hands the field over, waits,
+// ULTRON never types a secret itself. A password, OTP, PIN, card number,
+// Aadhaar or PAN is the person's to enter: ULTRON hands the field over, waits,
 // and carries on once it's filled. It never says the secret either.
 
 // Words that say the request carries a secret. “pin” and “pan” alone are
@@ -45,7 +45,7 @@ function secretText(text, request) {
   return null;
 }
 
-// The person sees one line. The model hears that Jiwa won't type it and
+// The person sees one line. The model hears that ULTRON won't type it and
 // must ask the person to, without repeating the secret.
 function handoff(why) {
   return Object.assign(Error("This is yours to type: ULTRON never types passwords or codes."), {

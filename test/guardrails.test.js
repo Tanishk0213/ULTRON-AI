@@ -331,7 +331,7 @@ test("hands-free editing stays silent: no question for routine steps", async () 
   assert.match(typed(desk), /^primary\+aSee you on Friday\.backspace$/);
 });
 
-test("Jiwa never types into a password field: it hands it over", async () => {
+test("ULTRON never types into a password field: it hands it over", async () => {
   for (const mode of modes) {
     const desk = desktop("win32", mode);
     desk.access = (method) => (method === "secure" ? true : null);

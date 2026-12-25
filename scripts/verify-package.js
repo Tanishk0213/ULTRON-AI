@@ -32,7 +32,7 @@ module.exports = async ({
     ),
   );
   if (packaged.version !== require("../package.json").version)
-    throw Error("Packaged Jiwa version does not match the release.");
+    throw Error("Packaged ULTRON version does not match the release.");
   const extra = entries.find(
     (s) => !/^\/(app|assets|node_modules|package\.json)(\/|$)/.test(s),
   );
@@ -83,8 +83,8 @@ module.exports = async ({
       );
     return;
   }
-  // Jiwa ships without the bundled whisper and llama servers: voice goes
-  // straight to the live AI, and Windows speech handles Hey Jiwa.
+  // ULTRON ships without the bundled whisper and llama servers: voice goes
+  // straight to the live AI, and Windows speech handles Hey ULTRON.
   const name = "koffi-" + electronPlatformName + "-" + cpu;
   if (
     !existsSync(

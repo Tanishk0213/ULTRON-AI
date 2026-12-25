@@ -752,16 +752,28 @@ const screens = {
     const mine = token;
     const address = h("input.field", {
       "aria-label": tr("Server address"),
-      placeholder: "http://192.168.1.20:11434/v1",
+      placeholder: "http://localhost:3001/v1",
       autocomplete: "off",
       spellcheck: "false",
     });
     const key = h("input.field.short", {
       type: "password",
       "aria-label": tr("Key, only if your server needs one"),
-      placeholder: tr("Key, only if your server needs one"),
+      placeholder: tr("API key (e.g. freellmapi-YOUR-KEY)"),
       autocomplete: "off",
     });
+    const usePreset = (url) => {
+      address.value = url;
+      read();
+      key.focus();
+    };
+    const presets = h(
+      ".row",
+      { style: "gap:8px;margin-top:8px;flex-wrap:wrap" },
+      link("FreeLLMAPI (3001)", () => usePreset("http://localhost:3001/v1")),
+      link("OmniRoute (20128)", () => usePreset("http://localhost:20128/v1")),
+      link("Ollama (11434)", () => usePreset("http://localhost:11434/v1")),
+    );
     const tag = h("span.tag");
     const note = h("div");
     const below = h("div");
@@ -920,11 +932,19 @@ const screens = {
       copy(
         tr("Connect your own server"),
         tr(
-          "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.",
+          "Connect FreeLLMAPI, OmniRoute, Ollama, LM Studio, or any OpenAI-compatible server.",
         ),
         true,
       ),
-      h(".card.in.d2", null, h(".keyw", null, address, tag), key, note, below),
+      h(
+        ".card.in.d2",
+        null,
+        h(".keyw", null, address, tag),
+        presets,
+        key,
+        note,
+        below,
+      ),
       foot(next),
     );
     if (prefs.customBaseUrl) address.value = prefs.customBaseUrl;

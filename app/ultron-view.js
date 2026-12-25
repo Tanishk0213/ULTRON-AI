@@ -256,12 +256,12 @@ function paint(d) {
       matters: "Sensitive actions",
     }[d.review] || "Settings");
   $("hands").hidden = d.review !== "never";
-  // Hey Jiwa and local dictation use Windows speech; the Freefall test needs
+  // Hey ULTRON and local dictation use Windows speech; the Freefall test needs
   // the developer's Python environment.
   for (const el of all("[data-windows]")) el.hidden = d.windows === false;
   $("demo").hidden = !d.lab;
   if (typeof d.sound === "boolean") $("sound").checked = d.sound;
-  // With a live voice model, Hey Jiwa should start the AI by default.
+  // With a live voice model, Hey ULTRON should start the AI by default.
   if (
     !modeChosen &&
     d.direct &&
@@ -490,10 +490,10 @@ $("liveReplies").onchange = () =>
   action("liveReplies", $("liveReplies").checked);
 $("copy").onclick = async () => {
   try {
-    await navigator.clipboard.writeText("http://localhost:11434/v1");
-    toast("Copied http://localhost:11434/v1");
+    await navigator.clipboard.writeText("http://localhost:3001/v1");
+    toast("Copied http://localhost:3001/v1 (FreeLLMAPI)");
   } catch {
-    toast("http://localhost:11434/v1");
+    toast("http://localhost:3001/v1");
   }
 };
 $("clear").onclick = () => {

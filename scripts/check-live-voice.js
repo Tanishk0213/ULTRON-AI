@@ -7,7 +7,7 @@ const { execFileSync } = require("node:child_process");
 const { setTimeout: wait } = require("node:timers/promises");
 const { Gemini } = require("../app/gemini");
 const { readKey, defaults } = require("../app/providers");
-const profile = path.join(app.getPath("appData"), "Jiwa");
+const profile = path.join(app.getPath("appData"), "ULTRON");
 const saved = process.argv.includes("--use-ultron-connection");
 if (saved) app.setPath("userData", profile);
 app.disableHardwareAcceleration();
@@ -108,7 +108,7 @@ async function run() {
     provider: "gemini",
     model: config.models?.gemini || defaults.gemini,
     preferences: browser
-      ? "For a new tab, a named button, a video command or a scroll request call desktop once with a wait step. Jiwa handles the user's transcript locally."
+      ? "For a new tab, a named button, a video command or a scroll request call desktop once with a wait step. ULTRON handles the user's transcript locally."
       : "",
     ...(browser
       ? {

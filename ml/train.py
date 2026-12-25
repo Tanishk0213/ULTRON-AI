@@ -84,7 +84,7 @@ def fit(x, labels, split, source, name):
     temp=min([.6,.8,1.,1.2,1.5,2.,3.],key=lambda t:nn.functional.cross_entropy(logits[dev]/t,y[dev]).item())
     pred = logits.argmax(1)
     report = {}
-    for group in ("all","en","cs","jiwa"):
+    for group in ("all","en","cs","ultron"):
         use = test if group=="all" else test & torch.tensor([s==group for s in source])
         real, guess = y[use],pred[use]
         f1 = []

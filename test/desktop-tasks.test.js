@@ -99,7 +99,7 @@ test("a target-only click binds to exactly one visible control", async () => {
 });
 
 test("compose opens one Gmail address, rejecting parameters, paths and extra recipients", () => {
-  const email = "tester+jiwa@example.org";
+  const email = "tester+ultron@example.org";
   const url = new URL(gmailURL(email));
   assert.equal(url.origin, "https://mail.google.com");
   assert.deepEqual(Object.fromEntries(url.searchParams), {
@@ -199,7 +199,7 @@ test("Win+D phrases show the desktop on Windows only", () => {
 });
 
 test("save remembers the exact PNG, rejects stale files and clears failed saves", async (t) => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "jiwa-test-"));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "ultron-test-"));
   t.after(() => fs.rm(dir, { force: true, recursive: true }));
   const files = new TaskFiles((name) => path.join(dir, name));
   const signal = new AbortController().signal;
@@ -222,7 +222,7 @@ test("save remembers the exact PNG, rejects stale files and clears failed saves"
 });
 
 test("file selection uses an exact name, defers duplicates to the user and honors cancellation", async (t) => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "jiwa-test-"));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "ultron-test-"));
   t.after(() => fs.rm(dir, { force: true, recursive: true }));
   const files = new TaskFiles((name) => path.join(dir, name));
   const signal = new AbortController().signal;

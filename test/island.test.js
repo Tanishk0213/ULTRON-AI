@@ -60,7 +60,7 @@ test("the notch is found on its own display among several", () => {
   assert.equal(findNotch([monitor], [airNotch]), null);
 });
 
-test("what Jiwa heard stays up while it thinks", () => {
+test("what ULTRON heard stays up while it thinks", () => {
   let mode = nextMode(null, "listen");
   assert.equal(mode.label, "Starting");
   mode = nextMode(mode, "status", "Connecting to Gemini Live");
@@ -101,7 +101,7 @@ test("how a request ended is told, longer when it needs reading", () => {
   assert.equal(noteFor({ kind: "notice", notice: { title: 5 } }).label, "ULTRON");
 });
 
-test("the island shows only while Jiwa is doing something", () => {
+test("the island shows only while ULTRON is doing something", () => {
   const mode = { tone: "listen", label: "Listening", detail: "" };
   assert.equal(islandView({ mode, active: true, starting: 0 }, 10), mode);
   assert.equal(islandView({ mode, active: false, starting: 0 }, 10), null);

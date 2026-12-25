@@ -179,7 +179,7 @@ class Studio {
     timer = true,
   }) {
     Object.assign(this, { storage, documents, sync, notify, request, now });
-    this.file = path.join(directory, "jiwa-tasks.enc");
+    this.file = path.join(directory, "ultron-tasks.enc");
     try {
       this.persist =
         !!storage?.isEncryptionAvailable?.() &&

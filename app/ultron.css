@@ -631,7 +631,7 @@ body.ultron-light .sentinel .scene {
   pointer-events: none;
 }
 
-/* Hidden legacy #wave used by jiwa-view.js to drive --signal & state */
+/* Hidden legacy #wave used by ultron-view.js to drive --signal & state */
 #wave {
   position: absolute;
   width: 1px;

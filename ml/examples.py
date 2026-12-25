@@ -1,8 +1,8 @@
-"""Pairs of English and Hinglish commands plus labelled Jiwa-specific examples."""
+"""Pairs of English and Hinglish commands plus labelled ULTRON-specific examples."""
 from pathlib import Path
 import csv, re, random
 
-ROOT = Path(__file__).resolve().parents[1] / "vendor/jiwa-ml"
+ROOT = Path(__file__).resolve().parents[1] / "vendor/ultron-ml"
 # In the public corpus, use the aligned pairs together. Reserve evaluation
 # queries first, even when just one side appears in another split.
 def public():
@@ -59,21 +59,21 @@ def examples():
     yield from public()
     for phrase in ("hello", "good morning", "thanks", "tell me a joke", "kya haal hai", "theek hai",
                    "explain machine learning", "how does a browser work", "tell me what you can do"):
-        yield "train", phrase, "other", "complete", {}, "jiwa"
+        yield "train", phrase, "other", "complete", {}, "ultron"
     for phrase in ("mat bhejo", "nahi bhejna", "don't send", "never send", "send nahi karna",
                    "don't do it", "do not share", "do not forward", "abhi delete mat karna"):
-        yield "train", phrase, "unknown", "negated", {}, "jiwa"
+        yield "train", phrase, "unknown", "negated", {}, "ultron"
     for phrase in ("send to", "send the", "let me", "and then", "write a", "message to",
                    "ek mail aur", "but", "and", "aur", "lekin", "mera matlab hai ki"):
-        yield "train", phrase, "unknown", "continuing", {}, "jiwa"
+        yield "train", phrase, "unknown", "continuing", {}, "ultron"
     for phrase in ("no actually", "actually use the other file", "sorry not this one",
                    "I meant someone else", "instead use my other account", "no I meant"):
-        yield "train", phrase, "unknown", "correction", {}, "jiwa"
+        yield "train", phrase, "unknown", "correction", {}, "ultron"
     for i,split in enumerate(("train","validation","test")):
         names = ("Riya Aman Meera Anil Sahil John Asha Ravi Neha Tara Raj Sam Isha Dev Mohit Sunita",
                  "Kumar Mona Arjun Paul", "Priya Sita Zoya Kabir Kunal Sara")[i].split()
         apps = ("Gmail Chrome Spotify Notepad Firefox Slack Zoom Word WhatsApp Outlook Teams Excel", "Brave Calculator Edge", "Safari Telegram PowerPoint Calendar")[i].split()
-        prefixes = ("", "please ", "umm ", "jiwa ") if i==0 else ("",)
+        prefixes = ("", "please ", "umm ", "ultron ") if i==0 else ("",)
         for label, patterns in (PATTERNS | STATES).items():
             for pattern in patterns[i].split("|"):
                 field = re.search(r"{(\w+)}",pattern)
@@ -85,4 +85,4 @@ def examples():
                     for prefix in prefixes:
                         yield (split, prefix + pattern.format(**slots),
                                label if label in PATTERNS else "unknown",
-                               label if label in STATES else "complete", slots, "jiwa")
+                               label if label in STATES else "complete", slots, "ultron")

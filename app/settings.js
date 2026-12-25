@@ -408,7 +408,7 @@ const pages = {
             value: "never",
             title: tr("Hands-free"),
             detail: tr(
-              "Routine steps run without asking. Jiwa asks before it sends, pays, deletes or uploads, and never does those unless you asked.",
+              "Routine steps run without asking. ULTRON asks before it sends, pays, deletes or uploads, and never does those unless you asked.",
             ),
           },
         ],

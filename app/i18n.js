@@ -470,7 +470,7 @@ const korean = {
   "Slower. You approve each step.": "더 느립니다. 단계마다 승인합니다.",
   "Hands-free": "핸즈프리",
   "Clicks and typing": "클릭과 입력",
-  "Routine steps run without asking. Jiwa asks before it sends, pays, deletes or uploads, and never does those unless you asked.":
+  "Routine steps run without asking. ULTRON asks before it sends, pays, deletes or uploads, and never does those unless you asked.":
     "일상적인 단계는 묻지 않고 실행합니다. 보내기, 결제, 삭제, 업로드 전에는 먼저 묻고, 요청하지 않았다면 하지 않습니다.",
   "Anything that can't be undone still asks first. Stop works at any time.":
     "되돌릴 수 없는 작업은 여전히 먼저 묻습니다. 언제든지 중지할 수 있습니다.",
@@ -613,8 +613,8 @@ const korean = {
   "Scroll to the end first": "먼저 끝까지 스크롤하세요",
   "Starting voice…": "음성 인식 시작 중…",
 
-  "Local Whisper is unavailable in this Jiwa installation. You can type, or choose direct ChatGPT audio in Voice if your model supports it.":
-    "이 Jiwa 설치에서는 로컬 Whisper를 사용할 수 없습니다. 텍스트를 입력하거나 모델이 지원하는 경우 음성에서 ChatGPT 직접 오디오를 선택하세요.",
+  "Local Whisper is unavailable in this ULTRON installation. You can type, or choose direct ChatGPT audio in Voice if your model supports it.":
+    "이 ULTRON 설치에서는 로컬 Whisper를 사용할 수 없습니다. 텍스트를 입력하거나 모델이 지원하는 경우 음성에서 ChatGPT 직접 오디오를 선택하세요.",
   "Voice couldn’t start. Try again, or reopen Opensky. You can still type.":
     "음성 인식을 시작하지 못했습니다. 다시 시도하거나 Opensky를 다시 여세요. 텍스트 입력은 계속 사용할 수 있습니다.",
   "Voice stopped unexpectedly. Try again.":
@@ -1187,8 +1187,8 @@ const simplifiedChinese = {
   "Slower. You approve each step.": "较慢。每一步都由你批准。",
   "Hands-free": "免手动操作",
   "Clicks and typing": "点按和输入操作",
-  "Routine steps run without asking. Jiwa asks before it sends, pays, deletes or uploads, and never does those unless you asked.":
-    "日常步骤无需确认即可执行。发送、付款、删除或上传前，Jiwa 会先询问；你没有要求的，绝不执行。",
+  "Routine steps run without asking. ULTRON asks before it sends, pays, deletes or uploads, and never does those unless you asked.":
+    "日常步骤无需确认即可执行。发送、付款、删除或上传前，ULTRON 会先询问；你没有要求的，绝不执行。",
   "Anything that can't be undone still asks first. Stop works at any time.":
     "无法撤销的操作仍会先询问你。你随时可以停止。",
   "You can always say or press Stop.": "你随时可以说“停止”或按停止。",
@@ -1324,8 +1324,8 @@ const simplifiedChinese = {
   "Scroll to the end first": "请先滚动到末尾",
   "Starting voice…": "正在启动语音识别…",
 
-  "Local Whisper is unavailable in this Jiwa installation. You can type, or choose direct ChatGPT audio in Voice if your model supports it.":
-    "此 Jiwa 安装版本无法使用本地 Whisper。你可以输入文字，或在模型支持时在语音设置中选择直接向 ChatGPT 发送音频。",
+  "Local Whisper is unavailable in this ULTRON installation. You can type, or choose direct ChatGPT audio in Voice if your model supports it.":
+    "此 ULTRON 安装版本无法使用本地 Whisper。你可以输入文字，或在模型支持时在语音设置中选择直接向 ChatGPT 发送音频。",
   "Voice couldn’t start. Try again, or reopen Opensky. You can still type.":
     "无法启动语音识别。请重试或重新打开 Opensky。仍可输入文字。",
   "Voice stopped unexpectedly. Try again.": "语音识别意外停止。请重试。",
@@ -1954,8 +1954,8 @@ const traditionalChinese = {
   "Slower. You approve each step.": "較慢。每一步都由你核准。",
   "Hands-free": "免手動操作",
   "Clicks and typing": "點按和輸入操作",
-  "Routine steps run without asking. Jiwa asks before it sends, pays, deletes or uploads, and never does those unless you asked.":
-    "日常步驟無需確認即可執行。傳送、付款、刪除或上傳前，Jiwa 會先詢問；你沒有要求的，絕不執行。",
+  "Routine steps run without asking. ULTRON asks before it sends, pays, deletes or uploads, and never does those unless you asked.":
+    "日常步驟無需確認即可執行。傳送、付款、刪除或上傳前，ULTRON 會先詢問；你沒有要求的，絕不執行。",
   "Anything that can't be undone still asks first. Stop works at any time.":
     "無法復原的操作仍會先詢問你。你隨時可以停止。",
   "You can always say or press Stop.": "你隨時可以說「停止」或按停止。",
@@ -2092,8 +2092,8 @@ const traditionalChinese = {
   "Scroll to the end first": "請先捲動到最後",
   "Starting voice…": "正在啟動語音辨識…",
 
-  "Local Whisper is unavailable in this Jiwa installation. You can type, or choose direct ChatGPT audio in Voice if your model supports it.":
-    "此 Jiwa 安裝版本無法使用本機 Whisper。你可以輸入文字，或在模型支援時在語音設定中選擇直接向 ChatGPT 傳送音訊。",
+  "Local Whisper is unavailable in this ULTRON installation. You can type, or choose direct ChatGPT audio in Voice if your model supports it.":
+    "此 ULTRON 安裝版本無法使用本機 Whisper。你可以輸入文字，或在模型支援時在語音設定中選擇直接向 ChatGPT 傳送音訊。",
   "Voice couldn’t start. Try again, or reopen Opensky. You can still type.":
     "無法啟動語音辨識。請再試一次或重新開啟 Opensky。仍可輸入文字。",
   "Voice stopped unexpectedly. Try again.": "語音辨識意外停止。請再試一次。",
@@ -2350,7 +2350,7 @@ let uiLanguage = "en";
 function tr(text, values) {
   return translate(uiLanguage, text, values)
     .replaceAll("Opensky", "ULTRON")
-    .replaceAll("Jiwa", "ULTRON");
+    .replaceAll("ULTRON", "ULTRON");
 }
 
 function setUiLanguage(locale) {

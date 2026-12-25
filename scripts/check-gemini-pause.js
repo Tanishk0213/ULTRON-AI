@@ -15,10 +15,10 @@ require("electron").dialog.showErrorBox = (title, text) => {
   console.error(title, text);
   app.exit(1);
 };
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "jiwa-mic-test-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ultron-mic-test-"));
 app.setPath("userData", dir);
 app.setPath("pictures", dir);
-fs.writeFileSync(path.join(dir, "jiwa-sound.txt"), "off");
+fs.writeFileSync(path.join(dir, "ultron-sound.txt"), "off");
 app.commandLine.appendSwitch("use-fake-device-for-media-stream");
 app.commandLine.appendSwitch("use-fake-ui-for-media-stream");
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
@@ -293,7 +293,7 @@ require("../app/main");
             pause_again: "Pause the video",
             mute: "Mute the video",
             reload: "Reload",
-            search_tab: "Naye tab mein jaake Google par Jiwa test search karo",
+            search_tab: "Naye tab mein jaake Google par ULTRON test search karo",
             new_tab: "naye tab khol lo",
             scroll_up: "Thoda upar scroll karo",
             scroll: "Scroll kar do.",
@@ -429,7 +429,7 @@ require("../app/main");
       },
     ],
   });
-  const saved = fs.readdirSync(path.join(dir, "Jiwa"));
+  const saved = fs.readdirSync(path.join(dir, "ULTRON"));
   assert.equal(saved.length, 1);
   assert.ok(saved[0].endsWith(".png"));
   assert.equal(await js("pilot.send('state').then(d => d.taskFile)"), saved[0]);

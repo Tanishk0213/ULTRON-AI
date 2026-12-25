@@ -127,7 +127,7 @@ const {
 const { checkOpened, knownWindow, matchesApp } = require("./open-check");
 const { Desktop } = require("./desktop-state");
 const { Journal } = require("./journal");
-// Jiwa's own windows are never in the list.
+// ULTRON's own windows are never in the list.
 const ownNames = () =>
   [
     process.execPath && path.basename(process.execPath),
@@ -218,7 +218,7 @@ const { language, translate } = require("./i18n");
 let locale = "en";
 const tr = (text, values) =>
   translate(locale, text, values).replaceAll("Opensky", "ULTRON");
-const jiwa = require("./ultron");
+const ultron = require("./ultron");
 let hub;
 let visibility;
 const provider = () =>
@@ -303,7 +303,7 @@ let bar,
   shadow,
   voice = false,
   awaitingMic = false,
-  // When the microphone was muted, or 0. Muted, nothing said leaves Jiwa.
+  // When the microphone was muted, or 0. Muted, nothing said leaves ULTRON.
   muted = 0,
   busy = false,
   epoch = 0,
@@ -328,7 +328,7 @@ function packagedWhisper() {
   if (linux || process.env.OPENSKY_WHISPER_PORT) return;
   const server = new WhisperServer(packagedPrograms("whisper"));
   server.incomplete = !server.available();
-  // Jiwa's small installers intentionally omit the optional voice pack.
+  // ULTRON's small installers intentionally omit the optional voice pack.
   // Keep a damaged pack isolated from external services, but never advertise
   // it as ready. Preserve an explicit local-only choice even when unavailable.
   if (server.incomplete) {
@@ -397,7 +397,7 @@ const status = (text) => {
   doingNow = text;
   ui("status", text);
 };
-// One tap on Space mutes Jiwa while it listens, and another unmutes it. The
+// One tap on Space mutes ULTRON while it listens, and another unmutes it. The
 // microphone stays open, so unmuting is instant, but what it hears goes
 // nowhere: not to the AI, the question's answer or the island's voice.
 function setMuted(on) {
@@ -412,8 +412,8 @@ function setMuted(on) {
   ui("muted", on);
   haptic();
 }
-// Jiwa's own key presses reach the same keyboard state as the person's. A
-// Space that Jiwa sends (to pause a video, say) mustn't mute or stop it.
+// ULTRON's own key presses reach the same keyboard state as the person's. A
+// Space that ULTRON sends (to pause a video, say) mustn't mute or stop it.
 let ownKeysUntil = 0;
 async function ownKeys(send) {
   ownKeysUntil = Infinity;
@@ -429,7 +429,7 @@ function stepNote(text) {
   hub?.notify("step", text);
   island?.ui("status", text);
 }
-// On a MacBook with a notch Jiwa listens and works from the island, and the
+// On a MacBook with a notch ULTRON listens and works from the island, and the
 // floating bar opens only when asked for by name: its shortcut or Floating
 // controls. Other Macs and Windows keep the bar.
 function islandReady() {
@@ -443,7 +443,7 @@ function islandListens() {
 function stepAside() {
   if (!bar.isDestroyed() && bar.isVisible() && !bar.isFocused()) bar.hide();
 }
-// The app in front keeps the keyboard while Jiwa listens from the island.
+// The app in front keeps the keyboard while ULTRON listens from the island.
 function listenOnIsland() {
   stepAside();
   previous = driver.active?.();
@@ -546,7 +546,7 @@ const guard = new Guard({
     const spoken = voice && (offline || await canHearAnswer(proposal.signal));
     const display = shared();
     // With a notch the question drops from the island, unless the bar is up,
-    // or was put aside for a picture and comes back for the question, or Jiwa
+    // or was put aside for a picture and comes back for the question, or ULTRON
     // works on another display.
     const notch =
       island?.available &&
@@ -603,7 +603,7 @@ const guard = new Guard({
 // debugging. The kind of step, the key, who called it lasting (the app or
 // the model) and the decision: never names, addresses or typed words.
 // Local debugging of what the model asked for and how it went. Action names,
-// keys and Jiwa's own messages only: typed text is counted, never shown, and
+// keys and ULTRON's own messages only: typed text is counted, never shown, and
 // addresses and numbers in messages are masked.
 const masked = (text) =>
   String(text ?? "")
@@ -629,7 +629,7 @@ guard.log = (step, lasting, decision, by = {}) => {
     `[guard] ${step.action}${key} ${lasting}${who ? " (" + who + ")" : ""}: ${decision}`,
   );
 };
-// Jiwa is hands-free unless someone chose to review actions in Settings.
+// ULTRON is hands-free unless someone chose to review actions in Settings.
 function reviewMode() {
   return config.reviewMode || "never";
 }
@@ -1370,7 +1370,7 @@ function stop(message = "") {
   voice = busy = false;
   awaitingMic = false;
   muted = 0;
-  // The dashboard plays the closing chime and listens for Hey Jiwa again.
+  // The dashboard plays the closing chime and listens for Hey ULTRON again.
   if (listened) {
     hub?.notify("ended", "Voice session ended");
     haptic();
@@ -1573,7 +1573,7 @@ function mark(s) {
 async function openProgram(name) {
   if (process.platform === "win32" && name === "chrome") {
     await new Promise((ok, fail) => {
-      const child = require("node:child_process").spawn(jiwa.chrome(), [], {
+      const child = require("node:child_process").spawn(ultron.chrome(), [], {
         detached: true,
         stdio: "ignore",
       });
@@ -1722,7 +1722,7 @@ async function navigateEarly({ kind, name }, signal, foreground) {
     throw Error("I couldn't verify the current Chrome tab.");
   status(doing({ action: "open", text: name }));
   acted = true;
-  await jiwa.openPage(url);
+  await ultron.openPage(url);
   const until = performance.now() + 5000;
   while (performance.now() < until) {
     check();
@@ -3322,7 +3322,7 @@ async function recoverChange(
   if (localOnly || token !== epoch || guard.signal.aborted) return null;
   const handsFree = reviewMode() === "never";
   const skipped = remaining ? " Remaining actions were skipped." : "";
-  // Jiwa stopped something the request didn't ask for. In every mode the
+  // ULTRON stopped something the request didn't ask for. In every mode the
   // person sees one line and the model hears why, so it doesn't try again.
   if (error?.blocked) {
     stepNote(error.message);
@@ -3453,7 +3453,7 @@ function connect(voiceSession = false) {
       languageInstructions(config.language),
       !linux &&
         Client === Gemini &&
-        "For short spoken requests to open a new tab, scroll, control a video, hover on a named button, minimize windows, arrange apps or websites, swap sides or undo a layout, call desktop once with a wait step. Jiwa resolves supported commands locally from the final transcript. A hover only moves the pointer. Never turn it into a click. For multi-step work check one result before acting on the next. Do not announce success before the desktop result. If the result is uncertain, say so and never repeat an uncertain click.",
+        "For short spoken requests to open a new tab, scroll, control a video, hover on a named button, minimize windows, arrange apps or websites, swap sides or undo a layout, call desktop once with a wait step. ULTRON resolves supported commands locally from the final transcript. A hover only moves the pointer. Never turn it into a click. For multi-step work check one result before acting on the next. Do not announce success before the desktop result. If the result is uncertain, say so and never repeat an uncertain click.",
       reviewMode() === "never" && handsFree,
       config.preferences,
     ]
@@ -3564,7 +3564,7 @@ function connect(voiceSession = false) {
         return output;
       } catch (error) {
         console.log("[ai] failed: " + masked(error?.message));
-        if (process.env.JIWA_DEBUG) console.log(error?.stack);
+        if (process.env.ULTRON_DEBUG) console.log(error?.stack);
         // Hands-free: a request the desktop couldn't carry out (an unknown
         // app, a bad step) goes back to the model to correct, not to a pause.
         if (
@@ -3720,7 +3720,7 @@ ipcMain.on("audio", (event, bytes) => {
   }
   if (muted) {
     // A second of silence lets the AI end a turn cut off mid-word. After
-    // that nothing is sent until Jiwa is unmuted.
+    // that nothing is sent until ULTRON is unmuted.
     if (!reviewing() && performance.now() - muted < 1000)
       live?.audio(new Uint8Array(bytes?.byteLength || 0));
     return;
@@ -3733,7 +3733,7 @@ ipcMain.on("audio", (event, bytes) => {
       hub.window.isVisible() &&
       !hub.window.isMinimized()
     )
-      hub.window.webContents.send("jiwa:level", loudness(bytes));
+      hub.window.webContents.send("ultron:level", loudness(bytes));
   }
   // While a question is open, nothing said reaches the AI.
   if (reviewing()) {
@@ -3854,7 +3854,7 @@ async function startListening(requested, automatic) {
   }
   voice = true;
   // Optional local evaluation only. Never await inference on the input path.
-  if (!app.isPackaged && process.env.JIWA_ML_SHADOW === "1") {
+  if (!app.isPackaged && process.env.ULTRON_ML_SHADOW === "1") {
     shadow?.close();
     let windows = 0, voiced = 0;
     shadow = require("./intelligence").startShadow((result) => {
@@ -4119,7 +4119,7 @@ async function continueChain(text, after, id) {
   return run(text, after);
 }
 function queueFollowUp(input) {
-  const later = jiwa.followUp.exec(input.trim());
+  const later = ultron.followUp.exec(input.trim());
   if (
     !later ||
     (!busy && !chainTimer) ||
@@ -4143,7 +4143,7 @@ function directOpen(text) {
       task.steps[0]?.kind === "local" &&
       task.steps[0].step?.action === "open"
     );
-  return local(jiwa.splitCommand(text)[0], config.language)?.action === "open";
+  return local(ultron.splitCommand(text)[0], config.language)?.action === "open";
 }
 async function run(input, after) {
   if (process.platform === "win32") refreshApplications();
@@ -4163,7 +4163,7 @@ async function run(input, after) {
   let desktopIntent = !isWorkflow(input) && desktopRequest(input);
   if (!desktopIntent && !isWorkflow(input)) {
     input = correctedLaunch(input, config.language);
-    const [head, rest] = jiwa.splitCommand(input);
+    const [head, rest] = ultron.splitCommand(input);
     const firstTask = rest && desktopRequest(head);
     if (rest && (firstTask || local(head, config.language))) {
       desktopIntent = firstTask;
@@ -4180,7 +4180,7 @@ async function run(input, after) {
   acted = false;
   changedStreak = 0;
   const command = numberCommand(
-    jiwa.translateCommand(input),
+    ultron.translateCommand(input),
     numbers.active,
     config.language,
   );
@@ -4443,7 +4443,7 @@ else
       },
     });
     memory.init(
-      path.join(app.getPath("userData"), "jiwa-history.enc"),
+      path.join(app.getPath("userData"), "ultron-history.enc"),
       safeStorage,
       config.rememberChats === true,
     );
@@ -4568,7 +4568,7 @@ else
           if (!bar.isDestroyed()) bar.hide();
           island.hide();
         },
-        // A click on the island opens Jiwa itself, not the bar.
+        // A click on the island opens ULTRON itself, not the bar.
         open: () => (hub ? hub.show() : show()),
         tr,
       });
@@ -4577,7 +4577,7 @@ else
       bar.on("show", () => island.render());
       bar.on("hide", () => island.render());
     }
-    // Two quick taps on Space turn Jiwa on, and off again. One tap on its
+    // Two quick taps on Space turn ULTRON on, and off again. One tap on its
     // own mutes or unmutes it while it listens.
     function updateSpaceWatch() {
       stopSpaceWatch?.();
@@ -4634,7 +4634,7 @@ else
       state: presenceState,
       choose,
       open: () => {
-        // In tray-only mode there is no taskbar button to restore Jiwa.
+        // In tray-only mode there is no taskbar button to restore ULTRON.
         if (process.platform === "win32" && config.show === "bar" && hub)
           return hub.show();
         return show();
@@ -4648,7 +4648,7 @@ else
     app.on("activate", (_, visible) => {
       if (setup?.active) return visible ? undefined : setup.returnToWindow();
       if (startedAtLogin && !barReady) return;
-      // With a notch, the Dock opens Jiwa itself; the bar waits to be asked.
+      // With a notch, the Dock opens ULTRON itself; the bar waits to be asked.
       if (islandReady() && hub) return hub.show();
       open();
     });
@@ -4681,7 +4681,7 @@ else
       barReady = true;
       if (startedAtLogin && waylandOnly) return;
       if (!waylandOnly) {
-        hub = jiwa.start({
+        hub = ultron.start({
           hidden: startedAtLogin,
           trayOnly: process.platform === "win32" && config.show === "bar",
           toggleBar: () => toggle(true),
@@ -4872,7 +4872,7 @@ else
         return setup.open(config.setupStep || "welcome");
       if (process.argv.includes("--settings") && !waylandOnly)
         return choose("settings");
-      // With a notch Jiwa waits at the notch for double Space; the dashboard
+      // With a notch ULTRON waits at the notch for double Space; the dashboard
       // has opened, and the bar waits to be asked for.
       if (!islandReady()) visibility.showOnReady(show, voice);
     });

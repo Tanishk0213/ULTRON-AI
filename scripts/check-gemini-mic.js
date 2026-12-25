@@ -10,7 +10,7 @@ const repo = process.argv[2]
   ? path.resolve(process.argv[2])
   : path.join(__dirname, "..");
 const dir = fs.mkdtempSync(
-  path.join(require("node:os").tmpdir(), "jiwa-gemini-mic-"),
+  path.join(require("node:os").tmpdir(), "ultron-gemini-mic-"),
 );
 app.setPath("userData", dir);
 app.commandLine.appendSwitch("use-fake-device-for-media-stream");
@@ -19,7 +19,7 @@ app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 for (const name of Object.keys(process.env))
   if (/API_KEY|^OPENSKY_/.test(name)) delete process.env[name];
 process.env.GEMINI_API_KEY = "test-only";
-fs.writeFileSync(path.join(dir, "jiwa-sound.txt"), "off");
+fs.writeFileSync(path.join(dir, "ultron-sound.txt"), "off");
 fs.writeFileSync(
   path.join(dir, "preferences.json"),
   JSON.stringify({
@@ -61,7 +61,7 @@ class Live extends EventEmitter {
       this.emit(
         "message",
         JSON.stringify({
-          serverContent: { inputTranscription: { text: "Hello Jiwa" } },
+          serverContent: { inputTranscription: { text: "Hello ULTRON" } },
         }),
       );
   }
@@ -178,7 +178,7 @@ require(path.join(repo, "app/main"));
   await start();
   await until(() => audible >= 12);
   await until(() =>
-    js("document.getElementById('hint').textContent.includes('Hello Jiwa')"),
+    js("document.getElementById('hint').textContent.includes('Hello ULTRON')"),
   );
   assert.deepEqual(await barJS("window.inputs"), ["default", "headset"]);
   console.log(

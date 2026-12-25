@@ -4,7 +4,7 @@ const path = require("node:path"),
   assert = require("node:assert/strict");
 app.setPath(
   "userData",
-  fs.mkdtempSync(path.join(require("node:os").tmpdir(), "jiwa-update-")),
+  fs.mkdtempSync(path.join(require("node:os").tmpdir(), "ultron-update-")),
 );
 setTimeout(() => app.exit(2), 15000).unref();
 app
@@ -34,7 +34,7 @@ app
       update: { phase: "idle" },
     };
     const calls = [];
-    ipcMain.handle("jiwa:action", (_, op, data) => {
+    ipcMain.handle("ultron:action", (_, op, data) => {
       calls.push([op, data]);
       if (op === "analytics") d.analyticsEnabled = data;
       if (op === "smartMouse") d.smartMouse = data;

@@ -61,24 +61,24 @@ const script = (name) =>
     .replace("app.asar" + path.sep, "app.asar.unpacked" + path.sep);
 const windows = process.platform === "win32";
 // The offline Freefall test needs the developer's Python environment.
-const labPython = path.resolve(__dirname, "../../.jiwa-env/Scripts/python.exe");
+const labPython = path.resolve(__dirname, "../../.ultron-env/Scripts/python.exe");
 function start(adapter) {
   const { nativeTheme } = require("electron");
-  const themePath = path.join(app.getPath("userData"), "jiwa-theme.txt");
+  const themePath = path.join(app.getPath("userData"), "ultron-theme.txt");
   const themes = ["system", "dark", "light"];
   try {
     const t = fs.readFileSync(themePath, "utf8");
     if (themes.includes(t)) nativeTheme.themeSource = t;
   } catch {}
-  // A soft chime tells the person Jiwa heard them, like a smart speaker.
-  const soundPath = path.join(app.getPath("userData"), "jiwa-sound.txt");
+  // A soft chime tells the person ULTRON heard them, like a smart speaker.
+  const soundPath = path.join(app.getPath("userData"), "ultron-sound.txt");
   let sound = true;
   try {
     sound = fs.readFileSync(soundPath, "utf8") !== "off";
   } catch {}
   let listener,
     wakeState = "off",
-    // "live" or "local" while the person wants Hey Jiwa. An AI voice session
+    // "live" or "local" while the person wants Hey ULTRON. An AI voice session
     // pauses the listener; it comes back when that session ends.
     wakeMode = null,
     idle,
@@ -88,7 +88,7 @@ function start(adapter) {
     theme: nativeTheme.themeSource,
     wake: wakeState,
     sound,
-    // Hey Jiwa, dictation and spoken replies use Windows speech.
+    // Hey ULTRON, dictation and spoken replies use Windows speech.
     windows,
     lab: windows && fs.existsSync(labPython),
   });
@@ -96,10 +96,10 @@ function start(adapter) {
   function chime(kind = "on") {
     if (!sound || pulse.isDestroyed()) return;
     const now = Date.now();
-    // Hey Jiwa followed by the voice session starting is one moment, one sound.
+    // Hey ULTRON followed by the voice session starting is one moment, one sound.
     if (kind === "on" && now - chimed < 1500) return;
     chimed = now;
-    pulse.webContents.send("jiwa:chime", kind);
+    pulse.webContents.send("ultron:chime", kind);
   }
   function disableWake() {
     clearTimeout(idle);
@@ -329,7 +329,7 @@ function start(adapter) {
     if (kind === "mute" || kind === "unmute") chime(kind);
     if (kind === "ended") {
       chime("off");
-      // Hands-free: listen for Hey Jiwa again once the AI voice session ends.
+      // Hands-free: listen for Hey ULTRON again once the AI voice session ends.
       if (wakeMode && !listener && !w.isDestroyed())
         setTimeout(() => {
           if (
@@ -342,7 +342,7 @@ function start(adapter) {
         }, 900);
     }
     if (!w.isDestroyed())
-      w.webContents.send("jiwa:event", { kind, text, ...state() });
+      w.webContents.send("ultron:event", { kind, text, ...state() });
     if (pulse.isDestroyed() || w.isDestroyed()) return;
     if (kind === "stop") {
       pulse.hide();
@@ -370,7 +370,7 @@ function start(adapter) {
       const a = require("electron").screen.getPrimaryDisplay().workArea;
       const [width, height] = pulse.getSize();
       pulse.setPosition(a.x + a.width - width - 8, a.y + a.height - height - 8);
-      pulse.webContents.send("jiwa:pulse", { kind, text });
+      pulse.webContents.send("ultron:pulse", { kind, text });
       pulse.showInactive();
       clearTimeout(fade);
       // A question or a pause stays until the next event; news fades.
@@ -378,7 +378,7 @@ function start(adapter) {
       fade = setTimeout(
         () => {
           if (pulse.isDestroyed()) return;
-          pulse.webContents.send("jiwa:pulse", null);
+          pulse.webContents.send("ultron:pulse", null);
           fade = setTimeout(() => pulse.isDestroyed() || pulse.hide(), 260);
         },
         keep ? 9000 : kind === "voice" || kind === "wake" ? 4200 : 3200,
@@ -444,7 +444,7 @@ function start(adapter) {
           enableWake(wakeMode === "live");
         return;
       }
-      if (text) w.webContents.send("jiwa:transcript", text.slice(0, 5000));
+      if (text) w.webContents.send("ultron:transcript", text.slice(0, 5000));
       notify(
         text ? "dictated" : "error",
         text
@@ -529,7 +529,7 @@ function start(adapter) {
     if (dest === "query") {
       show();
       w.webContents.send(
-        "jiwa:transcript",
+        "ultron:transcript",
         /google/i.test(text) ? "Google par " : "YouTube par ",
       );
       notify(
@@ -563,7 +563,7 @@ function start(adapter) {
     }
     return "blocked";
   }
-  ipcMain.handle("jiwa:action", async (e, op, data) => {
+  ipcMain.handle("ultron:action", async (e, op, data) => {
     if (
       w.isDestroyed() ||
       e.sender !== w.webContents ||

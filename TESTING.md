@@ -12,7 +12,7 @@ counts, README links and animated demo separately from the archived documents.
 
 The test setup uses Git and tar. It reads the pinned commit from a local Git
 checkout at `../opensky-review` or the directory specified by
-`JIWA_REFERENCE_ROOT`. With neither available it fetches that revision into
+`ULTRON_REFERENCE_ROOT`. With neither available it fetches that revision into
 a temporary bare repository on the first run. For offline tests, point the
 variable at a checkout containing the pinned commit. Files are cached under
 `node_modules/.cache` with the upstream license. They are excluded from the

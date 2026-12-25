@@ -1,6 +1,6 @@
 const { randomUUID } = require("node:crypto");
 const id = "G-HTC2XB1M3Q";
-const origin = "https://jiwa.invalid/";
+const origin = "https://ultron.invalid/";
 const tag = "https://www.googletagmanager.com/gtag/js?id=" + id;
 const events = new Set([
   "desktop_open",
@@ -67,7 +67,7 @@ function page() {
 function createTransport(key, intercept) {
   const { session, BrowserWindow } = require("electron");
   const ses = session.fromPartition(
-    (intercept ? "test-" : "persist:jiwa-metrics-") + key,
+    (intercept ? "test-" : "persist:ultron-metrics-") + key,
     { cache: false },
   );
   ses.setPermissionRequestHandler((_wc, _p, cb) => cb(false));

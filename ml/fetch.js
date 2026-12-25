@@ -62,7 +62,7 @@ const files = [
 
 async function prepare() {
   for (const [name, url, expected] of files) {
-    const path = join(__dirname, "../vendor/jiwa-ml", name);
+    const path = join(__dirname, "../vendor/ultron-ml", name);
     const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
     const existing = await readFile(path).catch((e) => {
       if (e.code !== "ENOENT") throw e;

@@ -14,8 +14,10 @@ Just say “Hey ULTRON.” An open-source ChatGPT Skydive alternative for Window
 
 ## Social preview
 
-![ULTRON social card](../media/jiwa-social.png)
+![ULTRON social card](../media/ultron-social.png)
 
-[Social preview image, 1280 × 630](../media/jiwa-social.png) · [Animated demo](../media/jiwa-demo.gif)
+[Social preview image, 1280 × 630](../media/ultron-social.png) · [Animated demo](../media/ultron-demo.gif)
+
+[Social preview image, 1280 × 630](../media/ultron-social.png) · [Animated demo](../media/ultron-demo.gif)
 
 GitHub stores the description, website, topics and social preview in the repository settings. Editing this file alone keeps them as a draft.

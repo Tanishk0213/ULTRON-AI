@@ -74,7 +74,7 @@ test("ordinary clicks and typing don’t ask", () => {
     assert.equal(cost(step, { app: browser }), null, JSON.stringify(step));
 });
 
-test("a click Jiwa can't name is unknown, whatever the model calls it", () => {
+test("a click ULTRON can't name is unknown, whatever the model calls it", () => {
   // No control under the point, or one without a name: nothing on this
   // computer says what the click does, so “none” from the model can't settle it.
   assert.equal(cost(click("none"), {}), "unknown");

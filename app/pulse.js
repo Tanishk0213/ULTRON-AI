@@ -28,7 +28,7 @@ window.readPulse((event) => {
 });
 
 // A soft two-note chime, synthesized here so no file is needed: rising when
-// Jiwa starts listening, falling when it stops. Quiet, short and rounded,
+// ULTRON starts listening, falling when it stops. Quiet, short and rounded,
 // like a smart speaker's acknowledgement.
 let audio;
 function chime(kind) {

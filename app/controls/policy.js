@@ -39,7 +39,7 @@ function destructiveCommand(line) {
 // What this step would do that can't be taken back, or null. `kind` is what
 // cost() found from the control, the app and the key; `step.effect` is what
 // the model declared. Either one is enough to count. `command` is the line a
-// Return in a terminal would run, when Jiwa typed it.
+// Return in a terminal would run, when ULTRON typed it.
 function consequence(step, kind, { command } = {}) {
   if (step.action === "attach_file") return "upload";
   const found = [kind, step.effect];

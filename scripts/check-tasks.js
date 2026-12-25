@@ -6,7 +6,7 @@ const path = require("node:path");
 const os = require("node:os");
 const assert = require("node:assert/strict");
 const { Studio } = require("../app/studio");
-const root = fs.mkdtempSync(path.join(os.tmpdir(), "jiwa-dashboard-test-"));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "ultron-dashboard-test-"));
 app.setPath("userData", root);
 app.disableHardwareAcceleration();
 app
@@ -39,7 +39,7 @@ app
         ),
     });
     const actions = [];
-    ipcMain.handle("jiwa:action", async (e, op, data) => {
+    ipcMain.handle("ultron:action", async (e, op, data) => {
       if (op === "studio") await studio.command(data);
       else if (op !== "state") actions.push({ op, data });
       return {
@@ -87,7 +87,7 @@ app
     if (process.argv.includes("--capture")) {
       await new Promise((resolve) => setTimeout(resolve, 350));
       fs.writeFileSync(
-        path.resolve(__dirname, "../../jiwa-tasks-preview.png"),
+        path.resolve(__dirname, "../../ultron-tasks-preview.png"),
         (await w.webContents.capturePage()).toPNG(),
       );
     }
@@ -101,7 +101,7 @@ app
     );
     await check("!!document.querySelector('#jobList [data-job]')");
     await Promise.all([...studio.active.values()].map((job) => job.settled));
-    w.webContents.send("jiwa:event", {
+    w.webContents.send("ultron:event", {
       kind: "sync",
       studio: studio.snapshot(),
       wake: "off",

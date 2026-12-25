@@ -91,7 +91,7 @@ class Shadow {
 }
 
 function startShadow(report) {
-  const root = join(__dirname, "../vendor/jiwa-ml");
+  const root = join(__dirname, "../vendor/ultron-ml");
   if (!existsSync(join(root, "heads.json"))) return;
   try {
     return new Shadow(

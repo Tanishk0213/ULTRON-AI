@@ -8,7 +8,7 @@
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
-    "start:shadow": "node -e \"process.env.JIWA_ML_SHADOW='1';require('./scripts/start')\"",
+    "start:shadow": "node -e \"process.env.ULTRON_ML_SHADOW='1';require('./scripts/start')\"",
     "test:ml": "node ml/benchmark.js",
     "test:fixtures": "node scripts/reference-data.js",
     "pretest": "node scripts/reference-data.js",

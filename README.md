@@ -12,7 +12,7 @@ Control your Windows PC or Mac by voice in **English**.
 [![Windows and macOS](https://img.shields.io/badge/OS-Windows%20%2B%20macOS-0e7490?style=flat-square)](#download)
 [![MIT license](https://img.shields.io/badge/license-MIT-475569?style=flat-square)](LICENSE)
 
-<img src="media/jiwa-demo.gif" width="840" alt="ULTRON opens Chrome, scrolls, chooses the right Review button, types and saves a trip note, moves the window left, saves a screenshot and opens a tab." />
+<img src="media/ultron-demo.gif" width="840" alt="ULTRON opens Chrome, scrolls, chooses the right Review button, types and saves a trip note, moves the window left, saves a screenshot and opens a tab." />
 
 <sub>ULTRON v0.9.2 · Scripted commands, real desktop actions</sub>
 
@@ -40,14 +40,14 @@ Control your Windows PC or Mac by voice in **English**.
 ## GitHub stars
 
 <div align="center">
-  <a href="https://github.com/Tanishk0213/ULTRON-AI/stargazers"><img src="media/jiwa-stars.svg" width="840" alt="ULTRON reached 307 GitHub stars between 17 and 20 December 2026" /></a>
+  <a href="https://github.com/Tanishk0213/ULTRON-AI/stargazers"><img src="media/ultron-stars.svg" width="840" alt="ULTRON reached 307 GitHub stars between 17 and 20 December 2026" /></a>
 </div>
 
 ## Set up ULTRON
 
 | 1 · Connect a model | 2 · Enable voice on Windows |
 | --- | --- |
-| [![Connections with the Add API key button](media/connections.png)](media/connections.png) | [![Voice settings with the wake mode and Enable Hey ULTRON button](media/hey-jiwa.png)](media/hey-jiwa.png) |
+| [![Connections with the Add API key button](media/connections.png)](media/connections.png) | [![Voice settings with the wake mode and Enable Hey ULTRON button](media/hey-ultron.png)](media/hey-ultron.png) |
 | **Connections → Add API key** → **Choose model** | **Voice → Start AI voice after wake** → **Enable “Hey ULTRON”** |
 
 Select your mic under **Voice → Audio input**. Click **Test microphone** and speak for six seconds. The test stays on your device.
@@ -59,6 +59,8 @@ On Mac, use the microphone or type on [Home](media/dashboard-dark.png). [More sc
 | Option | Access | Get started |
 | --- | --- | --- |
 | Local commands | `Free · No key` | Try “Open Chrome” or “Scroll down”. |
+| FreeLLMAPI (local) | `Free tiers pooled` | `http://localhost:3001/v1` · unified key `freellmapi-YOUR-KEY` · model `auto` |
+| OmniRoute (local) | `Free tiers pooled` | `http://localhost:20128/v1` · OmniRoute API key · model `auto` |
 | Gemini | [Limited free tier](https://ai.google.dev/gemini-api/docs/pricing) | [Google AI Studio](https://aistudio.google.com/apikey) |
 | OpenRouter | [Selected `:free` models](https://openrouter.ai/docs/guides/routing/model-variants/free) | [OpenRouter keys](https://openrouter.ai/keys) |
 | OpenAI | [Paid API](https://openai.com/api/pricing/) | [OpenAI keys](https://platform.openai.com/api-keys) |

@@ -26,7 +26,7 @@ class LiveSpeech {
         "[voice] Local streaming unavailable",
         error.code || error.name,
       );
-      if (process.env.JIWA_DEBUG) console.warn(error.stack);
+      if (process.env.ULTRON_DEBUG) console.warn(error.stack);
       this.close();
     });
     worker.once("exit", () => {

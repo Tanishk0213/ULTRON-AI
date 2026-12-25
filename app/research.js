@@ -235,7 +235,7 @@ function report(job, slides) {
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 async function save(directory, content, kind) {
   const name =
-    "Ultron-" +
+    "ULTRON-" +
     kind +
     "-" +
     randomUUID().slice(0, 8) +
@@ -260,7 +260,7 @@ async function draft(directory, job, to) {
   )
     throw Error("Enter one recipient address.");
   const file = job.document;
-  if (!file || !/^Ultron-(?:report|slides)-[0-9a-f]{8}\.html$/.test(file.name))
+  if (!file || !/^ULTRON-(?:report|slides)-[0-9a-f]{8}\.html$/.test(file.name))
     throw Error("Save a report or slides first.");
   let bytes;
   try {

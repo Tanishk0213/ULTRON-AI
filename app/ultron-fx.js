@@ -77,8 +77,8 @@
     } else if (
       privacy.includes("hey ultron") ||
       headline.includes("hey ultron") ||
-      privacy.includes("hey jiwa") ||
-      headline.includes("hey jiwa")
+      privacy.includes("hey ultron") ||
+      headline.includes("hey ultron")
     ) {
       state = "review";
       label = "Standby";
@@ -342,7 +342,7 @@
   updateClock();
   setInterval(updateClock, 1000);
 
-  // Sync ULTRON theme switcher highlight with Jiwa's theme buttons if user picks Light
+  // Sync ULTRON theme switcher highlight with ULTRON's theme buttons if user picks Light
   const syncTheme = () => {
     const selected = document.querySelector(".theme button.selected");
     const theme = selected?.dataset.theme || "dark";

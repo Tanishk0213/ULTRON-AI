@@ -22,7 +22,7 @@ test("what cost() found or the model declared both count, and either is enough",
   assert.equal(consequence(click, "delete"), "delete");
   assert.equal(consequence(click, "agree"), "grant");
   assert.equal(consequence({ action: "attach_file" }, null), "upload");
-  // Moving, recording and clicks Jiwa can't name are not on the list.
+  // Moving, recording and clicks ULTRON can't name are not on the list.
   for (const kind of ["move", "record", "unknown", null])
     assert.equal(consequence(click, kind), null, String(kind));
 });
