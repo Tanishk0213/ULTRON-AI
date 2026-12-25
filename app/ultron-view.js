@@ -490,10 +490,10 @@ $("liveReplies").onchange = () =>
   action("liveReplies", $("liveReplies").checked);
 $("copy").onclick = async () => {
   try {
-    await navigator.clipboard.writeText("http://localhost:3001/v1");
-    toast("Copied http://localhost:3001/v1 (FreeLLMAPI)");
+    await navigator.clipboard.writeText("http://127.0.0.1:31415/v1");
+    toast("Copied http://127.0.0.1:31415/v1 (FreeLLMAPI)");
   } catch {
-    toast("http://localhost:3001/v1");
+    toast("http://127.0.0.1:31415/v1");
   }
 };
 $("clear").onclick = () => {

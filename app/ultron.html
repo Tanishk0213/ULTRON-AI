@@ -446,15 +446,16 @@
           <button class="btn-ok" data-op="key">Add API key</button>
         </article>
         <article>
-          <h3>FreeLLMAPI / Custom API</h3>
+          <h3>FreeLLMAPI</h3>
           <p>
-            Connect FreeLLMAPI (<code>http://localhost:3001/v1</code>), OmniRoute
-            (<code>http://localhost:20128/v1</code>), or any OpenAI-compatible
-            vision server. Use model <code>auto</code> with your unified key.
+            Connect your local FreeLLMAPI server
+            (<code>http://127.0.0.1:31415/v1</code> or
+            <code>http://localhost:3001/v1</code>). Paste your unified key and
+            pick <code>auto</code>.
           </p>
           <div class="controls">
-            <button data-op="server">Connect server</button>
-            <button id="copy">Copy FreeLLMAPI URL</button>
+            <button class="btn-ok" data-op="server">Connect FreeLLMAPI</button>
+            <button id="copy">Copy URL</button>
           </div>
         </article>
         <p>

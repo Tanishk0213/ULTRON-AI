@@ -140,7 +140,7 @@ async function sees(root, model, key, request) {
           },
         ],
       },
-      60000,
+      15000,
     );
     const text = reply?.choices?.[0]?.message?.content;
     return typeof text === "string" && /red\b[\s\S]*\bblue/i.test(text);
@@ -170,8 +170,8 @@ async function inspectServer(address, key, request = fetch) {
   if (!ids.length)
     throw new Refused("This server didn’t list any models. Load one first.");
   ids.sort((a, b) => Number(likelySighted(b)) - Number(likelySighted(a)));
-  // A hosted catalogue can have hundreds. Test a few and leave the rest open.
-  const test = ids.slice(0, 4);
+  // A hosted catalogue can have hundreds. Test top candidates quickly.
+  const test = ids.slice(0, 2);
   const models = [];
   for (const id of test)
     models.push({ id, sees: await sees(root, id, key, request) });

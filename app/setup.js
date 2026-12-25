@@ -751,15 +751,16 @@ const screens = {
   server() {
     const mine = token;
     const address = h("input.field", {
-      "aria-label": tr("Server address"),
-      placeholder: "http://localhost:3001/v1",
+      "aria-label": tr("FreeLLMAPI server address"),
+      value: "http://127.0.0.1:31415/v1",
+      placeholder: "http://127.0.0.1:31415/v1",
       autocomplete: "off",
       spellcheck: "false",
     });
     const key = h("input.field.short", {
       type: "password",
-      "aria-label": tr("Key, only if your server needs one"),
-      placeholder: tr("API key (e.g. freellmapi-YOUR-KEY)"),
+      "aria-label": tr("FreeLLMAPI API key"),
+      placeholder: tr("Paste FreeLLMAPI key (freellmapi-...)"),
       autocomplete: "off",
     });
     const usePreset = (url) => {
@@ -768,11 +769,14 @@ const screens = {
       key.focus();
     };
     const presets = h(
-      ".row",
-      { style: "gap:8px;margin-top:8px;flex-wrap:wrap" },
-      link("FreeLLMAPI (3001)", () => usePreset("http://localhost:3001/v1")),
-      link("OmniRoute (20128)", () => usePreset("http://localhost:20128/v1")),
-      link("Ollama (11434)", () => usePreset("http://localhost:11434/v1")),
+      ".presets",
+      { style: "display:flex;gap:14px;margin:8px 0 10px;flex-wrap:wrap" },
+      link("FreeLLMAPI Desktop (31415)", () =>
+        usePreset("http://127.0.0.1:31415/v1"),
+      ),
+      link("FreeLLMAPI Server (3001)", () =>
+        usePreset("http://localhost:3001/v1"),
+      ),
     );
     const tag = h("span.tag");
     const note = h("div");
@@ -930,9 +934,9 @@ const screens = {
       };
     show(
       copy(
-        tr("Connect your own server"),
+        tr("Connect FreeLLMAPI"),
         tr(
-          "Connect FreeLLMAPI, OmniRoute, Ollama, LM Studio, or any OpenAI-compatible server.",
+          "Your FreeLLMAPI address is pre-filled. Just paste your key and press Connect.",
         ),
         true,
       ),
@@ -947,6 +951,8 @@ const screens = {
       ),
       foot(next),
     );
+    read();
+    key.focus();
     if (prefs.customBaseUrl) address.value = prefs.customBaseUrl;
     read();
   },

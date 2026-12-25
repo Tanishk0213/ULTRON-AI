@@ -10,7 +10,7 @@ const e164 = /^\+(?:[\d\s()-])+$/;
 
 function stripPrefix(text) {
   return text
-    .replace(/^\s*(?:hey\s+)?(?:ultron|opensky|jiwa)[,\s]+/i, "")
+    .replace(/^\s*(?:hey\s+)?(?:ultron|opensky)[,\s]+/i, "")
     .replace(/^please\s+/i, "");
 }
 
