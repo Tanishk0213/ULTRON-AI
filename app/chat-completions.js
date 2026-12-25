@@ -164,19 +164,38 @@ class ChatCompletions {
           turn.signal,
           AbortSignal.timeout(90000),
         ]);
-        const res = await this.request(endpoint, {
-          method: "POST",
-          redirect: "error",
-          signal: requestSignal,
-          headers: {
-            ...(this.key ? { Authorization: "Bearer " + this.key } : {}),
-            "Content-Type": "application/json",
-            ...this.constructor.headers,
-          },
-          body: JSON.stringify(this.payload(messages, dialogue)),
-        }).catch((e) => {
-          throw Error(this.failure(e));
-        });
+        let res;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          res = await this.request(endpoint, {
+            method: "POST",
+            redirect: "error",
+            signal: requestSignal,
+            headers: {
+              ...(this.key ? { Authorization: "Bearer " + this.key } : {}),
+              "Content-Type": "application/json",
+              ...this.constructor.headers,
+            },
+            body: JSON.stringify(this.payload(messages, dialogue)),
+          }).catch((e) => {
+            throw Error(this.failure(e));
+          });
+          if (
+            ![502, 503, 504].includes(res.status) ||
+            attempt === 2 ||
+            turn.signal.aborted
+          )
+            break;
+          res.body?.cancel().catch(() => {});
+          this.status("Retrying…");
+          await new Promise((ok) => {
+            const timer = setTimeout(ok, attempt ? 1500 : 700);
+            requestSignal.addEventListener("abort", () => {
+              clearTimeout(timer);
+              ok();
+            }, { once: true });
+          });
+          if (turn.signal.aborted) return;
+        }
         if (!res.ok)
           throw Error(
             {
