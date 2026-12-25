@@ -199,7 +199,11 @@ const { WhatsAppStrategy } = require("./agent/whatsapp-strategy");
 const { parseDrawCommand, getStrokes, playStrokes } = require("./draw");
 const { parseQuickSkill } = require("./quick-skills");
 const { CursorOverlay } = require("./cursor-overlay");
+const { BrowserAgent } = require("./browser-agent");
 const virtualCursor = new CursorOverlay();
+const browserAgent = new BrowserAgent({
+  profileDir: path.join(app.getPath("userData"), "ultron-browser"),
+});
 const {
   approve,
   patchMatches,
@@ -3498,9 +3502,23 @@ function connect(voiceSession = false) {
       }
       const quick = parseQuickSkill(text);
       if (quick) {
-        status(quick.kind === "youtube_search" ? "Opening YouTube…" : "Searching Google…");
-        await shell.openExternal(quick.url);
-        return quick.message;
+        if (quick.kind === "youtube_search") {
+          status("Opening YouTube (virtual mouse)…");
+          try {
+            return await browserAgent.playYouTube(quick.query);
+          } catch {
+            await shell.openExternal(quick.url);
+            return quick.message;
+          }
+        }
+        status("Searching Google (virtual browser)…");
+        try {
+          await browserAgent.openTab(quick.url);
+          return quick.message + " (virtual browser)";
+        } catch {
+          await shell.openExternal(quick.url);
+          return quick.message;
+        }
       }
       const drawing = parseDrawCommand(text);
       if (drawing && process.platform === "win32") {
