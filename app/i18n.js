@@ -92,8 +92,6 @@ const korean = {
   "Paste your API key": "API 키를 붙여넣으세요",
   "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.":
     "Opensky가 발급처를 확인하고 모델을 추천합니다. 설정에서 더 많은 모델을 볼 수 있습니다.",
-  "Server address": "서버 주소",
-  "Key, only if your server needs one": "키(서버에서 요구하는 경우에만)",
   Connect: "연결",
   "This address isn’t encrypted. Fine at home, but others on a shared network could see what’s sent.":
     "암호화되지 않은 주소입니다. 집에서는 괜찮지만 공용 네트워크에서는 다른 사람이 전송 내용을 볼 수 있습니다.",
@@ -111,8 +109,6 @@ const korean = {
   "Not connected": "연결되지 않음",
   "Nothing answered there. Check that the server is on, allows connections from other computers, and is on the same network.":
     "응답이 없습니다. 서버가 켜져 있고 다른 컴퓨터의 연결을 허용하며 같은 네트워크에 있는지 확인하세요.",
-  "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
-    "Ollama, LM Studio, vLLM처럼 OpenAI API를 지원하는 서버라면 모두 사용할 수 있습니다.",
   "Off. Opensky can explain and point, but can’t click.":
     "꺼짐. Opensky가 설명하고 가리킬 수는 있지만 클릭할 수는 없습니다.",
   "Off. Opensky can’t find things on your screen.":
@@ -563,6 +559,12 @@ const korean = {
   "Keep it on {computer}": "{computer}에서만 사용",
   "Use an API key": "API 키 사용",
   "Connect your own server": "내 서버 연결",
+  "FreeLLMAPI server address": "FreeLLMAPI 서버 주소",
+  "FreeLLMAPI API key": "FreeLLMAPI API 키",
+  "Paste FreeLLMAPI key (freellmapi-...)": "FreeLLMAPI 키 붙여넣기 (freellmapi-...)",
+  "Connect FreeLLMAPI": "FreeLLMAPI 연결",
+  "Your FreeLLMAPI address is pre-filled. Just paste your key and press Connect.":
+    "FreeLLMAPI 주소가 미리 입력되어 있습니다. 키를 붙여넣고 연결을 누르세요.",
   "On your network or online, if it’s OpenAI compatible.":
     "OpenAI 호환 서버라면 내부 네트워크와 온라인 모두 가능합니다.",
   "Keep {service}": "{service} 유지",
@@ -829,8 +831,6 @@ const simplifiedChinese = {
   "Paste your API key": "粘贴你的 API 密钥",
   "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.":
     "Opensky 会识别它的来源并推荐模型。设置中还有更多选择。",
-  "Server address": "服务器地址",
-  "Key, only if your server needs one": "密钥（仅当服务器需要时）",
   Connect: "连接",
   "This address isn’t encrypted. Fine at home, but others on a shared network could see what’s sent.":
     "此地址未加密。在家使用没有问题，但在共享网络中，他人可能看到发送的内容。",
@@ -848,8 +848,6 @@ const simplifiedChinese = {
   "Not connected": "未连接",
   "Nothing answered there. Check that the server is on, allows connections from other computers, and is on the same network.":
     "那里没有响应。请检查服务器是否已开启、是否允许其他电脑连接，以及是否在同一网络中。",
-  "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
-    "任何支持 OpenAI API 的服务器都可以，例如 Ollama、LM Studio 或 vLLM。",
   "Off. Opensky can explain and point, but can’t click.":
     "已关闭。Opensky 可以讲解和指示，但无法点按。",
   "Off. Opensky can’t find things on your screen.":
@@ -1277,6 +1275,12 @@ const simplifiedChinese = {
   "Keep it on {computer}": "保留在{computer}上",
   "Use an API key": "使用 API 密钥",
   "Connect your own server": "连接你自己的服务器",
+  "FreeLLMAPI server address": "FreeLLMAPI 服务器地址",
+  "FreeLLMAPI API key": "FreeLLMAPI API 密钥",
+  "Paste FreeLLMAPI key (freellmapi-...)": "粘贴 FreeLLMAPI 密钥 (freellmapi-...)",
+  "Connect FreeLLMAPI": "连接 FreeLLMAPI",
+  "Your FreeLLMAPI address is pre-filled. Just paste your key and press Connect.":
+    "FreeLLMAPI 地址已预填。粘贴密钥并点击连接即可。",
   "On your network or online, if it’s OpenAI compatible.":
     "只要兼容 OpenAI，本地网络或在线均可。",
   "Keep {service}": "继续使用 {service}",
@@ -1596,8 +1600,6 @@ const traditionalChinese = {
   "Paste your API key": "貼上你的 API 金鑰",
   "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.":
     "Opensky 會辨識它的來源並建議模型。設定中還有更多選擇。",
-  "Server address": "伺服器位址",
-  "Key, only if your server needs one": "金鑰（僅當伺服器需要時）",
   Connect: "連接",
   "This address isn’t encrypted. Fine at home, but others on a shared network could see what’s sent.":
     "此位址未加密。在家使用沒有問題，但在共用網路中，他人可能看到傳送的內容。",
@@ -1615,8 +1617,6 @@ const traditionalChinese = {
   "Not connected": "未連接",
   "Nothing answered there. Check that the server is on, allows connections from other computers, and is on the same network.":
     "那裡沒有回應。請檢查伺服器是否已開啟、是否允許其他電腦連線，以及是否在同一網路中。",
-  "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
-    "任何支援 OpenAI API 的伺服器都可以，例如 Ollama、LM Studio 或 vLLM。",
   "Off. Opensky can explain and point, but can’t click.":
     "已關閉。Opensky 可以說明和指示，但無法點按。",
   "Off. Opensky can’t find things on your screen.":
@@ -2045,6 +2045,12 @@ const traditionalChinese = {
   "Keep it on {computer}": "保留在{computer}上",
   "Use an API key": "使用 API 金鑰",
   "Connect your own server": "連接你自己的伺服器",
+  "FreeLLMAPI server address": "FreeLLMAPI 伺服器位址",
+  "FreeLLMAPI API key": "FreeLLMAPI API 金鑰",
+  "Paste FreeLLMAPI key (freellmapi-...)": "貼上 FreeLLMAPI 金鑰 (freellmapi-...)",
+  "Connect FreeLLMAPI": "連接 FreeLLMAPI",
+  "Your FreeLLMAPI address is pre-filled. Just paste your key and press Connect.":
+    "FreeLLMAPI 位址已預填。貼上金鑰並點擊連接即可。",
   "On your network or online, if it’s OpenAI compatible.":
     "只要相容 OpenAI，區域網路或線上皆可。",
   "Keep {service}": "繼續使用 {service}",
